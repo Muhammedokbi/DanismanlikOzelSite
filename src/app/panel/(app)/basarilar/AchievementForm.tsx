@@ -21,7 +21,7 @@ export function AchievementForm({ a, categories }: { a?: Achievement; categories
 
       <label className="pn-field">
         <span>Başlık</span>
-        <input name="title" defaultValue={a?.title} required placeholder="Örn. TEKNOFEST Türkiye üçüncülüğü" autoComplete="off" />
+        <input name="title" defaultValue={a?.title} required placeholder="Örn. Elif ilk girişimini kurdu" autoComplete="off" />
       </label>
 
       <fieldset className="pn-field">

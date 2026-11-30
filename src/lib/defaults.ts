@@ -5,7 +5,7 @@ import type { Settings } from "./types";
 export const defaultSettings: Settings = {
   name: "Müzeyyen Merve Bakangöz",
   shortName: "Müzeyyen Merve",
-  role: "BİLSEM Bilişim Teknolojileri Öğretmeni",
+  role: "Mentör ve eğitim teknoloğu",
   accent: "#E46A1E",
   whatsapp: "905411301980",
   instagram: "https://www.instagram.com/muzeyyen.merve",
@@ -15,16 +15,16 @@ export const defaultSettings: Settings = {
   portrait: "",
   signature: "Merve",
   hero: {
-    title: "Çocuğunuzun merakı bir projeye dönüşsün.",
-    text: "BİLSEM öğretmeniyim. Öğrencilere TÜBİTAK ve TEKNOFEST yolunda birebir mentörlük yapıyorum.",
+    title: "Çocuğunuzun potansiyelini birlikte keşfedelim.",
+    text: "Öğrencilere birebir mentörlük yapıyorum: ilgi alanını bulmak, fikir üretmek ve onu gerçek bir projeye ya da girişime dönüştürmek için.",
     note: "2025 Yılın Öğretmeni",
   },
   parents: {
     title: "Veliler için kısaca",
     items: [
-      { q: "Kimler için?", a: "Proje yapmak isteyen ortaokul ve lise öğrencileri." },
-      { q: "Nasıl?", a: "Haftalık birebir görüşme, fikirden sunuma kadar." },
-      { q: "Ne kadar sürer?", a: "Yarışma takvimine göre 3 ile 6 ay." },
+      { q: "Kimler için?", a: "Merakını keşfetmek isteyen ortaokul ve lise öğrencileri." },
+      { q: "Nasıl?", a: "Birebir görüşmeler: önce güçlü yanlar, sonra fikir, sonra üretim." },
+      { q: "Ne kazanır?", a: "Özgüven, problem çözme ve kendi işini yönetme becerisi." },
     ],
   },
   apply: {
@@ -37,12 +37,12 @@ export const defaultSettings: Settings = {
   },
   mentorship: {
     title: "Mentörlük nasıl ilerler?",
-    text: "Fikri birlikte netleştiriyor, yarışma takvimine göre adım adım ilerliyoruz.",
+    text: "Önce çocuğu tanıyoruz, sonra ilgisine uygun bir yol çiziyoruz.",
     steps: [
-      { title: "Ön görüşme", text: "Öğrenci ve veliyle tanışıyor, ilgi alanını konuşuyoruz." },
-      { title: "Fikir ve plan", text: "Uygun yarışmayı seçip proje planını çıkarıyoruz." },
-      { title: "Geliştirme", text: "Haftalık görüşmelerle prototip ve raporu hazırlıyoruz." },
-      { title: "Sunum ve başvuru", text: "Jüri sunumuna ve son başvuruya hazırlanıyoruz." },
+      { title: "Tanışma", text: "Öğrenci ve veliyle ilgi alanlarını, güçlü yanlarını konuşuyoruz." },
+      { title: "Potansiyel keşfi", text: "Gözlem ve küçük görevlerle yeteneklerini birlikte buluyoruz." },
+      { title: "Fikir ve plan", text: "Bir problem seçip çözümü için yol haritası çıkarıyoruz." },
+      { title: "Üretim ve paylaşım", text: "Projeyi, girişimi ya da yarışma başvurusunu hayata geçiriyoruz." },
     ],
   },
   menu: [
@@ -59,7 +59,7 @@ export const defaultSettings: Settings = {
     { key: "posts", label: "Blog yazıları", visible: false },
     { key: "apply", label: "Başvuru çağrısı", visible: true },
   ],
-  categories: ["TÜBİTAK", "TEKNOFEST", "Robotik", "Ödül", "Proje", "Uluslararası"],
+  categories: ["Girişimcilik", "Proje", "Yarışma", "Teknoloji", "Sosyal etki", "Ödül"],
   links: [],
   kvkk: `Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, başvuru formu aracılığıyla paylaştığınız kişisel verilerin işlenmesine ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.
 

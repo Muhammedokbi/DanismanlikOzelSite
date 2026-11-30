@@ -4,7 +4,7 @@ import { AchievementWall } from "@/components/AchievementWall";
 
 export const metadata: Metadata = {
   title: "Başarı Duvarı",
-  description: "Mentörlük yaptığım öğrencilerin TÜBİTAK, TEKNOFEST ve diğer yarışmalardaki başarıları.",
+  description: "Mentörlük yaptığım öğrencilerin projeleri, girişimleri ve başarıları.",
 };
 
 export default async function Page() {

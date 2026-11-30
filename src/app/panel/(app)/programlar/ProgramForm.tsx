@@ -11,7 +11,7 @@ export function ProgramForm({ p }: { p?: Program }) {
     <form action={action} className="pn-form">
       <Msg state={state} />
       {p ? <input type="hidden" name="id" value={p.id} /> : null}
-      <label className="pn-field"><span>Program adı</span><input name="title" defaultValue={p?.title} required placeholder="Örn. TÜBİTAK Proje Mentörlüğü" /></label>
+      <label className="pn-field"><span>Program adı</span><input name="title" defaultValue={p?.title} required placeholder="Örn. Genç Girişimci Mentörlüğü" /></label>
       <label className="pn-field"><span>Kimler için?</span><input name="for_whom" defaultValue={p?.for_whom ?? ""} placeholder="Örn. 5-8. sınıf öğrencileri" /></label>
       <label className="pn-field"><span>Nasıl?</span><input name="how" defaultValue={p?.how ?? ""} placeholder="Örn. Haftada 1 saat birebir online" /></label>
       <label className="pn-field"><span>Ne kadar sürer?</span><input name="duration" defaultValue={p?.duration ?? ""} placeholder="Örn. 4 ay" /></label>
