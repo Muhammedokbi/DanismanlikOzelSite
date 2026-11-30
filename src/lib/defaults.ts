@@ -36,10 +36,10 @@ export const defaultSettings: Settings = {
   },
   projects: [
     { title: "Tamamlayıcı Potansiyeller", tagline: "Eğitimde görünmez sınırları aşmak", text: "", image: "", url: "" },
-    { title: "Polestar", tagline: "Kutup araştırmaları, Türkiye ikinciliği", text: "", image: "", url: "" },
+    { title: "Polestar", tagline: "Kutup araştırmaları, Türkiye ikinciliği", text: "Danışmanlığını yaptığım Polestar Takımı, TÜBİTAK 2204-C Kutup Araştırmaları yarışmasında Türkiye ikincisi oldu (2024).", image: "", url: "https://zonguldak.meb.gov.tr/www/kutup-arastirmalarinda-turkiye-ikincisi-polestar-takimi-gururlandirdi/icerik/3768" },
     { title: "Quantum VR", tagline: "Sanal gerçeklik ile kuantum eğitimi", text: "", image: "", url: "" },
     { title: "Sessizliğin Sesi", tagline: "İşitme engelli bireyler için erişilebilir teknoloji", text: "", image: "", url: "" },
-    { title: "İnsansız Hava Aracı", tagline: "Kurumlar arası iş birliği, Türkiye üçüncülüğü", text: "", image: "", url: "" },
+    { title: "İnsansız Hava Aracı", tagline: "Kurumlar arası iş birliği, Türkiye üçüncülüğü", text: "Aeromind İHA Takımı, TEKNOFEST Liseler Arası İnsansız Hava Araçları Yarışması'nda Türkiye üçüncüsü oldu (2026).", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/aeromind-iha-atolyesi.jpg", url: "https://www.zhaber.com.tr/eregli-bilsem-teknofesti-salladi-iki-turkiye-derecesi" },
     { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "" },
   ],
   parents: {
