@@ -216,7 +216,7 @@
 .manifesto-inner { max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding: 80px var(--gut); display: grid; gap: 28px; }
 .manifesto h2 { font: 400 clamp(36px, 6.5vw, 76px)/1.02 var(--serif); letter-spacing: -0.02em; max-width: 14ch; }
 .manifesto-lines { display: grid; gap: 14px; max-width: 62ch; font: 400 clamp(18px, 2vw, 21px)/1.6 var(--serif); color: rgb(255 251 245 / .82); }
-.manifesto-close { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--hand); color: #d8bf8e; }
+.manifesto-close { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--hand); color: color-mix(in oklab, var(--gold) 70%, #fff); }
 @media (min-width: 900px) { .manifesto-inner { grid-template-columns: 1fr 1.2fr; column-gap: 72px; padding-block: 112px; } .manifesto-close { grid-column: 2; } }
 
 /* MMB monogramı */
