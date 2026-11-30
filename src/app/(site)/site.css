@@ -178,7 +178,7 @@
 
 /* Alt bilgi */
 .foot { padding: 48px var(--gut) 120px; display: grid; gap: 12px; font-size: 16px; color: var(--ink-2); max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; width: 100%; border-top: 1px solid var(--line); margin-top: 40px; }
-.foot .sign { font: 600 46px/1 var(--hand); color: var(--ink); }
+.foot .sign { font: 600 clamp(32px, 5vw, 46px)/1.1 var(--hand); color: var(--ink); }
 .foot-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot-links a { color: var(--ink); }
 

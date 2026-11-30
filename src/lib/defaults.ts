@@ -15,7 +15,7 @@ export const defaultSettings: Settings = {
   email: "iletisim@muzeyyenmerve.com",
   location: "Kdz. Ereğli, Zonguldak",
   portrait: "",
-  signature: "Merve",
+  signature: "Müzeyyen Merve Bakangöz",
   hero: {
     title: "Potansiyeli keşfetmek, bilgiyi değere dönüştürmek.",
     text: "Teknoloji, eğitim ve insan potansiyelinin kesişiminde sürdürülebilir değişim için çalışıyorum.",
