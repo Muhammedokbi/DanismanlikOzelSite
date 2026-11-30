@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/basarilar/[slug]"
     title: a.title,
     description,
     alternates: { canonical: `/basarilar/${a.slug}` },
-    openGraph: { title: a.title, description, type: "article", images: a.image_url ? [{ url: a.image_url, width: 1600, height: 1200 }] : undefined },
+    openGraph: { title: a.title, description, type: "article", images: a.image_url ? [a.image_url] : undefined },
   };
 }
 
