@@ -42,7 +42,7 @@ export const defaultSettings: Settings = {
     { title: "İklim Değişikliği Araştırması", tagline: "Lise öğrencileriyle TÜBİTAK 2204-C projesi", text: "Danışmanlığını üstlendiğim öğrencilerimiz, TÜBİTAK 2204-C Lise Öğrencileri İklim Değişikliği Araştırma Projeleri Yarışması'nın Türkiye finaline yükseldi (2026).\n\nFinalist öğrenciler: Suveybe Yüksel, Nuri Demir Dikmen ve Ahmet Emre Yaşar.", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/tubitak-2204c-ogrenciler.jpg", url: "", gallery: [], tags: ["TÜBİTAK", "İklim"], award: "Türkiye finali" },
     { title: "Quantum VR", tagline: "Sanal gerçeklik ile kuantum eğitimi", text: "", image: "", url: "", gallery: [], tags: ["Sanal gerçeklik"], award: "" },
     { title: "Sessizliğin Sesi", tagline: "İşitme engelli bireyler için erişilebilir teknoloji", text: "", image: "", url: "", gallery: [], tags: ["Erişilebilirlik"], award: "" },
-    { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "", gallery: [], tags: ["Girişimcilik"], award: "" },
+    { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "", gallery: [], tags: ["Girişimcilik"], award: "Türkiye 3.'sü" },
   ],
   gallery: [
     { url: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/genctek-zirvesi-plaket.jpg", caption: "GençTek Zirvesi, Ankara" },
