@@ -15,10 +15,33 @@ export const defaultSettings: Settings = {
   portrait: "",
   signature: "Merve",
   hero: {
-    title: "Çocuğunuzun potansiyelini birlikte keşfedelim.",
-    text: "Öğrencilere birebir mentörlük yapıyorum: ilgi alanını bulmak, fikir üretmek ve onu gerçek bir projeye ya da girişime dönüştürmek için.",
+    title: "Potansiyeli keşfetmek, bilgiyi değere dönüştürmek.",
+    text: "Teknoloji, eğitim ve insan potansiyelinin kesişiminde sürdürülebilir değişim için çalışıyorum.",
     note: "2025 Yılın Öğretmeni",
   },
+  stats: [
+    { value: "15+", label: "yıllık eğitim deneyimi" },
+    { value: "2025", label: "Yılın Öğretmeni" },
+    { value: "Uluslararası", label: "projeler ve eğitimler" },
+  ],
+  manifesto: {
+    title: "Eğitimde 2+2 her zaman 4 etmez.",
+    lines: [
+      "Her gencin potansiyeli, ilgi alanları, ihtiyaçları ve gelişim yolculuğu farklıdır.",
+      "Başarının yalnızca sınav sonuçlarıyla, yarışma dereceleriyle veya öğrenim görülen okulun adıyla tanımlanamayacağına inanıyorum.",
+      "Teknolojiyi bir amaç değil, insan potansiyelini geliştiren ve toplumsal fayda üreten bir araç olarak görüyorum.",
+      "Gençleri yarıştırmadan, kıyaslamadan ve etiketlemeden; meraklarını, üretme cesaretlerini ve kendi yollarını keşfetme becerilerini desteklemeyi önemsiyorum.",
+    ],
+    closing: "Çünkü gençlerin potansiyeli, okullarının tabelasına sığmaz.",
+  },
+  projects: [
+    { title: "Tamamlayıcı Potansiyeller", tagline: "Eğitimde görünmez sınırları aşmak", text: "", image: "", url: "" },
+    { title: "Polestar", tagline: "Kutup araştırmaları, Türkiye ikinciliği", text: "", image: "", url: "" },
+    { title: "Quantum VR", tagline: "Sanal gerçeklik ile kuantum eğitimi", text: "", image: "", url: "" },
+    { title: "Sessizliğin Sesi", tagline: "İşitme engelli bireyler için erişilebilir teknoloji", text: "", image: "", url: "" },
+    { title: "İnsansız Hava Aracı", tagline: "Kurumlar arası iş birliği, Türkiye üçüncülüğü", text: "", image: "", url: "" },
+    { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "" },
+  ],
   parents: {
     title: "Veliler için kısaca",
     items: [
@@ -46,6 +69,7 @@ export const defaultSettings: Settings = {
     ],
   },
   menu: [
+    { key: "projeler", label: "Projeler", visible: true },
     { key: "mentorluk", label: "Mentörlük", visible: true },
     { key: "basarilar", label: "Başarılar", visible: true },
     { key: "hakkimda", label: "Hakkımda", visible: true },
@@ -53,9 +77,11 @@ export const defaultSettings: Settings = {
     { key: "basvur", label: "Başvur", visible: true },
   ],
   home: [
-    { key: "parents", label: "Veliler için kısaca", visible: true },
+    { key: "projects", label: "Öne çıkan projeler", visible: true },
+    { key: "manifesto", label: "Manifesto", visible: true },
     { key: "achievements", label: "Son başarılar", visible: true },
-    { key: "programs", label: "Programlar", visible: true },
+    { key: "programs", label: "Mentörlük süreci", visible: true },
+    { key: "parents", label: "Veliler için kısaca", visible: true },
     { key: "posts", label: "Blog yazıları", visible: false },
     { key: "apply", label: "Başvuru çağrısı", visible: true },
   ],
@@ -95,6 +121,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.apply = { ...defaultSettings.apply, ...(saved?.apply ?? {}) };
   s.about = { ...defaultSettings.about, ...(saved?.about ?? {}) };
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
+  s.manifesto = { ...defaultSettings.manifesto, ...(saved?.manifesto ?? {}) };
   // Menü/bölüm listelerine sonradan eklenen anahtarları da göster
   s.menu = completeList(saved?.menu, defaultSettings.menu);
   s.home = completeList(saved?.home, defaultSettings.home);

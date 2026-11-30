@@ -3,6 +3,7 @@ import { getAchievements, getPosts, getPrograms, getSettings } from "@/lib/data"
 import { shortDate, waLink, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
+import { Manifesto, ProjectGrid } from "@/components/Projects";
 import type { HomeSectionKey, Settings } from "@/lib/types";
 
 export default async function Home() {
@@ -13,6 +14,7 @@ export default async function Home() {
     <>
       <section className="hero">
         <div>
+          <p className="hero-name"><b>{s.name}</b><span>{s.role}</span></p>
           <h1>{s.hero.title}</h1>
           <p className="lede">{s.hero.text}</p>
           <div className="actions">
@@ -23,6 +25,13 @@ export default async function Home() {
               </a>
             ) : null}
           </div>
+          {s.stats.length ? (
+            <dl className="stats">
+              {s.stats.filter((x) => x.value).map((x) => (
+                <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>
+              ))}
+            </dl>
+          ) : null}
         </div>
         <Portrait src={s.portrait} alt={s.name} note={s.hero.note} priority />
       </section>
@@ -36,6 +45,19 @@ export default async function Home() {
 
 async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
   switch (k) {
+    case "projects":
+      if (!s.projects.some((p) => p.title)) return null;
+      return (
+        <section className="sec" aria-labelledby="projeler">
+          <div className="sec-head">
+            <h2 id="projeler" className="h-sec">Öne çıkan projeler</h2>
+            <Link href="/projeler">Tümü</Link>
+          </div>
+          <ProjectGrid items={s.projects.slice(0, 6)} />
+        </section>
+      );
+    case "manifesto":
+      return <Manifesto {...s.manifesto} />;
     case "parents":
       return (
         <section className="notebook" aria-labelledby="veliler">

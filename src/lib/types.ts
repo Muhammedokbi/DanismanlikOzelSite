@@ -76,8 +76,10 @@ export type Application = {
   created_at: string;
 };
 
-export type MenuKey = "mentorluk" | "basarilar" | "hakkimda" | "blog" | "basvur";
-export type HomeSectionKey = "parents" | "achievements" | "programs" | "posts" | "apply";
+export type MenuKey = "projeler" | "mentorluk" | "basarilar" | "hakkimda" | "blog" | "basvur";
+export type HomeSectionKey = "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
+
+export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string };
 
 export type Settings = {
   name: string;
@@ -92,6 +94,9 @@ export type Settings = {
   portrait: string;
   signature: string;
   hero: { title: string; text: string; note: string };
+  stats: { value: string; label: string }[];
+  manifesto: { title: string; lines: string[]; closing: string };
+  projects: ProjectItem[];
   parents: { title: string; items: { q: string; a: string }[] };
   apply: { title: string; text: string };
   about: { title: string; text: string };

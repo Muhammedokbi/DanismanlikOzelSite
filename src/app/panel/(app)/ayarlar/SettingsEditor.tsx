@@ -7,6 +7,8 @@ import type { Settings } from "@/lib/types";
 
 const TABS = [
   { k: "metinler", l: "Metinler" },
+  { k: "projeler", l: "Projeler" },
+  { k: "manifesto", l: "Manifesto" },
   { k: "gorunum", l: "Renk" },
   { k: "menu", l: "Menü" },
   { k: "anasayfa", l: "Ana sayfa" },
@@ -56,6 +58,13 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
             <Area label="Kısa tanıtım" value={s.hero.text} onChange={(v) => up("hero", { ...s.hero, text: v })} rows={3} />
             <Text label="Fotoğraf altındaki el yazısı not" value={s.hero.note} onChange={(v) => up("hero", { ...s.hero, note: v })} />
             <ImageInput label="Portre fotoğrafı" folder="site" defaultValue={s.portrait} onChange={(u) => up("portrait", u)} />
+            <Text label="Unvan (adının altında)" value={s.role} onChange={(v) => up("role", v)} />
+            {s.stats.map((st, i) => (
+              <div key={i} className="pn-2col">
+                <Text label={`Rakam ${i + 1}`} value={st.value} onChange={(v) => up("stats", s.stats.map((x, j) => (j === i ? { ...x, value: v } : x)))} />
+                <Text label="Açıklama" value={st.label} onChange={(v) => up("stats", s.stats.map((x, j) => (j === i ? { ...x, label: v } : x)))} />
+              </div>
+            ))}
           </fieldset>
 
           <fieldset className="pn-group">
@@ -101,6 +110,45 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
             <Text label="İmza (site altında el yazısıyla)" value={s.signature} onChange={(v) => up("signature", v)} />
           </fieldset>
         </>
+      )}
+
+      {tab === "projeler" && (
+        <fieldset className="pn-group">
+          <legend>Projeler</legend>
+          <p className="pn-muted">Ana sayfada ilk 6 proje görünür. Sadece kendi gerçek fotoğraflarını kullan.</p>
+          {s.projects.map((p, i) => {
+            const set = (patch: Partial<typeof p>) => up("projects", s.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+            return (
+              <div key={i} className="pn-subcard">
+                <Text label="Proje adı" value={p.title} onChange={(v) => set({ title: v })} />
+                <Text label="Kısa açıklama" value={p.tagline} onChange={(v) => set({ tagline: v })} />
+                <Area label="Ayrıntı (Projeler sayfasında)" value={p.text} onChange={(v) => set({ text: v })} rows={3} />
+                <ImageInput label="Fotoğraf" folder="projects" defaultValue={p.image} onChange={(u) => set({ image: u })} />
+                <Text label="Bağlantı (isteğe bağlı)" value={p.url} onChange={(v) => set({ url: v })} inputMode="url" />
+                <div className="pn-row">
+                  <button type="button" className="pn-link-btn" onClick={() => up("projects", move(s.projects, i, -1))}>Yukarı</button>
+                  <button type="button" className="pn-link-btn" onClick={() => up("projects", s.projects.filter((_, j) => j !== i))}>Kaldır</button>
+                </div>
+              </div>
+            );
+          })}
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "" }])}>+ Proje ekle</button>
+        </fieldset>
+      )}
+
+      {tab === "manifesto" && (
+        <fieldset className="pn-group">
+          <legend>Manifesto</legend>
+          <Text label="Başlık" value={s.manifesto.title} onChange={(v) => up("manifesto", { ...s.manifesto, title: v })} />
+          {s.manifesto.lines.map((l, i) => (
+            <div key={i} className="pn-subcard">
+              <Area label={`Paragraf ${i + 1}`} value={l} rows={2} onChange={(v) => up("manifesto", { ...s.manifesto, lines: s.manifesto.lines.map((x, j) => (j === i ? v : x)) })} />
+              <button type="button" className="pn-link-btn" onClick={() => up("manifesto", { ...s.manifesto, lines: s.manifesto.lines.filter((_, j) => j !== i) })}>Kaldır</button>
+            </div>
+          ))}
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("manifesto", { ...s.manifesto, lines: [...s.manifesto.lines, ""] })}>+ Paragraf ekle</button>
+          <Text label="Kapanış cümlesi (el yazısıyla)" value={s.manifesto.closing} onChange={(v) => up("manifesto", { ...s.manifesto, closing: v })} />
+        </fieldset>
       )}
 
       {tab === "gorunum" && (
