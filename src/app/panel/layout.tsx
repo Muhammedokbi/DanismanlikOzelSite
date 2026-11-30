@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Panel", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#FBF6EF" };
+export const viewport: Viewport = { themeColor: "#F6F3ED" };
 
 export default function PanelRoot({ children }: LayoutProps<"/panel">) {
   return <div className="pn">{children}</div>;

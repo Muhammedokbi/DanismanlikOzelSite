@@ -10,10 +10,10 @@ export default async function OG() {
   const s = await getSettings();
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#FFFBF5", padding: 72, borderLeft: `18px solid ${s.accent}` }}>
-        <div style={{ display: "flex", fontSize: 34, color: "#6B5B50" }}>{s.hero.note}</div>
-        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, color: "#2E2520", maxWidth: 980 }}>{s.hero.title}</div>
-        <div style={{ display: "flex", fontSize: 36, color: s.accent }}>{s.name}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F8F5EF", padding: 72, borderLeft: "18px solid #B08D57" }}>
+        <div style={{ display: "flex", fontSize: 34, color: "#586076" }}>{s.role}</div>
+        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, color: "#1B2540", maxWidth: 980 }}>{s.hero.title}</div>
+        <div style={{ display: "flex", fontSize: 36, color: "#85652F" }}>{s.name}</div>
       </div>
     ),
     size,

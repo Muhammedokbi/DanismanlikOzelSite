@@ -24,7 +24,7 @@
 /* Butonlar */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 999px; min-height: 50px; border: 1.5px solid transparent; cursor: pointer; font-size: 17px; }
 .btn-main { background: var(--accent); color: #fff; }
-.btn-main:hover { background: var(--accent-text); }
+.btn-main:hover { background: color-mix(in oklab, var(--accent) 80%, #000); }
 .btn-alt { border-color: var(--ink); background: transparent; }
 .btn-alt:hover { background: var(--skin); }
 .btn-wa { background: #1fa855; color: #fff; }
@@ -48,7 +48,7 @@
 .photo-img img { object-fit: cover; }
 .photo::before { content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; transform: translateX(-50%) rotate(-3deg); background: rgb(239 211 187 / .85); z-index: 1; }
 .photo figcaption { position: absolute; left: 16px; right: 16px; bottom: 12px; font: 600 28px/1 var(--hand); color: var(--accent-text); }
-.photo figcaption svg { display: block; width: 72%; height: 10px; margin-top: 2px; color: var(--accent); }
+.photo figcaption svg { display: block; width: 72%; height: 10px; margin-top: 2px; color: var(--gold); }
 @media (prefers-reduced-motion: no-preference) {
   .photo figcaption path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw .9s .5s ease-out forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -63,7 +63,7 @@
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--line) 35px, var(--line) 36px);
   padding: 40px 20px 36px 48px; box-shadow: 0 1px 2px rgb(46 37 32 / .08); }
 @media (min-width: 1368px) { .notebook { margin-inline: auto; } }
-.notebook::before { content: ""; position: absolute; top: 0; bottom: 0; left: 30px; width: 2px; background: color-mix(in oklab, var(--accent) 45%, transparent); }
+.notebook::before { content: ""; position: absolute; top: 0; bottom: 0; left: 30px; width: 2px; background: color-mix(in oklab, var(--gold) 55%, transparent); }
 .notebook h2 { font: 600 clamp(32px, 5vw, 44px)/36px var(--hand); color: var(--accent-text); margin-bottom: 36px; }
 .facts { list-style: none; padding: 0; display: grid; gap: 36px; }
 .facts b { display: block; font: 500 22px/36px var(--serif); }
@@ -87,7 +87,7 @@
 .card-meta { display: flex; align-items: center; gap: 12px; font-size: 22px; }
 .chip { font: 600 13px/1 var(--sans); background: var(--skin); color: var(--ink); padding: 6px 10px; border-radius: 999px; }
 .card h3 { font: 400 clamp(22px, 2.4vw, 26px)/1.25 var(--serif); margin-top: 6px; }
-.card-link:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.card-link:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .card-student { color: var(--ink-2); font-size: 16px; margin-top: 4px; }
 
 /* Liste (başarı satırları) */
@@ -106,7 +106,7 @@
 /* Programlar */
 .programs { display: grid; gap: 20px; list-style: none; padding: 0; }
 @media (min-width: 900px) { .programs { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
-.program { background: #fff; border-radius: 6px; padding: 28px 24px; display: grid; gap: 14px; text-decoration: none; border-top: 4px solid var(--accent); box-shadow: 0 1px 2px rgb(46 37 32 / .08); }
+.program { background: #fff; border-radius: 6px; padding: 28px 24px; display: grid; gap: 14px; text-decoration: none; border-top: 3px solid var(--gold); box-shadow: 0 1px 2px rgb(46 37 32 / .08); }
 .program h3 { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); }
 .program dl { display: grid; gap: 10px; }
 .program dt { font: 600 22px/1 var(--hand); color: var(--accent-text); }
@@ -147,7 +147,7 @@
 @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.3fr; gap: 72px; align-items: start; } .about .photo { position: sticky; top: 24px; justify-self: start; } }
 .timeline { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: 6px; display: grid; gap: 24px; }
 .timeline li { padding-left: 22px; position: relative; }
-.timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); }
 .timeline .yr { font: 600 22px/1.2 var(--hand); color: var(--accent-text); }
 .timeline b { display: block; font: 500 20px/1.35 var(--serif); }
 .timeline span { color: var(--ink-2); font-size: 16px; }
@@ -216,5 +216,10 @@
 .manifesto-inner { max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding: 80px var(--gut); display: grid; gap: 28px; }
 .manifesto h2 { font: 400 clamp(36px, 6.5vw, 76px)/1.02 var(--serif); letter-spacing: -0.02em; max-width: 14ch; }
 .manifesto-lines { display: grid; gap: 14px; max-width: 62ch; font: 400 clamp(18px, 2vw, 21px)/1.6 var(--serif); color: rgb(255 251 245 / .82); }
-.manifesto-close { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--hand); color: color-mix(in oklab, var(--accent) 70%, #fff); }
+.manifesto-close { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--hand); color: #d8bf8e; }
 @media (min-width: 900px) { .manifesto-inner { grid-template-columns: 1fr 1.2fr; column-gap: 72px; padding-block: 112px; } .manifesto-close { grid-column: 2; } }
+
+/* MMB monogramı */
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.mono { display: inline-grid; place-items: center; height: 34px; padding: 0 8px; border: 1.5px solid var(--ink); font: 500 15px/1 var(--serif); letter-spacing: .08em; }
+@media (max-width: 380px) { .brand-name { display: none; } }

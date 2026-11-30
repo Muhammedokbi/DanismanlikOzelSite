@@ -23,7 +23,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     <div className="site" style={{ ["--accent" as string]: s.accent }}>
       <a className="skip" href="#icerik">İçeriğe geç</a>
       <header className="top">
-        <Link className="brand" href="/">{s.shortName}</Link>
+        <Link className="brand" href="/" aria-label={s.name}><span className="mono" aria-hidden="true">MMB</span><span className="brand-name">{s.shortName}</span></Link>
         <nav className="top-nav" aria-label="Ana menü">
           {items.map((i) => (
             <Link key={i.href} href={i.href} className={i.href === "/basvur" ? "nav-cta" : undefined}>{i.label}</Link>

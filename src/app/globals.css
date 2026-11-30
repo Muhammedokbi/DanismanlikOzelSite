@@ -1,13 +1,14 @@
 :root {
-  --paper: #fffbf5;
+  --paper: #f8f5ef;      /* kırık beyaz */
   --white: #ffffff;
-  --skin: #f7e4d3;
-  --skin-2: #efd3bb;
-  --ink: #2e2520;
-  --ink-2: #6b5b50;
-  --line: #eadbcb;
-  --accent: #e46a1e;
-  --accent-text: color-mix(in oklab, var(--accent) 78%, #000);
+  --skin: #ede6d8;       /* taş/kum yüzey */
+  --skin-2: #e2d8c4;
+  --ink: #1b2540;        /* lacivert mürekkep */
+  --ink-2: #586076;
+  --line: #e2dac9;
+  --accent: #1e2d4f;     /* lacivert: butonlar (panelden değişir) */
+  --gold: #b08d57;       /* mat altın: çizgiler, el yazısı */
+  --accent-text: #85652f; /* altın metin (AA kontrast) */
   --serif: var(--font-serif), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
   --hand: var(--font-hand), cursive;

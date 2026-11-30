@@ -19,12 +19,12 @@ const TABS = [
 type Tab = (typeof TABS)[number]["k"];
 
 const COLORS = [
+  { c: "#1E2D4F", l: "Lacivert" },
+  { c: "#2E4A3A", l: "Orman" },
+  { c: "#6B2737", l: "Bordo" },
+  { c: "#3A3A3A", l: "Antrasit" },
+  { c: "#8A6A34", l: "Altın" },
   { c: "#E46A1E", l: "Turuncu" },
-  { c: "#D4572E", l: "Kiremit" },
-  { c: "#C98A1B", l: "Hardal" },
-  { c: "#5E7A3A", l: "Zeytin" },
-  { c: "#2F6690", l: "Mavi" },
-  { c: "#8A3B6B", l: "Mürdüm" },
 ];
 
 function move<T>(list: T[], i: number, d: -1 | 1): T[] {
@@ -154,7 +154,7 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
       {tab === "gorunum" && (
         <fieldset className="pn-group">
           <legend>Vurgu rengi</legend>
-          <p className="pn-muted">Butonlar, el yazısı notlar ve çizgiler bu renkte olur. Zemin her zaman krem kalır.</p>
+          <p className="pn-muted">Butonlar bu renkte olur. El yazısı notlar ve çizgiler mat altın, zemin kırık beyaz kalır.</p>
           <div className="pn-swatches">
             {COLORS.map((c) => (
               <button key={c.c} type="button" className="pn-swatch" aria-pressed={s.accent.toLowerCase() === c.c.toLowerCase()} onClick={() => up("accent", c.c)}>

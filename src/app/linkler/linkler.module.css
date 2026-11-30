@@ -2,12 +2,12 @@
 .avatar { position: relative; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--skin); border: 3px solid #fff; box-shadow: 0 4px 16px -6px rgb(46 37 32 / .35); }
 .avatar img { object-fit: cover; }
 .name { font: 500 26px/1.2 var(--serif); margin-top: 8px; }
-.role { font: 600 24px/1 var(--hand); color: color-mix(in oklab, var(--accent) 78%, #000); }
+.role { font: 600 24px/1 var(--hand); color: var(--accent-text); }
 .list { list-style: none; padding: 0; width: 100%; display: grid; gap: 12px; margin-top: 20px; }
 .link { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 14px 20px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); text-decoration: none; font-weight: 600; font-size: 17px; }
 .link:hover { border-color: var(--ink); }
 .main { background: var(--accent); border-color: var(--accent); color: #fff; }
 .main:hover { border-color: var(--accent); filter: brightness(.95); }
 .latest { margin-top: 20px; width: 100%; display: grid; gap: 2px; text-decoration: none; background: var(--skin); border-radius: 14px; padding: 16px 20px; font: 400 19px/1.3 var(--serif); }
-.hand { font: 600 22px/1 var(--hand); color: color-mix(in oklab, var(--accent) 78%, #000); }
+.hand { font: 600 22px/1 var(--hand); color: var(--accent-text); }
 .home { margin-top: auto; padding-top: 32px; font-size: 14px; color: var(--ink-2); }
