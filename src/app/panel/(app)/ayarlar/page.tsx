@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: PageProps<"/panel/ayarlar">
   return (
     <div className="pn-page">
       <header className="pn-head"><h1>Görünüm ve metinler</h1></header>
-      <SettingsEditor initial={settings} tab={typeof sp.sekme === "string" ? sp.sekme : undefined} />
+      <SettingsEditor initial={settings} tab={typeof sp.sekme === "string" ? sp.sekme : undefined} newProject={sp.yeni === "1"} />
     </div>
   );
 }

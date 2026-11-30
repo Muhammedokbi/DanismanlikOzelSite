@@ -32,12 +32,15 @@ const nextConfig: NextConfig = {
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/hakkimda.php", destination: "/hakkimda", permanent: true },
       { source: "/ozgecmis.php", destination: "/hakkimda", permanent: true },
-      { source: "/basarilar.php", destination: "/basarilar", permanent: true },
+      { source: "/basarilar.php", destination: "/projeler", permanent: true },
       { source: "/basinda-biz.php", destination: "/hakkimda", permanent: true },
-      { source: "/galeri.php", destination: "/basarilar", permanent: true },
+      { source: "/galeri.php", destination: "/galeri", permanent: true },
       { source: "/iletisim.php", destination: "/basvur", permanent: true },
       { source: "/blog/index.php", destination: "/blog", permanent: true },
       { source: "/admin/:path*", destination: "/panel", permanent: false },
+      { source: "/basarilar", destination: "/projeler", permanent: false },
+      { source: "/basarilar/:slug", destination: "/projeler", permanent: false },
+      { source: "/panel/basarilar/:path*", destination: "/panel/ayarlar?sekme=projeler", permanent: false },
     ];
   },
 };

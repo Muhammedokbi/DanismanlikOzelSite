@@ -36,8 +36,8 @@ function move<T>(list: T[], i: number, d: -1 | 1): T[] {
   return next;
 }
 
-export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; tab?: string }) {
-  const [s, setS] = useState<Settings>(initial);
+export function SettingsEditor({ initial, tab: startTab, newProject }: { initial: Settings; tab?: string; newProject?: boolean }) {
+  const [s, setS] = useState<Settings>(() => (newProject ? { ...initial, projects: [{ title: "", tagline: "", text: "", image: "", url: "", gallery: [], tags: [], award: "Yeni başarı" }, ...initial.projects] } : initial));
   const [tab, setTab] = useState<Tab>((TABS.find((t) => t.k === startTab)?.k ?? "metinler") as Tab);
   const [state, action] = useActionState<Result, FormData>(saveSettings, { ok: false });
   const up = <K extends keyof Settings>(k: K, v: Settings[K]) => setS((p) => ({ ...p, [k]: v }));
@@ -119,15 +119,17 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
       {tab === "projeler" && (
         <fieldset className="pn-group">
           <legend>Projeler</legend>
-          <p className="pn-muted">Ana sayfada ilk 6 proje görünür. Sadece kendi gerçek fotoğraflarını kullan.</p>
+          <p className="pn-muted">Ana sayfada ilk 6 proje görünür. Yeni bir başarı geldiğinde &quot;Başarı etiketi&quot;ni doldur, kart parlak rozetle öne çıkar. En üste taşımak için &quot;Yukarı&quot;ya bas.</p>
           {s.projects.map((p, i) => {
             const set = (patch: Partial<typeof p>) => up("projects", s.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
               <div key={i} className="pn-subcard">
                 <Text label="Proje adı" value={p.title} onChange={(v) => set({ title: v })} />
+                <Text label="Başarı etiketi (parlak rozet)" value={p.award} onChange={(v) => set({ award: v })} hint="Örn. Türkiye 3.'sü, Türkiye finali. Başarı yoksa boş bırak." />
                 <Text label="Kısa açıklama" value={p.tagline} onChange={(v) => set({ tagline: v })} />
                 <Area label="Ayrıntı (Projeler sayfasında)" value={p.text} onChange={(v) => set({ text: v })} rows={3} />
                 <ImageInput label="Kapak fotoğrafı" folder="projects" defaultValue={p.image} onChange={(u) => set({ image: u })} />
+                <div className="pn-field"><span>Etiketler</span><Chips value={p.tags} onChange={(v) => set({ tags: v })} /></div>
                 <PhotoList label="Proje galerisi" folder="projects" value={p.gallery} onChange={(g) => set({ gallery: g })} />
                 <Text label="Haber bağlantısı (altta 'Habere git' butonu olur)" value={p.url} onChange={(v) => set({ url: v })} inputMode="url" />
                 <div className="pn-row">
@@ -137,7 +139,7 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
               </div>
             );
           })}
-          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "", gallery: [] }])}>+ Proje ekle</button>
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "", gallery: [], tags: [], award: "" }])}>+ Proje ekle</button>
         </fieldset>
       )}
 
@@ -258,7 +260,7 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
       {tab === "linkler" && (
         <fieldset className="pn-group">
           <legend>/linkler sayfası (Instagram bio)</legend>
-          <p className="pn-muted">Başvuru, WhatsApp, Başarı Duvarı ve Programlar her zaman var. Buraya ek bağlantı ekleyebilirsiniz.</p>
+          <p className="pn-muted">Başvuru, WhatsApp, Projeler, Galeri ve Mentörlük her zaman var. Buraya ek bağlantı ekleyebilirsiniz.</p>
           {s.links.map((l, i) => (
             <div key={i} className="pn-subcard">
               <Text label="Yazı" value={l.label} onChange={(v) => up("links", s.links.map((x, j) => (j === i ? { ...x, label: v } : x)))} />

@@ -20,7 +20,7 @@ export function ApplyForm({ programs, waHref }: { programs: string[]; waHref: st
         <p>Başvurunuz bana ulaştı. En kısa sürede sizi arayacağım.</p>
         <div className="actions">
           <a className="btn btn-wa" href={waHref} target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp&apos;tan yazın</a>
-          <Link className="btn btn-alt" href="/basarilar">Başarıları gör</Link>
+          <Link className="btn btn-alt" href="/projeler">Projeleri gör</Link>
         </div>
       </div>
     );

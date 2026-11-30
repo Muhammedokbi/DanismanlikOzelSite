@@ -220,32 +220,23 @@ export async function setSocialStatus(id: string, status: "new" | "hidden") {
   await supabase.from("social_posts").update({ status }).eq("id", id);
 }
 
-// Gelen gönderiyi Başarı Duvarı'na taşır ve düzenleme ekranını açar
+// Gelen gönderiyi projelere "başarı" rozetiyle ekler ve düzenleme ekranını açar
 export async function promoteToAchievement(id: string) {
   const { supabase } = await requireAdmin();
   const { data: p } = await supabase.from("social_posts").select("*").eq("id", id).single();
   if (!p) return;
-  if (p.achievement_id) redirect(`/panel/basarilar/${p.achievement_id}`);
+  if (p.status === "achievement") redirect("/panel/ayarlar?sekme=projeler");
   const lines = String(p.caption ?? "").split("\n").map((l: string) => l.trim()).filter(Boolean);
   const title = (lines[0] ?? "Yeni başarı").replace(/[#@]\S+/g, "").trim().slice(0, 120) || "Yeni başarı";
-  const body = lines.slice(1).join("\n\n").replace(/(^|\s)#\S+/g, "").trim();
-  const { data: a, error } = await supabase
-    .from("achievements")
-    .insert({
-      title,
-      slug: await uniqueSlug(supabase, "achievements", title),
-      body: body || null,
-      image_url: p.image_url,
-      happened_on: (p.posted_at ?? new Date().toISOString()).slice(0, 10),
-      source: p.source,
-      source_url: p.url,
-      category: "Proje",
-      published: true,
-    })
-    .select("id")
-    .single();
-  if (error || !a) return;
-  await supabase.from("social_posts").update({ status: "achievement", achievement_id: a.id }).eq("id", id);
-  updateTag("achievements");
-  redirect(`/panel/basarilar/${a.id}?yeni=1`);
+  const text = lines.slice(1).join("\n\n").replace(/(^|\s)#\S+/g, "").trim();
+  const tags = Array.from(new Set((String(p.caption ?? "").match(/#([\p{L}\p{N}_]+)/gu) ?? []).map((t: string) => t.slice(1)))).slice(0, 5);
+  const { data: row } = await supabase.from("settings").select("data").eq("id", 1).maybeSingle();
+  const current = mergeSettings((row?.data as Partial<Settings>) ?? null);
+  const project = { title, tagline: "", text, image: p.image_url ?? "", url: p.url, gallery: [], tags, award: "Yeni başarı" };
+  const data = { ...current, projects: [project, ...current.projects] };
+  const { error } = await supabase.from("settings").upsert({ id: 1, data, updated_at: new Date().toISOString() });
+  if (error) return;
+  await supabase.from("social_posts").update({ status: "achievement" }).eq("id", id);
+  updateTag("settings");
+  redirect("/panel/ayarlar?sekme=projeler&eklendi=1");
 }

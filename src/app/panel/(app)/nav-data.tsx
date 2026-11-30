@@ -23,7 +23,7 @@ export function Icon({ name }: { name: IconName }) {
 
 export const mainLinks: { href: string; label: string; icon: IconName }[] = [
   { href: "/panel", label: "Özet", icon: "home" },
-  { href: "/panel/basarilar", label: "Başarılar", icon: "star" },
+  { href: "/panel/projeler-duzenle", label: "Projeler", icon: "star" },
   { href: "/panel/sosyal", label: "Gelenler", icon: "inbox" },
   { href: "/panel/basvurular", label: "Başvurular", icon: "form" },
 ];

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getAchievements, getSettings } from "@/lib/data";
+import { getSettings } from "@/lib/data";
+import { slugify } from "@/lib/format";
 import { waLink } from "@/lib/format";
 import s from "./linkler.module.css";
 
@@ -11,13 +12,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Links() {
-  const [st, latest] = await Promise.all([getSettings(), getAchievements(1)]);
-  const last = latest[0];
+  const st = await getSettings();
+  const last = st.projects.find((p) => p.title && p.award);
   const links = [
     { href: "/basvur", label: "Mentörlük başvurusu", main: true },
     st.whatsapp ? { href: waLink(st.whatsapp, "Merhaba, mentörlük hakkında bilgi almak istiyorum."), label: "WhatsApp'tan yaz" } : null,
-    { href: "/basarilar", label: "Başarı Duvarı" },
-    { href: "/mentorluk", label: "Programlar" },
+    { href: "/projeler", label: "Projeler ve başarılar" },
+    { href: "/galeri", label: "Galeri" },
+    { href: "/mentorluk", label: "Mentörlük" },
     ...st.links.map((l) => ({ href: l.url, label: l.label })),
   ].filter(Boolean) as { href: string; label: string; main?: boolean }[];
 
@@ -40,8 +42,8 @@ export default async function Links() {
         ))}
       </ul>
       {last ? (
-        <Link className={s.latest} href={`/basarilar/${last.slug}`}>
-          <span className={s.hand}>Son başarı</span>
+        <Link className={s.latest} href={`/projeler/${slugify(last.title)}`}>
+          <span className={s.hand}>Son başarı: {last.award}</span>
           <span>{last.title}</span>
         </Link>
       ) : null}

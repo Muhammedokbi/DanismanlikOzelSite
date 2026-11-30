@@ -36,12 +36,13 @@ export const defaultSettings: Settings = {
     closing: "Çünkü gençlerin potansiyeli, okullarının tabelasına sığmaz.",
   },
   projects: [
-    { title: "Tamamlayıcı Potansiyeller", tagline: "Eğitimde görünmez sınırları aşmak", text: "", image: "", url: "", gallery: [] },
-    { title: "Polestar", tagline: "Kutup araştırmaları, Türkiye ikinciliği", text: "Danışmanlığını yaptığım Polestar Takımı, TÜBİTAK 2204-C Kutup Araştırmaları yarışmasında Türkiye ikincisi oldu (2024).", image: "", url: "https://zonguldak.meb.gov.tr/www/kutup-arastirmalarinda-turkiye-ikincisi-polestar-takimi-gururlandirdi/icerik/3768", gallery: [] },
-    { title: "Quantum VR", tagline: "Sanal gerçeklik ile kuantum eğitimi", text: "", image: "", url: "", gallery: [] },
-    { title: "Sessizliğin Sesi", tagline: "İşitme engelli bireyler için erişilebilir teknoloji", text: "", image: "", url: "", gallery: [] },
-    { title: "İnsansız Hava Aracı", tagline: "Kurumlar arası iş birliği, Türkiye üçüncülüğü", text: "Aeromind İHA Takımı, TEKNOFEST Liseler Arası İnsansız Hava Araçları Yarışması'nda Türkiye üçüncüsü oldu (2026).", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/aeromind-iha-atolyesi.jpg", url: "https://www.zhaber.com.tr/eregli-bilsem-teknofesti-salladi-iki-turkiye-derecesi", gallery: [] },
-    { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "", gallery: [] },
+    { title: "Tamamlayıcı Potansiyeller", tagline: "Eğitimde görünmez sınırları aşmak", text: "", image: "", url: "", gallery: [], tags: ["Toplumsal etki"], award: "" },
+    { title: "İnsansız Hava Aracı", tagline: "Aeromind İHA Takımı, kurumlar arası iş birliği", text: "Rehberliğini yaptığım Aeromind İHA Takımı, TEKNOFEST Liseler Arası İnsansız Hava Araçları Yarışması'nda Türkiye üçüncüsü oldu (2026).\n\nTakım: Suveybe Yüksel, Neşe Bahadır, Tuğçe Yıldırım, Ahmet Emre Yaşar, Nuri Demir Dikmen, Batuhan Tektaş.", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/aeromind-iha-atolyesi.jpg", url: "https://www.zhaber.com.tr/eregli-bilsem-teknofesti-salladi-iki-turkiye-derecesi", gallery: [], tags: ["TEKNOFEST", "İHA", "Öğrenci takımı"], award: "Türkiye 3.'sü" },
+    { title: "Polestar", tagline: "Kutup araştırmaları", text: "Danışmanlığını yaptığım Polestar Takımı, TÜBİTAK 2204-C Kutup Araştırmaları yarışmasında Türkiye ikincisi oldu (2024).", image: "", url: "https://zonguldak.meb.gov.tr/www/kutup-arastirmalarinda-turkiye-ikincisi-polestar-takimi-gururlandirdi/icerik/3768", gallery: [], tags: ["TÜBİTAK", "Bilim"], award: "Türkiye 2.'si" },
+    { title: "İklim Değişikliği Araştırması", tagline: "Lise öğrencileriyle TÜBİTAK 2204-C projesi", text: "Danışmanlığını üstlendiğim öğrencilerimiz, TÜBİTAK 2204-C Lise Öğrencileri İklim Değişikliği Araştırma Projeleri Yarışması'nın Türkiye finaline yükseldi (2026).\n\nFinalist öğrenciler: Suveybe Yüksel, Nuri Demir Dikmen ve Ahmet Emre Yaşar.", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/tubitak-2204c-ogrenciler.jpg", url: "", gallery: [], tags: ["TÜBİTAK", "İklim"], award: "Türkiye finali" },
+    { title: "Quantum VR", tagline: "Sanal gerçeklik ile kuantum eğitimi", text: "", image: "", url: "", gallery: [], tags: ["Sanal gerçeklik"], award: "" },
+    { title: "Sessizliğin Sesi", tagline: "İşitme engelli bireyler için erişilebilir teknoloji", text: "", image: "", url: "", gallery: [], tags: ["Erişilebilirlik"], award: "" },
+    { title: "FOCUS", tagline: "Gençlik ve teknoloji girişimciliği", text: "", image: "", url: "", gallery: [], tags: ["Girişimcilik"], award: "" },
   ],
   gallery: [
     { url: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/genctek-zirvesi-plaket.jpg", caption: "GençTek Zirvesi, Ankara" },
@@ -82,7 +83,7 @@ export const defaultSettings: Settings = {
   menu: [
     { key: "projeler", label: "Projeler", visible: true },
     { key: "mentorluk", label: "Mentörlük", visible: true },
-    { key: "basarilar", label: "Başarılar", visible: true },
+    { key: "basarilar", label: "Başarılar", visible: false },
     { key: "galeri", label: "Galeri", visible: true },
     { key: "hakkimda", label: "Hakkımda", visible: true },
     { key: "blog", label: "Blog", visible: false },
@@ -92,7 +93,6 @@ export const defaultSettings: Settings = {
     { key: "motto", label: "Eğitim. Teknoloji. Etki.", visible: true },
     { key: "projects", label: "Öne çıkan projeler", visible: true },
     { key: "manifesto", label: "Manifesto", visible: true },
-    { key: "achievements", label: "Son başarılar", visible: false },
     { key: "programs", label: "Mentörlük süreci", visible: true },
     { key: "parents", label: "Veliler için kısaca", visible: true },
     { key: "posts", label: "Blog yazıları", visible: false },
@@ -123,7 +123,7 @@ Başvuru sonuçlandıktan sonra en fazla 2 yıl saklanır, ardından silinir.
 Haklarınız
 KVKK madde 11 kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme haklarına sahipsiniz. Talepleriniz için yukarıdaki e-posta adresine yazabilirsiniz.
 
-18 yaşından küçük öğrenciler için başvuru, veli veya yasal temsilci tarafından ya da onun izniyle yapılmalıdır. Başarı Duvarı'nda öğrenci adı veya fotoğrafı yalnızca velinin izniyle yayınlanır.`,
+18 yaşından küçük öğrenciler için başvuru, veli veya yasal temsilci tarafından ya da onun izniyle yapılmalıdır. Sitede öğrenci adı veya fotoğrafı yalnızca velinin izniyle yayınlanır.`,
 };
 
 export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
@@ -134,7 +134,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.apply = { ...defaultSettings.apply, ...(saved?.apply ?? {}) };
   s.about = { ...defaultSettings.about, ...(saved?.about ?? {}) };
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
-  s.projects = (s.projects ?? []).map((p) => ({ ...p, gallery: p.gallery ?? [] }));
+  s.projects = (s.projects ?? []).map((p) => ({ ...p, gallery: p.gallery ?? [], tags: p.tags ?? [], award: p.award ?? "" }));
   s.motto = { ...defaultSettings.motto, ...(saved?.motto ?? {}) };
   s.manifesto = { ...defaultSettings.manifesto, ...(saved?.manifesto ?? {}) };
   // Menü/bölüm listelerine sonradan eklenen anahtarları da göster

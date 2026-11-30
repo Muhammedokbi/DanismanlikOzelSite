@@ -17,8 +17,10 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
                 <span className="project-mark" aria-hidden="true"><b>{p.title.charAt(0)}</b><i>{p.title}</i></span>
               )}
             </div>
+            {p.award ? <Award text={p.award} /> : null}
             <h3>{p.title}</h3>
             {p.tagline ? <p className="project-tag">{p.tagline}</p> : null}
+            {p.tags.length ? <Tags tags={p.tags} /> : null}
             {detailed && p.text ? <p className="project-text">{p.text}</p> : null}
           </>
         );
@@ -28,6 +30,24 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+// Parlak başarı rozeti
+export function Award({ text, large }: { text: string; large?: boolean }) {
+  return (
+    <span className={`award ${large ? "award-lg" : ""}`}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9l-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z" /></svg>
+      <span className="sr-only">Başarı: </span>{text}
+    </span>
+  );
+}
+
+export function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="tags" aria-label="Etiketler">
+      {tags.filter(Boolean).map((t) => <li key={t}>#{t}</li>)}
     </ul>
   );
 }

@@ -274,3 +274,19 @@
 .lb-prev { left: 10px; } .lb-next { right: 10px; }
 .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgb(255 255 255 / .2); }
 .share.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Başarı rozeti: parlak altın, ışık geçişi */
+.award { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px 6px 10px; border-radius: 999px; overflow: hidden; isolation: isolate;
+  font: 700 13.5px/1 var(--sans); letter-spacing: .01em; color: #3a2a0c;
+  background: linear-gradient(135deg, #f6e3a8 0%, #e2b955 45%, #c9962e 70%, #f3d98c 100%);
+  box-shadow: 0 0 0 1px rgb(176 141 87 / .5), 0 6px 18px -6px rgb(201 150 46 / .75); }
+.award svg { color: #7a5410; filter: drop-shadow(0 1px 0 rgb(255 255 255 / .5)); }
+.award::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .75) 50%, transparent 70%); transform: translateX(-120%); }
+@media (prefers-reduced-motion: no-preference) { .award::after { animation: shine 3.2s ease-in-out infinite; } @keyframes shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } } }
+.award-lg { font-size: 15.5px; padding: 8px 16px 8px 12px; margin-top: 0; }
+.award-lg svg { width: 18px; height: 18px; }
+.project .award { margin-bottom: -2px; }
+
+/* Etiketler */
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags li { font: 600 12.5px/1 var(--sans); color: var(--ink); background: var(--skin); padding: 6px 9px; border-radius: 999px; }

@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { getSettings } from "@/lib/data";
 import { excerpt, paragraphs, slugify } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
+import { Award, Tags } from "@/components/Projects";
 
 async function findProject(slug: string) {
   const s = await getSettings();
@@ -41,8 +42,10 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article className="article">
       <Link className="back" href="/projeler">Projeler</Link>
+      {p.award ? <p style={{ marginBottom: 14 }}><Award text={p.award} large /></p> : null}
       <h1>{p.title}</h1>
       {p.tagline ? <p className="lede" style={{ marginTop: 14 }}>{p.tagline}</p> : null}
+      {p.tags.length ? <div style={{ marginTop: 14 }}><Tags tags={p.tags} /></div> : null}
       {p.image ? (
         <div className="cover" style={{ marginTop: 28 }}><Image src={p.image} alt={p.title} fill sizes="(min-width: 800px) 760px, 100vw" priority /></div>
       ) : null}

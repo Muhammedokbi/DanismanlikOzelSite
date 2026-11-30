@@ -21,7 +21,7 @@ export default async function Page() {
     <div className="pn-page">
       <header className="pn-head">
         <h1>Gelenler</h1>
-        <p className="pn-sub">Instagram ve LinkedIn gönderileri buraya düşer. &quot;Başarı yap&quot; dediğiniz gönderi Başarı Duvarı&apos;nda yayınlanır.</p>
+        <p className="pn-sub">Instagram ve LinkedIn gönderileri buraya düşer. &quot;Başarı olarak ekle&quot; dediğin gönderi parlak rozetle Projeler&apos;e eklenir.</p>
       </header>
 
       <section className="pn-card">
@@ -62,11 +62,11 @@ export default async function Page() {
                 </div>
                 {p.caption ? <p className="pn-caption">{p.caption}</p> : null}
                 <div className="pn-row pn-wrap">
-                  {p.status === "achievement" && p.achievement_id ? (
-                    <Link className="pn-btn pn-btn-soft pn-btn-sm" href={`/panel/basarilar/${p.achievement_id}`}>Başarı Duvarı&apos;nda ✓</Link>
+                  {p.status === "achievement" ? (
+                    <Link className="pn-btn pn-btn-soft pn-btn-sm" href="/panel/ayarlar?sekme=projeler">Projelerde ✓</Link>
                   ) : (
                     <>
-                      <ActionButton className="pn-btn pn-btn-main pn-btn-sm" action={promoteToAchievement.bind(null, p.id)}>Başarı yap</ActionButton>
+                      <ActionButton className="pn-btn pn-btn-main pn-btn-sm" action={promoteToAchievement.bind(null, p.id)}>Başarı olarak ekle</ActionButton>
                       <ActionButton className="pn-btn pn-btn-ghost pn-btn-sm" action={setSocialStatus.bind(null, p.id, "hidden")}>Gizle</ActionButton>
                     </>
                   )}

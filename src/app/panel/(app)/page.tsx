@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { getSettings } from "@/lib/data";
 import { getInstagramStatus, syncInstagramIfStale } from "@/lib/instagram";
 import type { Application, SocialPost } from "@/lib/types";
 
@@ -12,7 +13,7 @@ export default async function Dashboard() {
   const [apps, social, ach, ig] = await Promise.all([
     supabase.from("applications").select("*").order("created_at", { ascending: false }).limit(4),
     supabase.from("social_posts").select("*").eq("status", "new").order("posted_at", { ascending: false }).limit(4),
-    supabase.from("achievements").select("id", { count: "exact", head: true }).eq("published", true),
+    getSettings().then((s) => ({ count: s.projects.filter((p) => p.title).length })),
     getInstagramStatus().catch(() => null),
   ]);
   const newApps = ((apps.data ?? []) as Application[]).filter((a) => a.status === "new").length;
@@ -28,18 +29,18 @@ export default async function Dashboard() {
         <h1>Bugün ne ekleyelim?</h1>
       </header>
 
-      <Link href="/panel/basarilar/yeni" className="pn-hero-action">
+      <Link href="/panel/ayarlar?sekme=projeler&yeni=1" className="pn-hero-action">
         <span className="pn-plus" aria-hidden="true">+</span>
         <span>
-          <b>Başarı ekle</b>
-          <small>Fotoğraf, başlık, yayınla. 1 dakika.</small>
+          <b>Proje / başarı ekle</b>
+          <small>Fotoğraf, başlık, rozet, kaydet. 1 dakika.</small>
         </span>
       </Link>
 
       <ul className="pn-stats">
         <li><Link href="/panel/basvurular"><b>{newApps}</b><span>yeni başvuru</span></Link></li>
         <li><Link href="/panel/sosyal"><b>{inbox.length}</b><span>gelen gönderi</span></Link></li>
-        <li><Link href="/panel/basarilar"><b>{ach.count ?? 0}</b><span>yayındaki başarı</span></Link></li>
+        <li><Link href="/panel/ayarlar?sekme=projeler"><b>{ach.count ?? "—"}</b><span>projeler</span></Link></li>
       </ul>
 
       <section className="pn-card">
