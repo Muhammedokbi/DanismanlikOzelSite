@@ -1,0 +1,254 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { saveSettings, type Result } from "../actions";
+import { ImageInput, Msg, Submit } from "../ui";
+import type { Settings } from "@/lib/types";
+
+const TABS = [
+  { k: "metinler", l: "Metinler" },
+  { k: "gorunum", l: "Renk" },
+  { k: "menu", l: "Menü" },
+  { k: "anasayfa", l: "Ana sayfa" },
+  { k: "iletisim", l: "İletişim" },
+  { k: "linkler", l: "Linkler" },
+  { k: "kvkk", l: "KVKK" },
+] as const;
+type Tab = (typeof TABS)[number]["k"];
+
+const COLORS = [
+  { c: "#E46A1E", l: "Turuncu" },
+  { c: "#D4572E", l: "Kiremit" },
+  { c: "#C98A1B", l: "Hardal" },
+  { c: "#5E7A3A", l: "Zeytin" },
+  { c: "#2F6690", l: "Mavi" },
+  { c: "#8A3B6B", l: "Mürdüm" },
+];
+
+function move<T>(list: T[], i: number, d: -1 | 1): T[] {
+  const j = i + d;
+  if (j < 0 || j >= list.length) return list;
+  const next = [...list];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+}
+
+export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; tab?: string }) {
+  const [s, setS] = useState<Settings>(initial);
+  const [tab, setTab] = useState<Tab>((TABS.find((t) => t.k === startTab)?.k ?? "metinler") as Tab);
+  const [state, action] = useActionState<Result, FormData>(saveSettings, { ok: false });
+  const up = <K extends keyof Settings>(k: K, v: Settings[K]) => setS((p) => ({ ...p, [k]: v }));
+
+  return (
+    <form action={action} className="pn-form">
+      <input type="hidden" name="data" value={JSON.stringify(s)} />
+      <div className="pn-tabs-inline" role="tablist">
+        {TABS.map((t) => (
+          <button key={t.k} type="button" role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)}>{t.l}</button>
+        ))}
+      </div>
+
+      {tab === "metinler" && (
+        <>
+          <fieldset className="pn-group">
+            <legend>Ana sayfa girişi</legend>
+            <Text label="Büyük başlık" value={s.hero.title} onChange={(v) => up("hero", { ...s.hero, title: v })} />
+            <Area label="Kısa tanıtım" value={s.hero.text} onChange={(v) => up("hero", { ...s.hero, text: v })} rows={3} />
+            <Text label="Fotoğraf altındaki el yazısı not" value={s.hero.note} onChange={(v) => up("hero", { ...s.hero, note: v })} />
+            <ImageInput label="Portre fotoğrafı" folder="site" defaultValue={s.portrait} onChange={(u) => up("portrait", u)} />
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>Veliler için kısaca</legend>
+            <Text label="Başlık" value={s.parents.title} onChange={(v) => up("parents", { ...s.parents, title: v })} />
+            {s.parents.items.map((it, i) => (
+              <div key={i} className="pn-subcard">
+                <Text label={`Soru ${i + 1}`} value={it.q} onChange={(v) => up("parents", { ...s.parents, items: s.parents.items.map((x, j) => (j === i ? { ...x, q: v } : x)) })} />
+                <Text label="Cevap" value={it.a} onChange={(v) => up("parents", { ...s.parents, items: s.parents.items.map((x, j) => (j === i ? { ...x, a: v } : x)) })} />
+                <button type="button" className="pn-link-btn" onClick={() => up("parents", { ...s.parents, items: s.parents.items.filter((_, j) => j !== i) })}>Kaldır</button>
+              </div>
+            ))}
+            {s.parents.items.length < 4 ? <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("parents", { ...s.parents, items: [...s.parents.items, { q: "", a: "" }] })}>+ Soru ekle</button> : null}
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>Mentörlük süreci</legend>
+            <Text label="Başlık" value={s.mentorship.title} onChange={(v) => up("mentorship", { ...s.mentorship, title: v })} />
+            <Area label="Kısa açıklama" value={s.mentorship.text} onChange={(v) => up("mentorship", { ...s.mentorship, text: v })} rows={2} />
+            {s.mentorship.steps.map((st, i) => (
+              <div key={i} className="pn-subcard">
+                <Text label={`Adım ${i + 1}`} value={st.title} onChange={(v) => up("mentorship", { ...s.mentorship, steps: s.mentorship.steps.map((x, j) => (j === i ? { ...x, title: v } : x)) })} />
+                <Text label="Açıklama" value={st.text} onChange={(v) => up("mentorship", { ...s.mentorship, steps: s.mentorship.steps.map((x, j) => (j === i ? { ...x, text: v } : x)) })} />
+                <div className="pn-row">
+                  <button type="button" className="pn-link-btn" onClick={() => up("mentorship", { ...s.mentorship, steps: move(s.mentorship.steps, i, -1) })}>Yukarı</button>
+                  <button type="button" className="pn-link-btn" onClick={() => up("mentorship", { ...s.mentorship, steps: s.mentorship.steps.filter((_, j) => j !== i) })}>Kaldır</button>
+                </div>
+              </div>
+            ))}
+            <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("mentorship", { ...s.mentorship, steps: [...s.mentorship.steps, { title: "", text: "" }] })}>+ Adım ekle</button>
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>Başvuru çağrısı</legend>
+            <Text label="Başlık" value={s.apply.title} onChange={(v) => up("apply", { ...s.apply, title: v })} />
+            <Text label="Metin" value={s.apply.text} onChange={(v) => up("apply", { ...s.apply, text: v })} />
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>Hakkımda</legend>
+            <Text label="Başlık" value={s.about.title} onChange={(v) => up("about", { ...s.about, title: v })} />
+            <Area label="Tanıtım yazısı" value={s.about.text} onChange={(v) => up("about", { ...s.about, text: v })} rows={8} hint="Paragrafları boş satırla ayırın." />
+            <Text label="İmza (site altında el yazısıyla)" value={s.signature} onChange={(v) => up("signature", v)} />
+          </fieldset>
+        </>
+      )}
+
+      {tab === "gorunum" && (
+        <fieldset className="pn-group">
+          <legend>Vurgu rengi</legend>
+          <p className="pn-muted">Butonlar, el yazısı notlar ve çizgiler bu renkte olur. Zemin her zaman krem kalır.</p>
+          <div className="pn-swatches">
+            {COLORS.map((c) => (
+              <button key={c.c} type="button" className="pn-swatch" aria-pressed={s.accent.toLowerCase() === c.c.toLowerCase()} onClick={() => up("accent", c.c)}>
+                <span style={{ background: c.c }} />{c.l}
+              </button>
+            ))}
+          </div>
+          <label className="pn-field pn-color">
+            <span>Özel renk</span>
+            <span className="pn-row">
+              <input type="color" value={s.accent} onChange={(e) => up("accent", e.target.value.toUpperCase())} />
+              <input value={s.accent} onChange={(e) => up("accent", e.target.value)} maxLength={7} />
+            </span>
+          </label>
+          <div className="pn-preview" style={{ ["--accent" as string]: s.accent }}>
+            <span className="pn-preview-btn">Başvuru yap</span>
+            <span className="pn-preview-hand">2025 Yılın Öğretmeni</span>
+          </div>
+        </fieldset>
+      )}
+
+      {tab === "menu" && (
+        <fieldset className="pn-group">
+          <legend>Üst menü</legend>
+          <p className="pn-muted">Kapalı olan sayfa menüde görünmez. Sırayı oklarla değiştirin.</p>
+          <ul className="pn-order">
+            {s.menu.map((m, i) => (
+              <li key={m.key}>
+                <label className="pn-switch"><input type="checkbox" checked={m.visible} onChange={(e) => up("menu", s.menu.map((x, j) => (j === i ? { ...x, visible: e.target.checked } : x)))} /><span className="sr-only">Görünür</span></label>
+                <input className="pn-order-input" value={m.label} onChange={(e) => up("menu", s.menu.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} aria-label="Menü adı" />
+                <span className="pn-order-btns">
+                  <button type="button" aria-label="Yukarı" onClick={() => up("menu", move(s.menu, i, -1))}>↑</button>
+                  <button type="button" aria-label="Aşağı" onClick={() => up("menu", move(s.menu, i, 1))}>↓</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
+
+      {tab === "anasayfa" && (
+        <fieldset className="pn-group">
+          <legend>Ana sayfa bölümleri</legend>
+          <p className="pn-muted">Giriş bölümü her zaman en üstte. Diğerlerini açıp kapatın, sıralayın.</p>
+          <ul className="pn-order">
+            {s.home.map((m, i) => (
+              <li key={m.key}>
+                <label className="pn-switch"><input type="checkbox" checked={m.visible} onChange={(e) => up("home", s.home.map((x, j) => (j === i ? { ...x, visible: e.target.checked } : x)))} /><span>{m.label}</span></label>
+                <span className="pn-order-btns">
+                  <button type="button" aria-label="Yukarı" onClick={() => up("home", move(s.home, i, -1))}>↑</button>
+                  <button type="button" aria-label="Aşağı" onClick={() => up("home", move(s.home, i, 1))}>↓</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <legend className="pn-legend2">Başarı kategorileri</legend>
+          <Chips value={s.categories} onChange={(v) => up("categories", v)} />
+        </fieldset>
+      )}
+
+      {tab === "iletisim" && (
+        <fieldset className="pn-group">
+          <legend>Kimlik ve iletişim</legend>
+          <Text label="Ad soyad" value={s.name} onChange={(v) => up("name", v)} />
+          <Text label="Kısa ad (logo)" value={s.shortName} onChange={(v) => up("shortName", v)} />
+          <Text label="Unvan" value={s.role} onChange={(v) => up("role", v)} />
+          <Text label="WhatsApp numarası" value={s.whatsapp} onChange={(v) => up("whatsapp", v)} hint="Örn. 0541 130 19 80" inputMode="tel" />
+          <Text label="E-posta" value={s.email} onChange={(v) => up("email", v)} inputMode="email" />
+          <Text label="Instagram adresi" value={s.instagram} onChange={(v) => up("instagram", v)} inputMode="url" />
+          <Text label="LinkedIn adresi" value={s.linkedin} onChange={(v) => up("linkedin", v)} inputMode="url" />
+          <Text label="Konum" value={s.location} onChange={(v) => up("location", v)} />
+        </fieldset>
+      )}
+
+      {tab === "linkler" && (
+        <fieldset className="pn-group">
+          <legend>/linkler sayfası (Instagram bio)</legend>
+          <p className="pn-muted">Başvuru, WhatsApp, Başarı Duvarı ve Programlar her zaman var. Buraya ek bağlantı ekleyebilirsiniz.</p>
+          {s.links.map((l, i) => (
+            <div key={i} className="pn-subcard">
+              <Text label="Yazı" value={l.label} onChange={(v) => up("links", s.links.map((x, j) => (j === i ? { ...x, label: v } : x)))} />
+              <Text label="Bağlantı" value={l.url} onChange={(v) => up("links", s.links.map((x, j) => (j === i ? { ...x, url: v } : x)))} inputMode="url" />
+              <div className="pn-row">
+                <button type="button" className="pn-link-btn" onClick={() => up("links", move(s.links, i, -1))}>Yukarı</button>
+                <button type="button" className="pn-link-btn" onClick={() => up("links", s.links.filter((_, j) => j !== i))}>Kaldır</button>
+              </div>
+            </div>
+          ))}
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("links", [...s.links, { label: "", url: "https://" }])}>+ Bağlantı ekle</button>
+        </fieldset>
+      )}
+
+      {tab === "kvkk" && (
+        <fieldset className="pn-group">
+          <legend>KVKK aydınlatma metni</legend>
+          <p className="pn-muted">Başvuru formundaki onay kutusu bu metne bağlanır. Bir hukukçuya kontrol ettirmeniz önerilir.</p>
+          <Area label="Metin" value={s.kvkk} onChange={(v) => up("kvkk", v)} rows={18} hint="Başlıkları ayrı satıra, paragrafları boş satırla ayırın." />
+        </fieldset>
+      )}
+
+      <div className="pn-sticky-actions">
+        <Submit>Kaydet</Submit>
+        <Msg state={state} />
+      </div>
+    </form>
+  );
+}
+
+function Text({ label, value, onChange, hint, inputMode }: { label: string; value: string; onChange: (v: string) => void; hint?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"] }) {
+  return (
+    <label className="pn-field">
+      <span>{label}{hint ? <small> {hint}</small> : null}</span>
+      <input value={value} onChange={(e) => onChange(e.target.value)} inputMode={inputMode} />
+    </label>
+  );
+}
+
+function Area({ label, value, onChange, rows = 4, hint }: { label: string; value: string; onChange: (v: string) => void; rows?: number; hint?: string }) {
+  return (
+    <label className="pn-field">
+      <span>{label}{hint ? <small> {hint}</small> : null}</span>
+      <textarea value={value} rows={rows} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+}
+
+function Chips({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const [draft, setDraft] = useState("");
+  return (
+    <div className="pn-field">
+      <div className="pn-chips">
+        {value.map((c) => (
+          <span key={c} className="pn-chip pn-chip-static">
+            {c}
+            <button type="button" aria-label={`${c} kaldır`} onClick={() => onChange(value.filter((x) => x !== c))}>×</button>
+          </span>
+        ))}
+      </div>
+      <div className="pn-row">
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Yeni kategori" aria-label="Yeni kategori" />
+        <button type="button" className="pn-btn pn-btn-soft" onClick={() => { const v = draft.trim(); if (v && !value.includes(v)) onChange([...value, v]); setDraft(""); }}>Ekle</button>
+      </div>
+    </div>
+  );
+}

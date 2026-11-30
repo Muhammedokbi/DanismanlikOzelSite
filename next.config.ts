@@ -1,9 +1,31 @@
 import type { NextConfig } from "next";
 
+const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : [],
+  },
+  experimental: {
+    serverActions: { bodySizeLimit: "10mb" },
+  },
+  async redirects() {
+    // Eski PHP sayfalarından yenilerine kalıcı yönlendirme (Google sıralaması korunur)
+    return [
+      { source: "/index.php", destination: "/", permanent: true },
+      { source: "/hakkimda.php", destination: "/hakkimda", permanent: true },
+      { source: "/ozgecmis.php", destination: "/hakkimda", permanent: true },
+      { source: "/basarilar.php", destination: "/basarilar", permanent: true },
+      { source: "/basinda-biz.php", destination: "/hakkimda", permanent: true },
+      { source: "/galeri.php", destination: "/basarilar", permanent: true },
+      { source: "/iletisim.php", destination: "/basvur", permanent: true },
+      { source: "/blog/index.php", destination: "/blog", permanent: true },
+      { source: "/admin/:path*", destination: "/panel", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

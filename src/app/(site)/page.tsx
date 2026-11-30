@@ -1,0 +1,117 @@
+import Link from "next/link";
+import { getAchievements, getPosts, getPrograms, getSettings } from "@/lib/data";
+import { shortDate, waLink, excerpt } from "@/lib/format";
+import { Portrait } from "@/components/Portrait";
+import { AchievementCard } from "@/components/AchievementCard";
+import type { HomeSectionKey, Settings } from "@/lib/types";
+
+export default async function Home() {
+  const s = await getSettings();
+  const sections = s.home.filter((h) => h.visible);
+
+  return (
+    <>
+      <section className="hero">
+        <div>
+          <h1>{s.hero.title}</h1>
+          <p className="lede">{s.hero.text}</p>
+          <div className="actions">
+            <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
+            {s.whatsapp ? (
+              <a className="btn btn-alt" href={waLink(s.whatsapp, "Merhaba, mentörlük hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener">
+                WhatsApp&apos;tan sor
+              </a>
+            ) : null}
+          </div>
+        </div>
+        <Portrait src={s.portrait} alt={s.name} note={s.hero.note} priority />
+      </section>
+
+      {sections.map((sec) => (
+        <Section key={sec.key} k={sec.key} s={s} />
+      ))}
+    </>
+  );
+}
+
+async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
+  switch (k) {
+    case "parents":
+      return (
+        <section className="notebook" aria-labelledby="veliler">
+          <h2 id="veliler">{s.parents.title}</h2>
+          <ul className="facts">
+            {s.parents.items.map((i) => (
+              <li key={i.q}><b>{i.q}</b><span>{i.a}</span></li>
+            ))}
+          </ul>
+        </section>
+      );
+    case "achievements": {
+      const items = await getAchievements(6);
+      if (!items.length) return null;
+      return (
+        <section className="sec" aria-labelledby="basarilar">
+          <div className="sec-head">
+            <h2 id="basarilar" className="h-sec">Son başarılar</h2>
+            <Link href="/basarilar">Tümünü gör</Link>
+          </div>
+          <ul className="grid">
+            {items.map((a) => <li key={a.id}><AchievementCard a={a} /></li>)}
+          </ul>
+        </section>
+      );
+    }
+    case "programs": {
+      const programs = await getPrograms();
+      return (
+        <section className="band" aria-labelledby="mentorluk">
+          <div className="band-inner split">
+            <div>
+              <h2 id="mentorluk" className="h-sec">{s.mentorship.title}</h2>
+              <p style={{ marginTop: 16 }}>{s.mentorship.text}</p>
+              {programs.length ? <p style={{ marginTop: 20 }}><Link className="btn btn-alt" href="/mentorluk">Programları gör</Link></p> : null}
+            </div>
+            <ol className="steps">
+              {s.mentorship.steps.map((st) => (
+                <li key={st.title}><div><b>{st.title}</b><span>{st.text}</span></div></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    }
+    case "posts": {
+      const posts = await getPosts(4);
+      if (!posts.length) return null;
+      return (
+        <section className="sec" aria-labelledby="blog">
+          <div className="sec-head">
+            <h2 id="blog" className="h-sec">Yazılar</h2>
+            <Link href="/blog">Tümü</Link>
+          </div>
+          <ul className="rows">
+            {posts.map((p) => (
+              <li key={p.id}>
+                <Link className="row" href={`/blog/${p.slug}`}>
+                  <time dateTime={p.published_on}>{shortDate(p.published_on)}</time>
+                  <div><h3>{p.title}</h3>{p.excerpt ? <p>{excerpt(p.excerpt, 110)}</p> : null}</div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
+    case "apply":
+      return (
+        <section className="sec" aria-labelledby="basvur">
+          <h2 id="basvur" className="h-sec">{s.apply.title}</h2>
+          <p className="lede" style={{ marginTop: 14 }}>{s.apply.text}</p>
+          <div className="actions" style={{ marginTop: 24 }}>
+            <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
+          </div>
+        </section>
+      );
+  }
+}

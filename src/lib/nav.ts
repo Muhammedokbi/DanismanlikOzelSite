@@ -1,0 +1,8 @@
+import type { MenuKey } from "./types";
+export const MENU_HREF: Record<MenuKey, string> = {
+  mentorluk: "/mentorluk",
+  basarilar: "/basarilar",
+  hakkimda: "/hakkimda",
+  blog: "/blog",
+  basvur: "/basvur",
+};
