@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidateTag } from "next/cache";
+import { after } from "next/server";
+import { notifyAdmins } from "@/lib/push";
 import { adminClient } from "@/lib/supabase/admin";
 
 export type ApplyState = { ok: boolean; error?: string };
@@ -48,5 +50,12 @@ export async function submitApplication(_: ApplyState, form: FormData): Promise<
     return { ok: false, error: "Başvuru şu an kaydedilemedi. Lütfen WhatsApp'tan yazın." };
   }
   revalidateTag("applications", "max");
+  after(() =>
+    notifyAdmins({
+      title: "Yeni başvuru",
+      body: `${data.student_name}${data.grade ? ` (${data.grade})` : ""}, veli: ${data.parent_name}`,
+      url: "/panel/basvurular",
+    }).catch(() => 0),
+  );
   return { ok: true };
 }

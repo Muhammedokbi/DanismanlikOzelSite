@@ -5,6 +5,7 @@ import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
 import { Manifesto, ProjectGrid } from "@/components/Projects";
 import { PersonJsonLd } from "@/components/JsonLd";
+import { Testimonials } from "@/components/Testimonials";
 import type { HomeSectionKey, Settings } from "@/lib/types";
 
 export default async function Home() {
@@ -57,6 +58,8 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
         </section>
       );
     }
+    case "testimonials":
+      return <Testimonials items={s.testimonials} />;
     case "projects":
       if (!s.projects.some((p) => p.title)) return null;
       return (

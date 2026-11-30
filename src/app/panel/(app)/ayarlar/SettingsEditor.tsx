@@ -10,6 +10,8 @@ const TABS = [
   { k: "projeler", l: "Projeler" },
   { k: "manifesto", l: "Manifesto" },
   { k: "galeri", l: "Galeri" },
+  { k: "yorumlar", l: "Yorumlar" },
+  { k: "english", l: "English" },
   { k: "gorunum", l: "Renk" },
   { k: "menu", l: "Menü" },
   { k: "anasayfa", l: "Ana sayfa" },
@@ -140,6 +142,50 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
             );
           })}
           <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "", gallery: [], tags: [], award: "" }])}>+ Proje ekle</button>
+        </fieldset>
+      )}
+
+      {tab === "yorumlar" && (
+        <fieldset className="pn-group">
+          <legend>Veli ve öğrenci yorumları</legend>
+          <p className="pn-muted">Ana sayfada görünür. Sadece gerçek yorumları, kişinin izniyle ekle. Hiç yorum yoksa bölüm gizlenir.</p>
+          {s.testimonials.map((t, i) => (
+            <div key={i} className="pn-subcard">
+              <Area label="Yorum" value={t.quote} rows={3} onChange={(v) => up("testimonials", s.testimonials.map((x, j) => (j === i ? { ...x, quote: v } : x)))} />
+              <div className="pn-2col">
+                <Text label="Ad" value={t.name} onChange={(v) => up("testimonials", s.testimonials.map((x, j) => (j === i ? { ...x, name: v } : x)))} hint="Örn. Ayşe K." />
+                <Text label="Kim?" value={t.role} onChange={(v) => up("testimonials", s.testimonials.map((x, j) => (j === i ? { ...x, role: v } : x)))} hint="Örn. 7. sınıf velisi" />
+              </div>
+              <div className="pn-row">
+                <button type="button" className="pn-link-btn" onClick={() => up("testimonials", move(s.testimonials, i, -1))}>Yukarı</button>
+                <button type="button" className="pn-link-btn" onClick={() => up("testimonials", s.testimonials.filter((_, j) => j !== i))}>Kaldır</button>
+              </div>
+            </div>
+          ))}
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("testimonials", [...s.testimonials, { quote: "", name: "", role: "" }])}>+ Yorum ekle</button>
+        </fieldset>
+      )}
+
+      {tab === "english" && (
+        <fieldset className="pn-group">
+          <legend>İngilizce sayfa (/en)</legend>
+          <p className="pn-muted">Fotoğraflar, proje adları ve iletişim bilgileri Türkçe siteden gelir. Burada sadece İngilizce metinler var.</p>
+          <Text label="Title" value={s.en.role} onChange={(v) => up("en", { ...s.en, role: v })} />
+          <Text label="Headline" value={s.en.heroTitle} onChange={(v) => up("en", { ...s.en, heroTitle: v })} />
+          <Area label="Intro" value={s.en.heroText} rows={2} onChange={(v) => up("en", { ...s.en, heroText: v })} />
+          <Text label="Motto sentence" value={s.en.mottoLine} onChange={(v) => up("en", { ...s.en, mottoLine: v })} />
+          <Area label="About" value={s.en.aboutText} rows={10} onChange={(v) => up("en", { ...s.en, aboutText: v })} />
+          <Text label="Manifesto title" value={s.en.manifestoTitle} onChange={(v) => up("en", { ...s.en, manifestoTitle: v })} />
+          <Area label="Manifesto (one paragraph per line)" value={s.en.manifestoLines.join("\n")} rows={6} onChange={(v) => up("en", { ...s.en, manifestoLines: v.split("\n") })} />
+          <Text label="Manifesto closing" value={s.en.manifestoClosing} onChange={(v) => up("en", { ...s.en, manifestoClosing: v })} />
+          {s.projects.filter((p) => p.title).map((p) => (
+            <Text key={p.title} label={`Project: ${p.title}`} value={s.en.projectTaglines[p.title] ?? ""} onChange={(v) => up("en", { ...s.en, projectTaglines: { ...s.en.projectTaglines, [p.title]: v } })} />
+          ))}
+          {Array.from(new Set(s.projects.map((p) => p.award).filter(Boolean))).map((a) => (
+            <Text key={a} label={`Badge: ${a}`} value={s.en.awards[a] ?? ""} onChange={(v) => up("en", { ...s.en, awards: { ...s.en.awards, [a]: v } })} />
+          ))}
+          <Text label="Contact title" value={s.en.contactTitle} onChange={(v) => up("en", { ...s.en, contactTitle: v })} />
+          <Text label="Contact text" value={s.en.contactText} onChange={(v) => up("en", { ...s.en, contactText: v })} />
         </fieldset>
       )}
 

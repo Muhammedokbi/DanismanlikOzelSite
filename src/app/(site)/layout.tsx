@@ -29,6 +29,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
             <Link key={i.href} href={i.href} className={i.href === "/basvur" ? "nav-cta" : undefined}>{i.label}</Link>
           ))}
         </nav>
+        <Link className="lang" href="/en" hrefLang="en" lang="en">EN</Link>
         <MobileMenu items={items} />
       </header>
       <main id="icerik">{children}</main>

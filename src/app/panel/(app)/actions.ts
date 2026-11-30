@@ -240,3 +240,18 @@ export async function promoteToAchievement(id: string) {
   updateTag("settings");
   redirect("/panel/ayarlar?sekme=projeler&eklendi=1");
 }
+
+// ===== Bildirimler =====
+export async function savePushSubscription(sub: string): Promise<Result> {
+  await requireAdmin();
+  try {
+    const parsed = JSON.parse(sub);
+    if (!parsed?.endpoint) throw new Error("abonelik yok");
+    const { addSubscription, notifyAdmins } = await import("@/lib/push");
+    await addSubscription(parsed);
+    const sent = await notifyAdmins({ title: "Bildirimler açık", body: "Yeni başvuru gelince buraya haber vereceğim.", url: "/panel/basvurular" });
+    return { ok: true, message: sent ? "Bildirimler açık. Deneme bildirimi gönderildi." : "Kaydedildi ama deneme bildirimi gönderilemedi." };
+  } catch {
+    return { ok: false, message: "Bildirim kaydı yapılamadı." };
+  }
+}

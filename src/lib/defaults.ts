@@ -54,6 +54,40 @@ export const defaultSettings: Settings = {
     { url: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/paydaslar-kahvaltisi.jpg", caption: "Kurumsal ziyaretler ve forumlar" },
     { url: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/yilin-ogretmeni-cicekler.jpg", caption: "2025 Yılın Öğretmeni" },
   ],
+  testimonials: [],
+  en: {
+    role: "Educator, Educational Technology Specialist, Trainer and Mentor",
+    heroTitle: "Discovering potential, turning knowledge into value.",
+    heroText: "I work at the intersection of technology, education and human potential for sustainable change.",
+    stats: ["years in education", "Teacher of the Year", "projects and trainings"],
+    mottoLine: "Turning knowledge into production, and production into social good.",
+    aboutTitle: "About me",
+    aboutText: "I am an educator working at the intersection of education, technology and social impact, focused on learning, making and developing human potential.\n\nI graduated from the Department of Computer Education and Instructional Technology at Balıkesir University, Necatibey Faculty of Education, and completed a master's degree with thesis in Curriculum and Instruction at Zonguldak Bülent Ecevit University.\n\nI teach information technologies and software at the Karadeniz Ereğli Şahinde Hayrettin Yavuz Science and Art Center (BİLSEM), working on artificial intelligence, robotics, scientific research, virtual reality and innovative educational technologies.\n\nThroughout my career I have mentored projects that build young people's scientific thinking, problem solving, entrepreneurship and technology development skills. With my students we have achieved results in TÜBİTAK, TEKNOFEST and international robotics competitions. In 2025 I was selected Teacher of the Year by the Turkish Ministry of National Education, representing Zonguldak.\n\nAlongside teaching, I give trainings on artificial intelligence in education, digital transformation, project development and innovative learning approaches. I mentor entrepreneurs in educational technology, develop national and international youth projects and lead interdisciplinary collaborations.\n\nI believe equal opportunity in education is possible not only when young people can access the same resources, but when their potential is seen as equally valuable.\n\nWith this vision I founded the BİTEKGENÇ Association, and I am developing the Complementary Potentials approach, which brings together young people from different schools in shared scientific and technological production.\n\nMy aim is not only to raise people who use technology, but to support young people who question, create and turn technology into social benefit, taking an active role in shaping the future.\n\nBecause I believe education is one of the strongest tools of social transformation, beyond individual success.",
+    manifestoTitle: "In education, 2+2 does not always make 4.",
+    manifestoLines: [
+      "Every young person's potential, interests, needs and journey of growth are different.",
+      "I believe success cannot be defined only by exam results, competition rankings or the name of a school.",
+      "I see technology not as a goal, but as a tool that develops human potential and creates social benefit.",
+      "I care about supporting young people's curiosity, their courage to create and their ability to find their own path, without ranking, comparing or labelling them.",
+    ],
+    manifestoClosing: "Because a young person's potential cannot fit on a school sign.",
+    projectTaglines: {
+      "Tamamlayıcı Potansiyeller": "Complementary Potentials: crossing the invisible borders in education",
+      "İnsansız Hava Aracı": "Aeromind UAV team, inter-institutional collaboration",
+      "Polestar": "Polar research",
+      "İklim Değişikliği Araştırması": "Climate change research with high school students (TÜBİTAK 2204-C)",
+      "Quantum VR": "Teaching quantum physics with virtual reality",
+      "Sessizliğin Sesi": "Accessible technology for people with hearing impairments",
+      "FOCUS": "Youth and technology entrepreneurship",
+    },
+    awards: {
+      "Türkiye 3.'sü": "3rd in Türkiye",
+      "Türkiye 2.'si": "2nd in Türkiye",
+      "Türkiye finali": "National finalist",
+    },
+    contactTitle: "Let's work together",
+    contactText: "Trainings, speaking invitations, project partnerships and mentoring requests.",
+  },
   parents: {
     title: "Veliler için kısaca",
     items: [
@@ -91,6 +125,7 @@ export const defaultSettings: Settings = {
   ],
   home: [
     { key: "motto", label: "Eğitim. Teknoloji. Etki.", visible: true },
+    { key: "testimonials", label: "Yorumlar", visible: true },
     { key: "projects", label: "Öne çıkan projeler", visible: true },
     { key: "manifesto", label: "Manifesto", visible: true },
     { key: "programs", label: "Mentörlük süreci", visible: true },
@@ -135,6 +170,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.about = { ...defaultSettings.about, ...(saved?.about ?? {}) };
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
   s.projects = (s.projects ?? []).map((p) => ({ ...p, gallery: p.gallery ?? [], tags: p.tags ?? [], award: p.award ?? "" }));
+  s.en = { ...defaultSettings.en, ...(saved?.en ?? {}) };
   s.motto = { ...defaultSettings.motto, ...(saved?.motto ?? {}) };
   s.manifesto = { ...defaultSettings.manifesto, ...(saved?.manifesto ?? {}) };
   // Menü/bölüm listelerine sonradan eklenen anahtarları da göster

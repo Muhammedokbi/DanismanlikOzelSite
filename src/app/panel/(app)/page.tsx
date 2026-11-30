@@ -5,13 +5,15 @@ import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getInstagramStatus, syncInstagramIfStale } from "@/lib/instagram";
 import type { Application, SocialPost } from "@/lib/types";
+import { PushToggle } from "./PushToggle";
 
 export const metadata: Metadata = { title: "Özet" };
 
 export default async function Dashboard() {
   const { supabase } = await requireAdmin();
-  const [apps, social, ach, ig] = await Promise.all([
+  const [apps, monthApps, social, ach, ig] = await Promise.all([
     supabase.from("applications").select("*").order("created_at", { ascending: false }).limit(4),
+    supabase.from("applications").select("id", { count: "exact", head: true }).gte("created_at", new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()),
     supabase.from("social_posts").select("*").eq("status", "new").order("posted_at", { ascending: false }).limit(4),
     getSettings().then((s) => ({ count: s.projects.filter((p) => p.title).length })),
     getInstagramStatus().catch(() => null),
@@ -37,11 +39,21 @@ export default async function Dashboard() {
         </span>
       </Link>
 
+      <PushToggle />
+
       <ul className="pn-stats">
         <li><Link href="/panel/basvurular"><b>{newApps}</b><span>yeni başvuru</span></Link></li>
         <li><Link href="/panel/sosyal"><b>{inbox.length}</b><span>gelen gönderi</span></Link></li>
         <li><Link href="/panel/ayarlar?sekme=projeler"><b>{ach.count ?? "—"}</b><span>projeler</span></Link></li>
       </ul>
+
+      <section className="pn-card">
+        <div className="pn-card-head">
+          <h2>İstatistik</h2>
+        </div>
+        <p className="pn-muted">Bu ay <b>{monthApps.count ?? 0}</b> başvuru geldi. Ziyaretçi sayıları, hangi sayfaların okunduğu ve hangi ülkeden gelindiği:</p>
+        <a className="pn-btn pn-btn-soft" href="https://vercel.com/focus-5b15/muzeyyenmerve/analytics" target="_blank" rel="noopener">Ziyaret istatistiklerini aç</a>
+      </section>
 
       <section className="pn-card">
         <div className="pn-card-head">
