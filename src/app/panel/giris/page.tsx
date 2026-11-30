@@ -20,5 +20,5 @@ export default function Page({ searchParams }: PageProps<"/panel/giris">) {
 
 async function Notice({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  return <LoginForm notice={sp.hata === "yetki" ? "Bu hesabın panel yetkisi yok." : undefined} />;
+  return <LoginForm notice={sp.hata === "yetki" ? "Bu hesabın panel yetkisi yok." : sp.hata === "baglanti" ? "Bağlantının süresi dolmuş ya da kullanılmış. Yeni bağlantı isteyin." : undefined} />;
 }

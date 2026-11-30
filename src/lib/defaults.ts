@@ -9,7 +9,7 @@ export const defaultSettings: Settings = {
   accent: "#E46A1E",
   whatsapp: "905411301980",
   instagram: "https://www.instagram.com/muzeyyen.merve",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/m%C3%BCzeyyen-merve-bakang%C3%B6z-11a255197",
   email: "iletisim@muzeyyenmerve.com",
   location: "Kdz. Ereğli, Zonguldak",
   portrait: "",

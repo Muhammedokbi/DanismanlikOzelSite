@@ -123,9 +123,9 @@ async function migrateSettings(aboutParas) {
 
 async function migrateGallery() {
   const h = await html("/galeri.php");
-  const urls = [...new Set([...h.matchAll(/src="([^"]+\/uploads\/gallery\/[^"]+)"/g)].map((m) => m[1]))];
+  const urls = [...new Set((h.match(/https:\/\/[^"')\s]+\/uploads\/gallery\/[^"')\s]+/g) ?? []))];
   for (const u of urls) await copyImage(u, "galeri");
-  console.log(`✓ galeri: ${urls.length} fotoğraf depoya kopyalandı (panelde kullanılabilir)`);
+  console.log(`✓ galeri: ${urls.length} fotoğraf yeni depoya yedeklendi (media/galeri)`);
 }
 
 await migratePosts();
