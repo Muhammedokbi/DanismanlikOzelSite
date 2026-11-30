@@ -10,13 +10,13 @@ import type { Settings } from "./types";
 export async function runNewsScan(): Promise<{ added: number; error?: string }> {
   const db = adminClient();
   const [{ data: press }, { data: sugg }, { data: st }] = await Promise.all([
-    db.from("about_items").select("url").not("url", "is", null),
+    db.from("about_items").select("url, title"),
     db.from("news_suggestions").select("url, title"),
     db.from("settings").select("data").eq("id", 1).maybeSingle(),
   ]);
   const settings = mergeSettings((st?.data as Partial<Settings>) ?? null);
   const known = [
-    ...(press ?? []).map((p) => p.url as string),
+    ...(press ?? []).map((p) => p.url as string).filter(Boolean),
     ...(sugg ?? []).map((s) => s.url as string),
     ...settings.projects.map((p) => p.url).filter(Boolean),
   ];
@@ -24,11 +24,12 @@ export async function runNewsScan(): Promise<{ added: number; error?: string }> 
   const items = await scanNews(settings.name, known);
   const seen = new Set(known.map(normalize));
   const seenTitles = new Set((sugg ?? []).map((s) => String(s.title).toLocaleLowerCase("tr")));
+  const pressText = (press ?? []).map((p) => String(p.title).toLocaleLowerCase("tr")).join("\n");
   let added = 0;
   for (const item of items) {
     const key = normalize(item.url);
     const tkey = item.title.toLocaleLowerCase("tr");
-    if (seen.has(key) || seenTitles.has(tkey)) continue;
+    if (seen.has(key) || seenTitles.has(tkey) || pressText.includes(tkey.slice(0, 40))) continue;
     seen.add(key);
     seenTitles.add(tkey);
     const preview = await fetchLinkPreview(item.url).catch(() => null);
