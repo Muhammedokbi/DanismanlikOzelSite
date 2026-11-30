@@ -12,7 +12,7 @@ export function aiEnabled() {
 export type Moderation = { verdict: "uygun" | "incele" | "uygunsuz"; reason: string };
 
 // Yaygın Türkçe küfür ve hakaret kökleri (kelime başında aranır)
-const BAD = ["amk", "aq", "oç", "orospu", "piç", "sik", "yarra", "yarak", "göt", "kahpe", "pezeven", "ibne", "gavat", "şerefsiz", "aptal", "salak", "gerizekal", "mal ", "dangalak", "haysiyetsiz", "ahlaksız", "rezil"];
+const BAD = ["amk", "aq", "oç", "orospu", "piç", "yarra", "yarak", "kahpe", "pezeven", "ibne", "gavat", "şerefsiz", "aptal", "salak", "gerizekal", "dangalak", "haysiyetsiz", "ahlaksız", "rezil"];
 const SPAM = ["bonus", "bahis", "casino", "kazan", "takipçi", "kripto", "bitcoin", "kredi", "indirim kodu", "tıkla", "dm at", "whatsapp grubu"];
 
 export async function moderateComment(input: { name: string; role: string; text: string }): Promise<Moderation> {
