@@ -1,6 +1,7 @@
 import type { MenuKey } from "./types";
 export const MENU_HREF: Record<MenuKey, string> = {
   projeler: "/projeler",
+  galeri: "/galeri",
   mentorluk: "/mentorluk",
   basarilar: "/basarilar",
   hakkimda: "/hakkimda",

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { slugify } from "@/lib/format";
 import type { ProjectItem } from "@/lib/types";
 
 export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detailed?: boolean }) {
@@ -22,7 +24,7 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
         );
         return (
           <li key={p.title} className="project">
-            {p.url ? <a href={p.url} target="_blank" rel="noopener" className="project-link">{inner}</a> : inner}
+            <Link href={`/projeler/${slugify(p.title)}`} className="project-link">{inner}</Link>
           </li>
         );
       })}

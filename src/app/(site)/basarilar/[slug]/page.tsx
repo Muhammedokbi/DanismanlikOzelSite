@@ -55,13 +55,11 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         {lead ? <p>{lead}</p> : null}
         {rest.map((p, i) => <p key={i}>{p}</p>)}
       </div>
-      {a.source_url ? (
-        <p className="source">
-          Kaynak: <a href={a.source_url} target="_blank" rel="noopener">{a.source === "linkedin" ? "LinkedIn gönderisi" : a.source === "instagram" ? "Instagram gönderisi" : "bağlantı"}</a>
-        </p>
-      ) : null}
-      <div className="share">
-        <Link className="btn btn-main" href="/basvur">Siz de başvurun</Link>
+      <div className="share actions">
+        {a.source_url ? (
+          <a className="btn btn-main" href={a.source_url} target="_blank" rel="noopener">{a.source === "linkedin" ? "LinkedIn'de gör" : a.source === "instagram" ? "Instagram'da gör" : "Habere git"}</a>
+        ) : null}
+        <Link className="btn btn-alt" href="/basvur">Siz de başvurun</Link>
       </div>
     </article>
   );

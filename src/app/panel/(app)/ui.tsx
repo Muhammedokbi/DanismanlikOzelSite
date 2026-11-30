@@ -87,6 +87,55 @@ export function ImageInput({ name, defaultValue, folder, label = "Fotoğraf", ro
   );
 }
 
+// Birden çok fotoğraf: seç, küçült, yükle; listeyi döndürür.
+export function PhotoList({ label, folder, value, onChange, addOnly }: { label: string; folder: string; value: string[]; onChange: (v: string[]) => void; addOnly?: boolean }) {
+  const [busy, setBusy] = useState(0);
+  const [err, setErr] = useState("");
+  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (!files.length) return;
+    setErr("");
+    setBusy(files.length);
+    const supabase = browserClient();
+    const urls: string[] = [];
+    for (const f of files) {
+      try {
+        const blob = await compress(f);
+        const path = `${folder}/${crypto.randomUUID()}.webp`;
+        const { error } = await supabase.storage.from("media").upload(path, blob, { contentType: "image/webp", cacheControl: "31536000" });
+        if (error) throw error;
+        urls.push(supabase.storage.from("media").getPublicUrl(path).data.publicUrl);
+      } catch (x) {
+        setErr(x instanceof Error ? `Bir fotoğraf yüklenemedi: ${x.message}` : "Bir fotoğraf yüklenemedi");
+      }
+      setBusy((b) => b - 1);
+    }
+    onChange(addOnly ? urls : [...value, ...urls]);
+  }
+  return (
+    <div className="pn-field">
+      <span>{label}</span>
+      {!addOnly && value.length ? (
+        <ul className="pn-photos">
+          {value.map((u, i) => (
+            <li key={u}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={u} alt="" />
+              <button type="button" aria-label="Fotoğrafı kaldır" onClick={() => onChange(value.filter((_, j) => j !== i))}>×</button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <label className="pn-btn pn-btn-soft" style={{ justifySelf: "start" }}>
+        {busy ? `Yükleniyor… (${busy})` : "+ Fotoğraf ekle (birden çok seçebilirsin)"}
+        <input type="file" accept="image/*" multiple onChange={onPick} hidden disabled={busy > 0} />
+      </label>
+      {err ? <small className="pn-err">{err}</small> : null}
+    </div>
+  );
+}
+
 // Tek tıkla çalışan sunucu işlemi (yayınla/gizle vb.)
 export function ActionButton({ action, children, className = "pn-btn pn-btn-soft", confirm: ask }: { action: () => Promise<unknown>; children: React.ReactNode; className?: string; confirm?: string }) {
   const [pending, start] = useTransition();

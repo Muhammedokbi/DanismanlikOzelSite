@@ -2,13 +2,14 @@
 
 import { useActionState, useState } from "react";
 import { saveSettings, type Result } from "../actions";
-import { ImageInput, Msg, Submit } from "../ui";
+import { ImageInput, Msg, PhotoList, Submit } from "../ui";
 import type { Settings } from "@/lib/types";
 
 const TABS = [
   { k: "metinler", l: "Metinler" },
   { k: "projeler", l: "Projeler" },
   { k: "manifesto", l: "Manifesto" },
+  { k: "galeri", l: "Galeri" },
   { k: "gorunum", l: "Renk" },
   { k: "menu", l: "Menü" },
   { k: "anasayfa", l: "Ana sayfa" },
@@ -126,8 +127,9 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
                 <Text label="Proje adı" value={p.title} onChange={(v) => set({ title: v })} />
                 <Text label="Kısa açıklama" value={p.tagline} onChange={(v) => set({ tagline: v })} />
                 <Area label="Ayrıntı (Projeler sayfasında)" value={p.text} onChange={(v) => set({ text: v })} rows={3} />
-                <ImageInput label="Fotoğraf" folder="projects" defaultValue={p.image} onChange={(u) => set({ image: u })} />
-                <Text label="Bağlantı (isteğe bağlı)" value={p.url} onChange={(v) => set({ url: v })} inputMode="url" />
+                <ImageInput label="Kapak fotoğrafı" folder="projects" defaultValue={p.image} onChange={(u) => set({ image: u })} />
+                <PhotoList label="Proje galerisi" folder="projects" value={p.gallery} onChange={(g) => set({ gallery: g })} />
+                <Text label="Haber bağlantısı (altta 'Habere git' butonu olur)" value={p.url} onChange={(v) => set({ url: v })} inputMode="url" />
                 <div className="pn-row">
                   <button type="button" className="pn-link-btn" onClick={() => up("projects", move(s.projects, i, -1))}>Yukarı</button>
                   <button type="button" className="pn-link-btn" onClick={() => up("projects", s.projects.filter((_, j) => j !== i))}>Kaldır</button>
@@ -135,7 +137,28 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
               </div>
             );
           })}
-          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "" }])}>+ Proje ekle</button>
+          <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("projects", [...s.projects, { title: "", tagline: "", text: "", image: "", url: "", gallery: [] }])}>+ Proje ekle</button>
+        </fieldset>
+      )}
+
+      {tab === "galeri" && (
+        <fieldset className="pn-group">
+          <legend>Galeri sayfası</legend>
+          <p className="pn-muted">Projelere eklediğin fotoğraflar da galeride otomatik görünür.</p>
+          {s.gallery.map((g, i) => (
+            <div key={g.url + i} className="pn-subcard pn-gal-row">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={g.url} alt="" />
+              <div className="pn-grow">
+                <Text label="Açıklama" value={g.caption} onChange={(v) => up("gallery", s.gallery.map((x, j) => (j === i ? { ...x, caption: v } : x)))} />
+                <div className="pn-row">
+                  <button type="button" className="pn-link-btn" onClick={() => up("gallery", move(s.gallery, i, -1))}>Yukarı</button>
+                  <button type="button" className="pn-link-btn" onClick={() => up("gallery", s.gallery.filter((_, j) => j !== i))}>Kaldır</button>
+                </div>
+              </div>
+            </div>
+          ))}
+          <PhotoList label="Yeni fotoğraf ekle" folder="galeri" value={[]} addOnly onChange={(g) => up("gallery", [...s.gallery, ...g.map((url) => ({ url, caption: "" }))])} />
         </fieldset>
       )}
 

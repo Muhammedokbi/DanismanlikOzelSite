@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAboutItems, getSettings } from "@/lib/data";
 import { paragraphs } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
@@ -27,7 +28,7 @@ export default async function Page() {
             <h2 id="basin" className="h-sec" style={{ marginBottom: 12 }}>Basında</h2>
             <ul className="press">
               {press.map((i) => (
-                <li key={i.id}>{i.url ? <a href={i.url} target="_blank" rel="noopener">{i.title}</a> : <span>{i.title}</span>}</li>
+                <li key={i.id}><Link href={`/basinda/${i.id}`}>{i.title}</Link></li>
               ))}
             </ul>
           </section>

@@ -223,3 +223,9 @@
 .pn-login-card { width: min(100%, 400px); background: var(--card); border: 1px solid var(--bd); border-radius: 20px; padding: 28px 22px; display: grid; gap: 8px; box-shadow: 0 20px 40px -24px rgb(46 37 32 / .35); }
 .pn-login-form { display: grid; gap: 14px; margin-top: 12px; }
 .pn-login-form .pn-field span { font-weight: 600; }
+.pn-photos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.pn-photos li { position: relative; }
+.pn-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.pn-photos button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .6); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.pn-gal-row { grid-template-columns: 84px 1fr; align-items: start; }
+.pn-gal-row img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
