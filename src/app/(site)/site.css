@@ -1,5 +1,5 @@
 /* ===== Genel site ===== */
-.site { min-height: 100dvh; display: flex; flex-direction: column; }
+.site { min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); }
 .site main { flex: 1; }
 .skip { position: absolute; left: -999px; z-index: 50; }
 .skip:focus { left: var(--gut); top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; }

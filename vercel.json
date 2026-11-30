@@ -1,3 +1,6 @@
 {
-  "crons": [{ "path": "/api/cron/instagram", "schedule": "0 6 * * *" }]
+  "crons": [
+    { "path": "/api/cron/instagram", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/haberler", "schedule": "30 6 * * *" }
+  ]
 }

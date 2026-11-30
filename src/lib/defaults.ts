@@ -1,4 +1,5 @@
 import type { Settings } from "./types";
+import { DEFAULT_THEME } from "./themes";
 
 // Panelde hiç ayar kaydedilmemişse kullanılan başlangıç değerleri.
 // Hepsi panelden değiştirilebilir.
@@ -7,6 +8,7 @@ export const defaultSettings: Settings = {
   shortName: "Müzeyyen Merve",
   role: "Mentör ve eğitim teknoloğu",
   accent: "#1E2D4F",
+  theme: DEFAULT_THEME,
   whatsapp: "905411301980",
   instagram: "https://www.instagram.com/muzeyyen.merve",
   linkedin: "https://www.linkedin.com/in/m%C3%BCzeyyen-merve-bakang%C3%B6z-11a255197",
@@ -125,9 +127,9 @@ export const defaultSettings: Settings = {
   ],
   home: [
     { key: "motto", label: "Eğitim. Teknoloji. Etki.", visible: true },
-    { key: "testimonials", label: "Yorumlar", visible: true },
     { key: "projects", label: "Öne çıkan projeler", visible: true },
     { key: "manifesto", label: "Manifesto", visible: true },
+    { key: "testimonials", label: "Yorumlar", visible: true },
     { key: "programs", label: "Mentörlük süreci", visible: true },
     { key: "parents", label: "Veliler için kısaca", visible: true },
     { key: "posts", label: "Blog yazıları", visible: false },
@@ -171,6 +173,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
   s.projects = (s.projects ?? []).map((p) => ({ ...p, gallery: p.gallery ?? [], tags: p.tags ?? [], award: p.award ?? "" }));
   s.en = { ...defaultSettings.en, ...(saved?.en ?? {}) };
+  s.theme = { ...DEFAULT_THEME, ...(saved?.theme ?? {}), ...(saved?.accent && !saved?.theme ? { accent: saved.accent } : {}) };
   s.motto = { ...defaultSettings.motto, ...(saved?.motto ?? {}) };
   s.manifesto = { ...defaultSettings.manifesto, ...(saved?.manifesto ?? {}) };
   // Menü/bölüm listelerine sonradan eklenen anahtarları da göster

@@ -4,6 +4,7 @@ import { getSettings } from "@/lib/data";
 import { MENU_HREF } from "@/lib/nav";
 import { MobileMenu } from "@/components/MobileMenu";
 import { WhatsAppFloat } from "@/components/WhatsApp";
+import { themeVars } from "@/lib/themes";
 import "./site.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,7 +21,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const items = s.menu.filter((m) => m.visible).map((m) => ({ href: MENU_HREF[m.key], label: m.label }));
 
   return (
-    <div className="site" style={{ ["--accent" as string]: s.accent }}>
+    <div className="site" style={themeVars(s.theme)}>
       <a className="skip" href="#icerik">İçeriğe geç</a>
       <header className="top">
         <Link className="brand" href="/" aria-label={s.name}><span className="mono" aria-hidden="true">MMB</span><span className="brand-name">{s.shortName}</span></Link>

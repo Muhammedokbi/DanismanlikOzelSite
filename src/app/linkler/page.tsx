@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/data";
 import { slugify } from "@/lib/format";
 import { waLink } from "@/lib/format";
+import { themeVars } from "@/lib/themes";
 import s from "./linkler.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +25,7 @@ export default async function Links() {
   ].filter(Boolean) as { href: string; label: string; main?: boolean }[];
 
   return (
-    <main className={s.page} style={{ ["--accent" as string]: st.accent }}>
+    <main className={s.page} style={{ ...themeVars(st.theme), background: st.theme.paper, minHeight: "100dvh" }}>
       <div className={s.avatar}>
         {st.portrait ? <Image src={st.portrait} alt="" fill sizes="96px" priority /> : null}
       </div>

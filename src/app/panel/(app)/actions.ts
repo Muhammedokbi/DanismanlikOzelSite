@@ -153,7 +153,8 @@ export async function saveSettings(_: Result, f: FormData): Promise<Result> {
     return { ok: false, message: "Ayarlar okunamadı." };
   }
   const data = mergeSettings(parsed);
-  if (!/^#[0-9a-fA-F]{6}$/.test(data.accent)) return { ok: false, message: "Renk kodu #RRGGBB biçiminde olmalı." };
+  data.accent = data.theme.accent;
+  if (!Object.values(data.theme).every((c) => /^#[0-9a-fA-F]{6}$/.test(c))) return { ok: false, message: "Renk kodları #RRGGBB biçiminde olmalı." };
   data.whatsapp = data.whatsapp.replace(/\D/g, "").replace(/^0/, "90");
   const { error } = await supabase.from("settings").upsert({ id: 1, data, updated_at: new Date().toISOString() });
   if (error) return { ok: false, message: `Kaydedilemedi: ${error.message}` };
@@ -254,4 +255,70 @@ export async function savePushSubscription(sub: string): Promise<Result> {
   } catch {
     return { ok: false, message: "Bildirim kaydı yapılamadı." };
   }
+}
+
+// ===== Yorumlar =====
+export async function setCommentStatus(id: string, status: "approved" | "rejected" | "pending") {
+  const { supabase } = await requireAdmin();
+  await supabase.from("comments").update({ status }).eq("id", id);
+  updateTag("comments");
+}
+
+export async function deleteComment(id: string) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("comments").delete().eq("id", id);
+  updateTag("comments");
+}
+
+// ===== Yapay zekâ haber önerileri =====
+export async function runNewsScanNow(): Promise<Result> {
+  await requireAdmin();
+  const { runNewsScan } = await import("@/lib/news");
+  try {
+    const r = await runNewsScan();
+    if (r.error) return { ok: false, message: r.error };
+    return { ok: true, message: r.added ? `${r.added} yeni haber bulundu.` : "Yeni haber bulunamadı." };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? `Tarama yapılamadı: ${e.message}` : "Tarama yapılamadı." };
+  }
+}
+
+export async function rejectNews(id: string) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("news_suggestions").update({ status: "rejected" }).eq("id", id);
+}
+
+export async function restoreNews(id: string) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("news_suggestions").update({ status: "pending" }).eq("id", id);
+}
+
+export async function deleteNews(id: string) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("news_suggestions").delete().eq("id", id);
+}
+
+// Onaylanan haberi Basında listesine ya da Projelere ekler
+export async function approveNews(id: string, target: "press" | "project") {
+  const { supabase } = await requireAdmin();
+  const { data: n } = await supabase.from("news_suggestions").select("*").eq("id", id).single();
+  if (!n) return;
+  if (target === "press") {
+    await supabase.from("about_items").insert({
+      kind: "press",
+      year: (n.published_on ?? new Date().toISOString()).slice(0, 4),
+      title: n.source ? `${n.source}: ${n.title}` : n.title,
+      detail: n.summary,
+      url: n.url,
+      sort: -10,
+    });
+    updateTag("about");
+  } else {
+    const { data: row } = await supabase.from("settings").select("data").eq("id", 1).maybeSingle();
+    const current = mergeSettings((row?.data as Partial<Settings>) ?? null);
+    const project = { title: n.title, tagline: n.summary ?? "", text: n.summary ?? "", image: n.image_url ?? "", url: n.url, gallery: [], tags: [], award: "" };
+    await supabase.from("settings").upsert({ id: 1, data: { ...current, projects: [project, ...current.projects] }, updated_at: new Date().toISOString() });
+    updateTag("settings");
+  }
+  await supabase.from("news_suggestions").update({ status: "approved" }).eq("id", id);
 }

@@ -80,6 +80,16 @@ export async function getPost(slug: string): Promise<Post | null> {
   return (data as Post) ?? null;
 }
 
+export async function getApprovedComments(): Promise<{ quote: string; name: string; role: string }[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("comments");
+  if (!isConfigured) return [];
+  const { data, error } = await publicClient().from("comments").select("name, role, text").eq("status", "approved").order("created_at", { ascending: false }).limit(12);
+  if (error) return [];
+  return (data ?? []).map((c) => ({ quote: c.text as string, name: c.name as string, role: (c.role as string | null) ?? "" }));
+}
+
 export async function getAboutItems(): Promise<AboutItem[]> {
   "use cache";
   cacheLife("max");

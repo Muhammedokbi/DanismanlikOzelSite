@@ -103,6 +103,7 @@ export type Settings = {
   shortName: string;
   role: string;
   accent: string;
+  theme: import("./themes").Theme;
   whatsapp: string; // 905xxxxxxxxx
   instagram: string;
   linkedin: string;

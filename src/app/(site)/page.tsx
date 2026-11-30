@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAchievements, getPosts, getPrograms, getSettings } from "@/lib/data";
+import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings } from "@/lib/data";
 import { shortDate, waLink, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
@@ -58,8 +58,10 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
         </section>
       );
     }
-    case "testimonials":
-      return <Testimonials items={s.testimonials} />;
+    case "testimonials": {
+      const approved = await getApprovedComments();
+      return <Testimonials items={[...s.testimonials, ...approved]} />;
+    }
     case "projects":
       if (!s.projects.some((p) => p.title)) return null;
       return (

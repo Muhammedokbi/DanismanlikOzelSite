@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { saveSettings, type Result } from "../actions";
 import { ImageInput, Msg, PhotoList, Submit } from "../ui";
 import type { Settings } from "@/lib/types";
+import { THEMES } from "@/lib/themes";
 
 const TABS = [
   { k: "metinler", l: "Metinler" },
@@ -12,7 +13,7 @@ const TABS = [
   { k: "galeri", l: "Galeri" },
   { k: "yorumlar", l: "Yorumlar" },
   { k: "english", l: "English" },
-  { k: "gorunum", l: "Renk" },
+  { k: "gorunum", l: "Tema ve renk" },
   { k: "menu", l: "Menü" },
   { k: "anasayfa", l: "Ana sayfa" },
   { k: "iletisim", l: "İletişim" },
@@ -20,15 +21,6 @@ const TABS = [
   { k: "kvkk", l: "KVKK" },
 ] as const;
 type Tab = (typeof TABS)[number]["k"];
-
-const COLORS = [
-  { c: "#1E2D4F", l: "Lacivert" },
-  { c: "#2E4A3A", l: "Orman" },
-  { c: "#6B2737", l: "Bordo" },
-  { c: "#3A3A3A", l: "Antrasit" },
-  { c: "#8A6A34", l: "Altın" },
-  { c: "#E46A1E", l: "Turuncu" },
-];
 
 function move<T>(list: T[], i: number, d: -1 | 1): T[] {
   const j = i + d;
@@ -227,25 +219,34 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
 
       {tab === "gorunum" && (
         <fieldset className="pn-group">
-          <legend>Vurgu rengi</legend>
-          <p className="pn-muted">Butonlar bu renkte olur. El yazısı notlar ve çizgiler mat altın, zemin kırık beyaz kalır.</p>
-          <div className="pn-swatches">
-            {COLORS.map((c) => (
-              <button key={c.c} type="button" className="pn-swatch" aria-pressed={s.accent.toLowerCase() === c.c.toLowerCase()} onClick={() => up("accent", c.c)}>
-                <span style={{ background: c.c }} />{c.l}
-              </button>
-            ))}
+          <legend>Tema</legend>
+          <p className="pn-muted">Bir tema seç; tüm sitenin zemini, yazıları, butonları ve vurguları birlikte değişir. Sonra istersen tek tek renkleri ayarla.</p>
+          <div className="pn-themes">
+            {THEMES.map((t) => {
+              const active = JSON.stringify(t.theme) === JSON.stringify(s.theme);
+              return (
+                <button key={t.key} type="button" className="pn-theme" aria-pressed={active} onClick={() => setS((p) => ({ ...p, theme: t.theme, accent: t.theme.accent }))}>
+                  <span className="pn-theme-prev" style={{ background: t.theme.paper, color: t.theme.ink, borderColor: t.theme.line }}>
+                    <b style={{ fontFamily: "var(--font-serif)" }}>Aa</b>
+                    <i style={{ background: t.theme.accent }} />
+                    <i style={{ background: t.theme.gold }} />
+                    <i style={{ background: t.theme.skin }} />
+                  </span>
+                  <span>{t.name}</span>
+                </button>
+              );
+            })}
           </div>
-          <label className="pn-field pn-color">
-            <span>Özel renk</span>
-            <span className="pn-row">
-              <input type="color" value={s.accent} onChange={(e) => up("accent", e.target.value.toUpperCase())} />
-              <input value={s.accent} onChange={(e) => up("accent", e.target.value)} maxLength={7} />
-            </span>
-          </label>
-          <div className="pn-preview" style={{ ["--accent" as string]: s.accent }}>
+          <div className="pn-2col">
+            <ColorField label="Buton rengi" value={s.theme.accent} onChange={(v) => setS((p) => ({ ...p, accent: v, theme: { ...p.theme, accent: v } }))} />
+            <ColorField label="Vurgu rengi" value={s.theme.gold} onChange={(v) => setS((p) => ({ ...p, theme: { ...p.theme, gold: v } }))} />
+            <ColorField label="Zemin" value={s.theme.paper} onChange={(v) => setS((p) => ({ ...p, theme: { ...p.theme, paper: v } }))} />
+            <ColorField label="Yazı rengi" value={s.theme.ink} onChange={(v) => setS((p) => ({ ...p, theme: { ...p.theme, ink: v } }))} />
+          </div>
+          <div className="pn-preview" style={{ background: s.theme.paper, color: s.theme.ink, ["--accent" as string]: s.theme.accent }}>
+            <span style={{ font: "500 24px/1.1 var(--font-serif)" }}>Potansiyeli keşfetmek</span>
             <span className="pn-preview-btn">Başvuru yap</span>
-            <span className="pn-preview-hand">2025 Yılın Öğretmeni</span>
+            <span className="pn-preview-hand" style={{ color: s.theme.goldText }}>2025 Yılın Öğretmeni</span>
           </div>
         </fieldset>
       )}
@@ -372,5 +373,17 @@ function Chips({ value, onChange }: { value: string[]; onChange: (v: string[]) =
         <button type="button" className="pn-btn pn-btn-soft" onClick={() => { const v = draft.trim(); if (v && !value.includes(v)) onChange([...value, v]); setDraft(""); }}>Ekle</button>
       </div>
     </div>
+  );
+}
+
+function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="pn-field pn-color">
+      <span>{label}</span>
+      <span className="pn-row">
+        <input type="color" value={value} onChange={(e) => onChange(e.target.value.toUpperCase())} />
+        <input value={value} onChange={(e) => onChange(e.target.value)} maxLength={7} aria-label={`${label} kodu`} />
+      </span>
+    </label>
   );
 }
