@@ -59,6 +59,9 @@ export function SettingsEditor({ initial, tab: startTab }: { initial: Settings; 
             <Text label="Fotoğraf altındaki el yazısı not" value={s.hero.note} onChange={(v) => up("hero", { ...s.hero, note: v })} />
             <ImageInput label="Portre fotoğrafı" folder="site" defaultValue={s.portrait} onChange={(u) => up("portrait", u)} />
             <Text label="Unvan (adının altında)" value={s.role} onChange={(v) => up("role", v)} />
+            <Text label="Büyük slogan" value={s.motto.words} onChange={(v) => up("motto", { ...s.motto, words: v })} hint="Noktayla ayrılan kelimeler" />
+            <Text label="Slogan altı (İngilizce)" value={s.motto.sub} onChange={(v) => up("motto", { ...s.motto, sub: v })} />
+            <Text label="Slogan cümlesi" value={s.motto.line} onChange={(v) => up("motto", { ...s.motto, line: v })} />
             {s.stats.map((st, i) => (
               <div key={i} className="pn-2col">
                 <Text label={`Rakam ${i + 1}`} value={st.value} onChange={(v) => up("stats", s.stats.map((x, j) => (j === i ? { ...x, value: v } : x)))} />

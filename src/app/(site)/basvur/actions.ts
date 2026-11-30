@@ -32,7 +32,16 @@ export async function submitApplication(_: ApplyState, form: FormData): Promise<
   if (!data.parent_consent) return { ok: false, error: "Veli izni kutusunu işaretleyin." };
 
   try {
-    const { error } = await adminClient().from("applications").insert(data);
+    const db = adminClient();
+    // Aynı numaradan 10 dakikada en fazla 2 başvuru; toplamda dakikada 10 başvuru (spam koruması)
+    const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const [same, burst] = await Promise.all([
+      db.from("applications").select("id", { count: "exact", head: true }).eq("phone", data.phone).gte("created_at", since),
+      db.from("applications").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 60 * 1000).toISOString()),
+    ]);
+    if ((same.count ?? 0) >= 2) return { ok: true };
+    if ((burst.count ?? 0) >= 10) return { ok: false, error: "Şu an çok yoğunuz. Birkaç dakika sonra tekrar deneyin ya da WhatsApp'tan yazın." };
+    const { error } = await db.from("applications").insert(data);
     if (error) throw error;
   } catch (e) {
     console.error("başvuru kaydedilemedi", e);

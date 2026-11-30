@@ -4,6 +4,7 @@ import { shortDate, waLink, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
 import { Manifesto, ProjectGrid } from "@/components/Projects";
+import { PersonJsonLd } from "@/components/JsonLd";
 import type { HomeSectionKey, Settings } from "@/lib/types";
 
 export default async function Home() {
@@ -12,10 +13,11 @@ export default async function Home() {
 
   return (
     <>
+      <PersonJsonLd s={s} />
       <section className="hero">
         <div>
           <p className="hero-name"><b>{s.name}</b><span>{s.role}</span></p>
-          <h1>{s.hero.title}</h1>
+          <h1 className="hero-title">{s.hero.title.split(" ").map((w, i) => <span key={i} style={{ ["--i" as string]: i }}>{w} </span>)}</h1>
           <p className="lede">{s.hero.text}</p>
           <div className="actions">
             <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
@@ -45,6 +47,16 @@ export default async function Home() {
 
 async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
   switch (k) {
+    case "motto": {
+      const words = s.motto.words.split(/(?<=\.)\s+/).filter(Boolean);
+      return (
+        <section className="motto" aria-label={s.motto.words}>
+          <p className="motto-words" aria-hidden="true">{words.map((w, i) => <span key={i}>{w}</span>)}</p>
+          {s.motto.sub ? <p className="motto-sub">{s.motto.sub}</p> : null}
+          {s.motto.line ? <p className="motto-line">{s.motto.line}</p> : null}
+        </section>
+      );
+    }
     case "projects":
       if (!s.projects.some((p) => p.title)) return null;
       return (

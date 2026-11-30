@@ -77,7 +77,7 @@ export type Application = {
 };
 
 export type MenuKey = "projeler" | "mentorluk" | "basarilar" | "hakkimda" | "blog" | "basvur";
-export type HomeSectionKey = "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
+export type HomeSectionKey = "motto" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
 export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string };
 
@@ -95,6 +95,7 @@ export type Settings = {
   signature: string;
   hero: { title: string; text: string; note: string };
   stats: { value: string; label: string }[];
+  motto: { words: string; sub: string; line: string };
   manifesto: { title: string; lines: string[]; closing: string };
   projects: ProjectItem[];
   parents: { title: string; items: { q: string; a: string }[] };

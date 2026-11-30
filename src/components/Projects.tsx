@@ -9,7 +9,11 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
         const inner = (
           <>
             <div className={`project-photo ${p.image ? "" : "is-empty"}`}>
-              {p.image ? <Image src={p.image} alt="" fill sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" /> : <span aria-hidden="true">{p.title.charAt(0)}</span>}
+              {p.image ? (
+                <Image src={p.image} alt="" fill sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" />
+              ) : (
+                <span className="project-mark" aria-hidden="true"><b>{p.title.charAt(0)}</b><i>{p.title}</i></span>
+              )}
             </div>
             <h3>{p.title}</h3>
             {p.tagline ? <p className="project-tag">{p.tagline}</p> : null}

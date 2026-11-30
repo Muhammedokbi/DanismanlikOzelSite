@@ -19,6 +19,7 @@ export const defaultSettings: Settings = {
     text: "Teknoloji, eğitim ve insan potansiyelinin kesişiminde sürdürülebilir değişim için çalışıyorum.",
     note: "2025 Yılın Öğretmeni",
   },
+  motto: { words: "Eğitim. Teknoloji. Etki.", sub: "Education. Technology. Impact.", line: "Bilgiyi üretime, üretimi toplumsal faydaya dönüştürmek." },
   stats: [
     { value: "15+", label: "yıllık eğitim deneyimi" },
     { value: "2025", label: "Yılın Öğretmeni" },
@@ -77,6 +78,7 @@ export const defaultSettings: Settings = {
     { key: "basvur", label: "Başvur", visible: true },
   ],
   home: [
+    { key: "motto", label: "Eğitim. Teknoloji. Etki.", visible: true },
     { key: "projects", label: "Öne çıkan projeler", visible: true },
     { key: "manifesto", label: "Manifesto", visible: true },
     { key: "achievements", label: "Son başarılar", visible: true },
@@ -121,6 +123,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.apply = { ...defaultSettings.apply, ...(saved?.apply ?? {}) };
   s.about = { ...defaultSettings.about, ...(saved?.about ?? {}) };
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
+  s.motto = { ...defaultSettings.motto, ...(saved?.motto ?? {}) };
   s.manifesto = { ...defaultSettings.manifesto, ...(saved?.manifesto ?? {}) };
   // Menü/bölüm listelerine sonradan eklenen anahtarları da göster
   s.menu = completeList(saved?.menu, defaultSettings.menu);

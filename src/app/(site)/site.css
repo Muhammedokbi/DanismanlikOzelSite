@@ -223,3 +223,34 @@
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .mono { display: inline-grid; place-items: center; height: 34px; padding: 0 8px; border: 1.5px solid var(--ink); font: 500 15px/1 var(--serif); letter-spacing: .08em; }
 @media (max-width: 380px) { .brand-name { display: none; } }
+
+/* ===== Çarpıcı katman ===== */
+/* Açılışta başlık kelimeleri sırayla belirir (tek orkestralı an) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title span { display: inline-block; opacity: 0; transform: translateY(.35em); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .photo { animation: settle 1s .25s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes settle { from { opacity: 0; transform: rotate(4deg) translateY(16px); } }
+}
+.hero-title span { white-space: pre; }
+.photo::before { background: rgb(216 191 142 / .75); }
+.stats dd { color: var(--ink); }
+.stats div { border-left: 2px solid var(--gold); padding-left: 12px; }
+
+/* Slogan bandı */
+.motto { padding: 72px var(--gut) 80px; text-align: center; border-block: 1px solid var(--line); background:
+  radial-gradient(ellipse at 50% 0%, rgb(176 141 87 / .10), transparent 60%), var(--paper); }
+.motto-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .35em; font: 400 clamp(44px, 10vw, 128px)/1 var(--serif); letter-spacing: -0.03em; color: var(--ink); }
+.motto-words span:nth-child(2) { font-style: italic; color: var(--accent-text); }
+.motto-sub { margin-top: 18px; font-size: 15px; letter-spacing: .12em; color: var(--ink-2); }
+.motto-line { margin-top: 10px; font: 600 clamp(24px, 3vw, 32px)/1.2 var(--hand); color: var(--accent-text); }
+
+/* Fotoğrafsız proje kartı: lacivert tipografik kapak */
+.project-photo.is-empty { background: var(--ink); border: 0; display: block; }
+.project-mark { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; color: var(--paper); overflow: hidden; }
+.project-mark b { font: 400 clamp(96px, 14vw, 160px)/.8 var(--serif); color: var(--gold); margin: -6px 0 0 -4px; }
+.project-mark i { font: italic 400 20px/1.2 var(--serif); color: rgb(248 245 239 / .78); align-self: flex-end; text-align: right; max-width: 80%; }
+.project-mark::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border: 1px solid rgb(176 141 87 / .35); border-radius: 50%; }
+.project-photo img, .project-mark { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.project-link:hover .project-photo img, .project-link:hover .project-mark { transform: scale(1.03); }
+.project-link:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
