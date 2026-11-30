@@ -16,8 +16,8 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
               ) : (
                 <span className="project-mark" aria-hidden="true"><b>{p.title.charAt(0)}</b><i>{p.title}</i></span>
               )}
+              {p.award ? <Award text={p.award} /> : null}
             </div>
-            {p.award ? <Award text={p.award} /> : null}
             <h3>{p.title}</h3>
             {p.tagline ? <p className="project-tag">{p.tagline}</p> : null}
             {p.tags.length ? <Tags tags={p.tags} /> : null}
@@ -25,7 +25,7 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
           </>
         );
         return (
-          <li key={p.title} className="project">
+          <li key={p.title} className={p.award ? "project has-award" : "project"}>
             <Link href={`/projeler/${slugify(p.title)}`} className="project-link">{inner}</Link>
           </li>
         );

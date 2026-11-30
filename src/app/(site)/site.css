@@ -290,3 +290,5 @@
 /* Etiketler */
 .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .tags li { font: 600 12.5px/1 var(--sans); color: var(--ink); background: var(--skin); padding: 6px 9px; border-radius: 999px; }
+.project-photo .award { position: absolute; top: 12px; left: 12px; margin: 0; z-index: 2; font-size: 14.5px; padding: 8px 14px 8px 11px; }
+.project.has-award .project-photo { box-shadow: 0 0 0 2px var(--gold), 0 14px 30px -16px rgb(201 150 46 / .8); }
