@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
-import { aiEnabled } from "@/lib/ai";
 import { deleteComment, setCommentStatus } from "../actions";
 import { ActionButton } from "../ui";
 
@@ -9,9 +8,9 @@ export const metadata: Metadata = { title: "Yorumlar" };
 type Comment = { id: string; name: string; role: string | null; text: string; status: "pending" | "approved" | "rejected"; ai_verdict: string | null; ai_reason: string | null; created_at: string };
 
 const AI_LABEL: Record<string, { t: string; c: string }> = {
-  uygun: { t: "Yapay zekâ: uygun", c: "s-done" },
-  incele: { t: "Yapay zekâ: incele", c: "s-contacted" },
-  uygunsuz: { t: "Yapay zekâ: uygunsuz", c: "s-bad" },
+  uygun: { t: "Kontrol: uygun", c: "s-done" },
+  incele: { t: "Kontrol: incele", c: "s-contacted" },
+  uygunsuz: { t: "Kontrol: uygunsuz", c: "s-bad" },
 };
 
 export default async function Page() {
@@ -25,7 +24,7 @@ export default async function Page() {
     <div className="pn-page">
       <header className="pn-head">
         <h1>Yorumlar</h1>
-        <p className="pn-sub">Veliler siteden yorum yazar (<a href="/yorum" target="_blank" rel="noopener">yorum formu</a>). {aiEnabled() ? "Yapay zekâ ön kontrol yapar, " : ""}sen onaylayınca ana sayfada yayınlanır.</p>
+        <p className="pn-sub">Veliler siteden yorum yazar (<a href="/yorum" target="_blank" rel="noopener">yorum formu</a>). Otomatik ön kontrol yapılır, sen onaylayınca ana sayfada yayınlanır.</p>
       </header>
       {error ? <p className="pn-alert">Yorum tablosu henüz kurulmamış. 002_yorum_haber.sql dosyasını Supabase&apos;de çalıştır.</p> : null}
 

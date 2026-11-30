@@ -21,7 +21,7 @@ export function ScanButton() {
           })
         }
       >
-        {pending ? "Taranıyor… (1-2 dk)" : "Şimdi tara"}
+        {pending ? "Taranıyor…" : "Şimdi tara"}
       </button>
       <Msg state={res} />
     </div>

@@ -30,10 +30,10 @@ export async function submitComment(_: CommentState, form: FormData): Promise<Co
     if (error) throw error;
 
     after(async () => {
-      // Yapay zekâ ön kontrolü: sonucu kaydeder, yayın kararı her zaman Merve Hoca'da
+      // Otomatik ön kontrol: sonucu kaydeder, yayın kararı her zaman Merve Hoca'da
       try {
         const m = await moderateComment({ name, role, text });
-        if (m) await db.from("comments").update({ ai_verdict: m.verdict, ai_reason: m.reason }).eq("id", data.id);
+        await db.from("comments").update({ ai_verdict: m.verdict, ai_reason: m.reason }).eq("id", data.id);
       } catch (e) {
         console.error("yorum kontrolü yapılamadı", e);
       }

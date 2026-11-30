@@ -270,7 +270,7 @@ export async function deleteComment(id: string) {
   updateTag("comments");
 }
 
-// ===== Yapay zekâ haber önerileri =====
+// ===== Haber önerileri (Google Haberler) =====
 export async function runNewsScanNow(): Promise<Result> {
   await requireAdmin();
   const { runNewsScan } = await import("@/lib/news");

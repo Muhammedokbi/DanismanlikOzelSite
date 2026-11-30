@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
-import { aiEnabled } from "@/lib/ai";
 import { approveNews, deleteNews, rejectNews, restoreNews } from "../actions";
 import { ActionButton } from "../ui";
 import { ScanButton } from "./ScanButton";
@@ -22,13 +21,13 @@ export default async function Page() {
     <div className="pn-page">
       <header className="pn-head">
         <h1>Haber önerileri</h1>
-        <p className="pn-sub">Yapay zekâ her sabah internette senden söz eden yeni haberleri arar ve buraya getirir. Onaylamadığın hiçbir şey sitede yayınlanmaz.</p>
+        <p className="pn-sub">Her sabah Google Haberler&apos;de adın taranır, yeni haberler buraya gelir. Onaylamadığın hiçbir şey sitede yayınlanmaz.</p>
       </header>
       {error ? <p className="pn-alert">Haber tablosu henüz kurulmamış. 002_yorum_haber.sql dosyasını Supabase&apos;de çalıştır.</p> : null}
 
       <section className="pn-card">
-        <div className="pn-card-head"><h2>Tarama</h2>{aiEnabled() ? <span className="pn-pill s-done">Açık</span> : <span className="pn-pill">Anahtar bekleniyor</span>}</div>
-        {aiEnabled() ? <ScanButton /> : <p className="pn-muted">Yapay zekâ anahtarı eklenince tarama her sabah kendiliğinden çalışır.</p>}
+        <div className="pn-card-head"><h2>Tarama</h2><span className="pn-pill s-done">Her sabah 09:30</span></div>
+        <ScanButton />
       </section>
 
       <section className="pn-card">
