@@ -1,5 +1,6 @@
 import "server-only";
-import webpush, { type PushSubscription } from "web-push";
+import * as webpush from "web-push";
+import type { PushSubscription } from "web-push";
 import { adminClient } from "./supabase/admin";
 
 // Panel uygulamasının açık olduğu telefonlara anlık bildirim gönderir.
