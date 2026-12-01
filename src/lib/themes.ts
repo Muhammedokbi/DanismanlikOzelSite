@@ -11,6 +11,7 @@ export type Theme = {
 };
 
 export const THEMES: { key: string; name: string; theme: Theme }[] = [
+  { key: "mmb", name: "Lacivert, altın ve deniz yeşili", theme: { paper: "#F7F4EC", ink: "#2B2F5E", ink2: "#5E6283", skin: "#ECE7D8", line: "#E3DCCB", accent: "#1F6F6B", gold: "#C3A04F", goldText: "#8A6A22" } },
   { key: "petrol", name: "Petrol mavisi ve kayısı", theme: { paper: "#FAF7F2", ink: "#16323A", ink2: "#55676C", skin: "#F3E6DA", line: "#E7DDD2", accent: "#0F4C5C", gold: "#E3946A", goldText: "#A9552D" } },
   { key: "lacivert", name: "Lacivert ve altın", theme: { paper: "#F8F5EF", ink: "#1B2540", ink2: "#586076", skin: "#EDE6D8", line: "#E2DAC9", accent: "#1E2D4F", gold: "#B08D57", goldText: "#85652F" } },
   { key: "defter", name: "Turuncu ve ten (defter)", theme: { paper: "#FFFBF5", ink: "#2E2520", ink2: "#6B5B50", skin: "#F7E4D3", line: "#EADBCB", accent: "#E46A1E", gold: "#E46A1E", goldText: "#B5500F" } },

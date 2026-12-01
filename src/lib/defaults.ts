@@ -7,7 +7,7 @@ export const defaultSettings: Settings = {
   name: "Müzeyyen Merve Bakangöz",
   shortName: "Müzeyyen Merve",
   role: "Mentör ve eğitim teknoloğu",
-  accent: "#0F4C5C",
+  accent: "#1F6F6B",
   theme: DEFAULT_THEME,
   whatsapp: "905411301980",
   instagram: "https://www.instagram.com/muzeyyen.merve",
