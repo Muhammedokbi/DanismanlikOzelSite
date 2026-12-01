@@ -320,3 +320,6 @@
 .project .tags { max-height: 64px; overflow: hidden; }
 .project-more { margin-top: auto; padding-top: 12px; font-weight: 600; font-size: 15px; color: var(--accent-text); }
 .project-link:hover h3 { text-decoration-thickness: 1px; }
+
+.project.has-award .project-mark { padding-top: 58px; }
+.project.has-award .project-mark b { font-size: clamp(80px, 11vw, 128px); }
