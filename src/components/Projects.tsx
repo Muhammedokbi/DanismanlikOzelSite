@@ -21,7 +21,8 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
             <h3>{p.title}</h3>
             {p.tagline ? <p className="project-tag">{p.tagline}</p> : null}
             {p.tags.length ? <Tags tags={p.tags} /> : null}
-            {detailed && p.text ? <p className="project-text">{p.text}</p> : null}
+            {detailed && p.text ? <p className="project-text">{p.text.split("\n")[0]}</p> : null}
+            {detailed ? <span className="project-more">Devamını oku</span> : null}
           </>
         );
         return (
