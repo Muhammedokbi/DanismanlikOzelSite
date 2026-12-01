@@ -16,7 +16,9 @@ export async function getSettings(): Promise<Settings> {
   const { data } = await publicClient().from("settings").select("data").eq("id", 1).maybeSingle();
   const s = mergeSettings((data?.data as Partial<Settings>) ?? null);
   // Panelde "Sitede gizle" denen projeler sitede görünmez
-  return { ...s, projects: s.projects.filter((p) => !p.hidden) };
+  const visible = s.projects.filter((p) => !p.hidden);
+  // "Proje fotoğraflarını göster" kapalıyken fotoğraflar silinmez, sadece sitede gösterilmez
+  return { ...s, projects: s.projectPhotos ? visible : visible.map((p) => ({ ...p, image: "", gallery: [] })) };
 }
 
 export async function getAchievements(limit?: number): Promise<Achievement[]> {

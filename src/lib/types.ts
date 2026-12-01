@@ -116,6 +116,7 @@ export type Settings = {
   motto: { words: string; sub: string; line: string };
   manifesto: { title: string; lines: string[]; closing: string };
   projects: ProjectItem[];
+  projectPhotos: boolean;
   gallery: { url: string; caption: string }[];
   testimonials: { quote: string; name: string; role: string }[];
   en: EnglishContent;

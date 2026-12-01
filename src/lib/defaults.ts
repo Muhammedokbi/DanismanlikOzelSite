@@ -37,6 +37,7 @@ export const defaultSettings: Settings = {
     ],
     closing: "Çünkü gençlerin potansiyeli, okullarının tabelasına sığmaz.",
   },
+  projectPhotos: false,
   projects: [
     { title: "Tamamlayıcı Potansiyeller", tagline: "Eğitimde görünmez sınırları aşmak", text: "", image: "", url: "", gallery: [], tags: ["Toplumsal etki"], award: "" },
     { title: "İnsansız Hava Aracı", tagline: "Aeromind İHA Takımı, kurumlar arası iş birliği", text: "Rehberliğini yaptığım Aeromind İHA Takımı, TEKNOFEST Liseler Arası İnsansız Hava Araçları Yarışması'nda Türkiye üçüncüsü oldu (2026).\n\nTakım: Suveybe Yüksel, Neşe Bahadır, Tuğçe Yıldırım, Ahmet Emre Yaşar, Nuri Demir Dikmen, Batuhan Tektaş.", image: "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/aeromind-iha-atolyesi.jpg", url: "https://www.zhaber.com.tr/eregli-bilsem-teknofesti-salladi-iki-turkiye-derecesi", gallery: [], tags: ["TEKNOFEST", "İHA", "Öğrenci takımı"], award: "Türkiye 3.'sü" },

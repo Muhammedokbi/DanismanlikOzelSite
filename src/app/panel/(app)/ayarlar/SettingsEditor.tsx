@@ -113,6 +113,7 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
       {tab === "projeler" && (
         <fieldset className="pn-group">
           <legend>Projeler</legend>
+          <label className="pn-switch"><input type="checkbox" checked={s.projectPhotos} onChange={(e) => up("projectPhotos", e.target.checked)} /><span>Proje fotoğraflarını sitede göster</span></label>
           <p className="pn-muted">Ana sayfada ilk 6 proje görünür. Yeni bir başarı geldiğinde &quot;Başarı etiketi&quot;ni doldur, kart parlak rozetle öne çıkar. En üste taşımak için &quot;Yukarı&quot;ya bas.</p>
           {s.projects.map((p, i) => {
             const set = (patch: Partial<typeof p>) => up("projects", s.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
