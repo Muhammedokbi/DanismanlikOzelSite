@@ -118,6 +118,7 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
             const set = (patch: Partial<typeof p>) => up("projects", s.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
               <div key={i} className="pn-subcard">
+                <label className="pn-switch"><input type="checkbox" checked={!p.hidden} onChange={(e) => set({ hidden: !e.target.checked })} /><span>{p.hidden ? "Gizli (sitede görünmüyor)" : "Sitede yayında"}</span></label>
                 <Text label="Proje adı" value={p.title} onChange={(v) => set({ title: v })} />
                 <Text label="Başarı etiketi (parlak rozet)" value={p.award} onChange={(v) => set({ award: v })} hint="Örn. Türkiye 3.'sü, Türkiye finali. Başarı yoksa boş bırak." />
                 <Text label="Kısa açıklama" value={p.tagline} onChange={(v) => set({ tagline: v })} />

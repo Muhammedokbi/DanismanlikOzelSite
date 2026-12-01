@@ -14,7 +14,9 @@ export async function getSettings(): Promise<Settings> {
   cacheTag("settings");
   if (!isConfigured) return mergeSettings(null);
   const { data } = await publicClient().from("settings").select("data").eq("id", 1).maybeSingle();
-  return mergeSettings((data?.data as Partial<Settings>) ?? null);
+  const s = mergeSettings((data?.data as Partial<Settings>) ?? null);
+  // Panelde "Sitede gizle" denen projeler sitede görünmez
+  return { ...s, projects: s.projects.filter((p) => !p.hidden) };
 }
 
 export async function getAchievements(limit?: number): Promise<Achievement[]> {
