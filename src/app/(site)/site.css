@@ -323,3 +323,9 @@
 
 .project.has-award .project-mark { padding-top: 58px; }
 .project.has-award .project-mark b { font-size: clamp(80px, 11vw, 128px); }
+
+/* Galeri videoları */
+.gallery-item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gallery-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / .55); color: #fff; font-size: 20px; padding-left: 4px; }
+.gallery-item:hover .gallery-play { background: var(--accent); }
+.lightbox-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }

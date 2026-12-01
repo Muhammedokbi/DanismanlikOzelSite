@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type Item = { url: string; caption?: string };
+const isVideo = (u: string) => /\.(mp4|webm|mov)(\?|$)/i.test(u);
 
 // Fotoğraf ızgarası; dokununca büyük açılır, oklarla / kaydırarak gezilir.
 export function Gallery({ items }: { items: Item[] }) {
@@ -39,8 +40,15 @@ export function Gallery({ items }: { items: Item[] }) {
       <ul className="gallery">
         {list.map((it, i) => (
           <li key={it.url}>
-            <button type="button" className="gallery-item" onClick={() => setOpen(i)} aria-label={it.caption ? `${it.caption}, büyüt` : "Fotoğrafı büyüt"}>
-              <Image src={it.url} alt={it.caption ?? ""} fill sizes="(min-width: 1000px) 33vw, 50vw" />
+            <button type="button" className="gallery-item" onClick={() => setOpen(i)} aria-label={`${it.caption ? `${it.caption}, ` : ""}${isVideo(it.url) ? "videoyu oynat" : "büyüt"}`}>
+              {isVideo(it.url) ? (
+                <>
+                  <video src={`${it.url}#t=0.5`} muted playsInline preload="metadata" aria-hidden="true" />
+                  <span className="gallery-play" aria-hidden="true">▶</span>
+                </>
+              ) : (
+                <Image src={it.url} alt={it.caption ?? ""} fill sizes="(min-width: 1000px) 33vw, 50vw" />
+              )}
             </button>
             {it.caption ? <p className="gallery-cap">{it.caption}</p> : null}
           </li>
@@ -61,7 +69,13 @@ export function Gallery({ items }: { items: Item[] }) {
       >
         {cur ? (
           <figure>
-            <div className="lightbox-img"><Image src={cur.url} alt={cur.caption ?? ""} fill sizes="100vw" /></div>
+            <div className="lightbox-img">
+              {isVideo(cur.url) ? (
+                <video key={cur.url} src={cur.url} controls autoPlay playsInline className="lightbox-video" />
+              ) : (
+                <Image src={cur.url} alt={cur.caption ?? ""} fill sizes="100vw" />
+              )}
+            </div>
             <figcaption>{cur.caption}<span>{(open ?? 0) + 1} / {list.length}</span></figcaption>
           </figure>
         ) : null}
