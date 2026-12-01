@@ -114,7 +114,8 @@ export function Chat() {
       });
       const j = await r.json();
       const out = JSON.parse(j.message?.content ?? "{}") as { reply?: string; actions?: AssistantAction[] };
-      setMsgs([...next, { role: "assistant", content: out.reply || "Tamam.", actions: (out.actions ?? []).map((a) => ({ a, state: "wait" as const })) }]);
+      const acts = out.actions ?? [];
+      setMsgs([...next, { role: "assistant", content: acts.length ? (acts.length > 1 ? "Şunları yapayım mı?" : "Bunu yapayım mı?") : out.reply || "Tamam.", actions: (out.actions ?? []).map((a) => ({ a, state: "wait" as const })) }]);
     } catch {
       setMsgs([...next, { role: "assistant", content: "Yapay zekâya ulaşamadım. Ollama açık mı?" }]);
     } finally {
