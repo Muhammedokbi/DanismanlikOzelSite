@@ -32,12 +32,16 @@ export function CommentForm() {
         <input id="role" name="role" maxLength={80} placeholder="Örn. 7. sınıf velisi, öğrenci" />
       </div>
       <div className="field full">
+        <label htmlFor="contact">Telefon ya da e-posta <span className="hint">(sitede gösterilmez, sadece gerekirse size ulaşmak için)</span></label>
+        <input id="contact" name="contact" required maxLength={120} autoComplete="email" inputMode="email" placeholder="05xx xxx xx xx ya da ornek@gmail.com" />
+      </div>
+      <div className="field full">
         <label htmlFor="text">Yorumunuz</label>
         <textarea id="text" name="text" required minLength={20} maxLength={1200} placeholder="Mentörlük sürecinde neler yaşadınız, neler değişti?" />
       </div>
       <label className="check full">
         <input type="checkbox" name="consent" required />
-        <span>Yorumumun adımla birlikte sitede yayınlanmasına izin veriyorum. Lütfen çocuğunuzun tam adını, okulunu veya telefon gibi kişisel bilgileri yazmayın. <Link href="/kvkk" target="_blank">KVKK</Link></span>
+        <span>Yorumumun adımla birlikte sitede yayınlanmasına izin veriyorum. Lütfen yorum metnine çocuğunuzun tam adını, okulunu veya telefon gibi kişisel bilgileri yazmayın. <Link href="/kvkk" target="_blank">KVKK</Link></span>
       </label>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <input ref={tRef} type="hidden" name="t" defaultValue="" />

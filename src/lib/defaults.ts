@@ -9,7 +9,7 @@ export const defaultSettings: Settings = {
   role: "Mentör ve eğitim teknoloğu",
   accent: "#1F6F6B",
   theme: DEFAULT_THEME,
-  whatsapp: "905411301980",
+  whatsapp: "905385062548",
   instagram: "https://www.instagram.com/muzeyyen.merve",
   linkedin: "https://www.linkedin.com/in/m%C3%BCzeyyen-merve-bakang%C3%B6z-11a255197",
   email: "iletisim@muzeyyenmerve.com",

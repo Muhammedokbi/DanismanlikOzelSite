@@ -5,7 +5,7 @@ import { ActionButton } from "../ui";
 
 export const metadata: Metadata = { title: "Yorumlar" };
 
-type Comment = { id: string; name: string; role: string | null; text: string; status: "pending" | "approved" | "rejected"; ai_verdict: string | null; ai_reason: string | null; created_at: string };
+type Comment = { id: string; name: string; role: string | null; contact?: string | null; text: string; status: "pending" | "approved" | "rejected"; ai_verdict: string | null; ai_reason: string | null; created_at: string };
 
 const AI_LABEL: Record<string, { t: string; c: string }> = {
   uygun: { t: "Kontrol: uygun", c: "s-done" },
@@ -55,6 +55,9 @@ function List({ items }: { items: Comment[] }) {
               <small className="pn-muted">{new Date(c.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</small>
             </div>
             <p className="pn-comment-text">{c.text}</p>
+            {c.contact ? (
+              <p className="pn-muted">İletişim (gizli): <a href={c.contact.includes("@") ? `mailto:${c.contact}` : `tel:${c.contact.replace(/[^\d+]/g, "")}`}>{c.contact}</a></p>
+            ) : null}
             {ai ? <p className="pn-row pn-wrap"><span className={`pn-pill ${ai.c}`}>{ai.t}</span>{c.ai_reason ? <small className="pn-muted">{c.ai_reason}</small> : null}</p> : null}
             <div className="pn-row pn-wrap">
               {c.status !== "approved" ? <ActionButton className="pn-btn pn-btn-main pn-btn-sm" action={setCommentStatus.bind(null, c.id, "approved")}>Onayla ve yayınla</ActionButton> : <span className="pn-pill s-done">Yayında</span>}

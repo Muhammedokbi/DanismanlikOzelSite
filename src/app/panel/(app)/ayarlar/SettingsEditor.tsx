@@ -297,7 +297,7 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
           <Text label="Ad soyad" value={s.name} onChange={(v) => up("name", v)} />
           <Text label="Kısa ad (logo)" value={s.shortName} onChange={(v) => up("shortName", v)} />
           <Text label="Unvan" value={s.role} onChange={(v) => up("role", v)} />
-          <Text label="WhatsApp numarası" value={s.whatsapp} onChange={(v) => up("whatsapp", v)} hint="Örn. 0541 130 19 80" inputMode="tel" />
+          <Text label="WhatsApp numarası" value={s.whatsapp} onChange={(v) => up("whatsapp", v)} hint="Örn. +90 538 506 25 48" inputMode="tel" />
           <Text label="E-posta" value={s.email} onChange={(v) => up("email", v)} inputMode="email" />
           <Text label="Instagram adresi" value={s.instagram} onChange={(v) => up("instagram", v)} inputMode="url" />
           <Text label="LinkedIn adresi" value={s.linkedin} onChange={(v) => up("linkedin", v)} inputMode="url" />

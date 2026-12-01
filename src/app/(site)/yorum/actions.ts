@@ -17,7 +17,11 @@ export async function submitComment(_: CommentState, form: FormData): Promise<Co
   const name = clean(form.get("name"), 80);
   const role = clean(form.get("role"), 80);
   const text = clean(form.get("text"), 1200);
+  const contact = clean(form.get("contact"), 120);
   if (!name) return { ok: false, error: "Adınızı yazın (kısaltabilirsiniz, örn. Ayşe K.)." };
+  const isEmail = /^\S+@\S+\.\S+$/.test(contact);
+  const isPhone = contact.replace(/\D/g, "").length >= 10;
+  if (!isEmail && !isPhone) return { ok: false, error: "Telefon numaranızı (en az 10 rakam) ya da e-posta adresinizi yazın." };
   if (text.length < 20) return { ok: false, error: "Yorumunuz biraz kısa; en az bir iki cümle yazın." };
   if (form.get("consent") !== "on") return { ok: false, error: "Yorumunuzun sitede yayınlanmasına izin kutusunu işaretleyin." };
 
@@ -26,7 +30,12 @@ export async function submitComment(_: CommentState, form: FormData): Promise<Co
     const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const { count } = await db.from("comments").select("id", { count: "exact", head: true }).gte("created_at", since);
     if ((count ?? 0) >= 20) return { ok: false, error: "Şu an çok fazla yorum geldi. Lütfen biraz sonra tekrar deneyin." };
-    const { data, error } = await db.from("comments").insert({ name, role: role || null, text }).select("id").single();
+    let { data, error } = await db.from("comments").insert({ name, role: role || null, text, contact }).select("id").single();
+    if (error && /contact/.test(error.message)) {
+      // contact sütunu henüz eklenmemişse yorumu yine de kaydet
+      ({ data, error } = await db.from("comments").insert({ name, role: role || null, text }).select("id").single());
+    }
+    if (!data) throw error ?? new Error("kayıt yok");
     if (error) throw error;
 
     after(async () => {
