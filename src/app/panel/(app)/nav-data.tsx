@@ -28,6 +28,7 @@ export const mainLinks: { href: string; label: string; icon: IconName }[] = [
   { href: "/panel/basvurular", label: "Başvurular", icon: "form" },
 ];
 export const extraLinks: { href: string; label: string; icon: IconName }[] = [
+  { href: "/panel/asistan", label: "Asistan", icon: "pen" },
   { href: "/panel/haberler", label: "Haber önerileri", icon: "inbox" },
   { href: "/panel/yorumlar", label: "Yorumlar", icon: "pen" },
   { href: "/panel/programlar", label: "Programlar", icon: "book" },

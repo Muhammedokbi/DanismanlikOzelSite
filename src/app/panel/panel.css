@@ -241,3 +241,17 @@
 .pn-comments > li:first-child { border-top: 0; padding-top: 0; }
 .pn-comment-text { white-space: pre-line; font-size: 15.5px; }
 .pn-pill.s-bad { background: var(--bad-soft); color: var(--bad); }
+
+/* Asistan sohbeti */
+.pn-chat { display: grid; gap: 12px; }
+.pn-chat-log { display: grid; gap: 10px; min-height: 40vh; align-content: start; }
+.pn-bubble { max-width: 88%; padding: 12px 14px; border-radius: 16px; font-size: 15.5px; display: grid; gap: 8px; white-space: pre-line; }
+.pn-bubble.user { justify-self: end; background: var(--ac); color: #fff; border-bottom-right-radius: 4px; }
+.pn-bubble.assistant { justify-self: start; background: var(--card); border: 1px solid var(--bd); border-bottom-left-radius: 4px; }
+.pn-action { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px dashed var(--bd); font-size: 14.5px; }
+.pn-action.s-done { border-style: solid; border-color: #bfe3cc; background: var(--ok-soft); }
+.pn-action.s-fail { border-style: solid; border-color: #f3cfc7; background: var(--bad-soft); }
+.pn-action.s-skip { opacity: .6; }
+.pn-chat-input { position: sticky; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 10px 0; background: linear-gradient(to bottom, transparent, var(--bg) 25%); }
+.pn-chat-input input { flex: 1; }
+@media (min-width: 960px) { .pn-chat-input { bottom: 0; } }
