@@ -62,7 +62,7 @@ async function saveState(state) {
 }
 
 async function checkComments(state) {
-  const { data } = await db.from("comments").select("id, name, role, text").eq("status", "pending");
+  const { data } = await db.from("comments").select("id, name, role, text, ai_verdict, ai_reason").eq("status", "pending");
   const todo = (data ?? []).filter((c) => !state.comments.includes(c.id));
   for (const c of todo) {
     const res = await ask(
@@ -74,9 +74,14 @@ async function checkComments(state) {
       `Ad: ${c.name}\nKim: ${c.role ?? "-"}\nYorum: """${c.text}"""`,
       { type: "object", properties: { verdict: { type: "string", enum: ["uygun", "incele", "uygunsuz"] }, reason: { type: "string" } }, required: ["verdict", "reason"] },
     );
-    await db.from("comments").update({ ai_verdict: res.verdict, ai_reason: `Yapay zekâ: ${String(res.reason).slice(0, 300)}` }).eq("id", c.id);
+    // Kural kontrolü daha sert bir sonuç verdiyse onu koru (ör. telefon numarası)
+    const rank = { uygun: 0, incele: 1, uygunsuz: 2 };
+    const keepRule = c.ai_verdict && rank[c.ai_verdict] > rank[res.verdict];
+    const verdict = keepRule ? c.ai_verdict : res.verdict;
+    const reason = keepRule ? `${c.ai_reason} Yapay zekâ: ${res.reason}` : `Yapay zekâ: ${res.reason}`;
+    await db.from("comments").update({ ai_verdict: verdict, ai_reason: String(reason).slice(0, 400) }).eq("id", c.id);
     state.comments.push(c.id);
-    log("yorum", c.name, "→", res.verdict);
+    log("yorum", c.name, "→", verdict);
   }
   return todo.length;
 }
@@ -94,11 +99,11 @@ async function checkNews(state) {
     if (res.relevant) {
       if (res.summary && res.summary.length > 20) await db.from("news_suggestions").update({ summary: String(res.summary).slice(0, 600) }).eq("id", n.id);
     } else {
-      // İlgisiz görüneni silmek yerine arşive atar; panelde "Geri al" ile döndürülebilir
-      await db.from("news_suggestions").update({ status: "rejected" }).eq("id", n.id);
+      // Sadece başlığa bakarak karar verdiği için arşive atmaz; uyarı notu ekler, karar Merve Hoca'da
+      await db.from("news_suggestions").update({ summary: `Yapay zekâ notu: ilgisi belirsiz, kontrol et. ${n.summary ?? ""}`.slice(0, 600) }).eq("id", n.id);
     }
     state.news.push(n.id);
-    log("haber", n.title.slice(0, 60), "→", res.relevant ? "ilgili" : "arşive");
+    log("haber", n.title.slice(0, 60), "→", res.relevant ? "ilgili" : "belirsiz");
   }
   return todo.length;
 }

@@ -23,12 +23,13 @@ export async function runNewsScan(): Promise<{ added: number; error?: string }> 
 
   const items = await scanNews(settings.name, known);
   const seen = new Set(known.map(normalize));
-  const seenTitles = new Set((sugg ?? []).map((s) => String(s.title).toLocaleLowerCase("tr")));
-  const pressText = (press ?? []).map((p) => String(p.title).toLocaleLowerCase("tr")).join("\n");
+  const norm = (t: string) => t.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const seenTitles = new Set((sugg ?? []).map((s) => norm(String(s.title))));
+  const pressText = (press ?? []).map((p) => norm(String(p.title))).join("\n");
   let added = 0;
   for (const item of items) {
     const key = normalize(item.url);
-    const tkey = item.title.toLocaleLowerCase("tr");
+    const tkey = norm(item.title);
     if (seen.has(key) || seenTitles.has(tkey) || pressText.includes(tkey.slice(0, 40))) continue;
     seen.add(key);
     seenTitles.add(tkey);
