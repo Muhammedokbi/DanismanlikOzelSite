@@ -35,5 +35,6 @@ export const extraLinks: { href: string; label: string; icon: IconName }[] = [
   { href: "/panel/blog", label: "Blog", icon: "pen" },
   { href: "/panel/hakkimda", label: "Hakkımda", icon: "user" },
   { href: "/panel/ayarlar", label: "Görünüm ve metinler", icon: "gear" },
+  { href: "/panel/kullanicilar", label: "Kullanıcılar", icon: "user" },
 ];
 

@@ -37,7 +37,6 @@ export function LoginForm({ notice }: { notice?: string }) {
         <input name="password" type="password" autoComplete="current-password" required />
       </label>
       <button className="pn-btn pn-btn-main pn-btn-block" disabled={pending}>{pending ? "Giriş yapılıyor…" : "Giriş yap"}</button>
-      <button type="button" className="pn-link-btn" onClick={() => setForgot(true)}>Şifremi unuttum</button>
     </form>
   );
 }

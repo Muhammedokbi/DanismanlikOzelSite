@@ -9,7 +9,7 @@ export default function Page() {
       <div className="pn-login-card">
         <p className="pn-hand">Hoş geldin</p>
         <h1>Şifreni belirle</h1>
-        <p className="pn-muted">En az 10 karakter. Bundan sonra panele bu şifreyle gireceksin.</p>
+        <p className="pn-muted">En az 8 karakter. Bundan sonra panele bu şifreyle gireceksin.</p>
         <PasswordForm />
       </div>
     </main>

@@ -6,7 +6,7 @@ import { serverClient } from "@/lib/supabase/server";
 export async function setPassword(_: { error?: string }, form: FormData): Promise<{ error?: string }> {
   const p1 = String(form.get("p1") ?? "");
   const p2 = String(form.get("p2") ?? "");
-  if (p1.length < 10) return { error: "Şifre en az 10 karakter olmalı." };
+  if (p1.length < 8) return { error: "Şifre en az 8 karakter olmalı." };
   if (p1 !== p2) return { error: "İki şifre aynı değil." };
   const supabase = await serverClient();
   const { data: { user } } = await supabase.auth.getUser();

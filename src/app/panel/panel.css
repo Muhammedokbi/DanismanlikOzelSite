@@ -255,3 +255,5 @@
 .pn-chat-input { position: sticky; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 10px 0; background: linear-gradient(to bottom, transparent, var(--bg) 25%); }
 .pn-chat-input input { flex: 1; }
 @media (min-width: 960px) { .pn-chat-input { bottom: 0; } }
+.pn-users > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--bd); }
+.pn-users > li:first-child { border-top: 0; padding-top: 0; }
