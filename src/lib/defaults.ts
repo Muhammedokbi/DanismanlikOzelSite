@@ -12,7 +12,7 @@ export const defaultSettings: Settings = {
   whatsapp: "905385062548",
   instagram: "https://www.instagram.com/muzeyyen.merve",
   linkedin: "https://www.linkedin.com/in/m%C3%BCzeyyen-merve-bakang%C3%B6z-11a255197",
-  email: "iletisim@muzeyyenmerve.com",
+  email: "merve_hizir@hotmail.com",
   location: "Kdz. Ereğli, Zonguldak",
   portrait: "",
   signature: "Müzeyyen Merve Bakangöz",
@@ -142,7 +142,7 @@ export const defaultSettings: Settings = {
   kvkk: `Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, başvuru formu aracılığıyla paylaştığınız kişisel verilerin işlenmesine ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.
 
 Veri sorumlusu
-Müzeyyen Merve Bakangöz. İletişim: iletisim@muzeyyenmerve.com
+Müzeyyen Merve Bakangöz. İletişim: merve_hizir@hotmail.com
 
 İşlenen veriler
 Öğrencinin adı ve sınıfı, velinin adı, telefon numarası ve e-posta adresi ile formda yazdığınız mesaj.
