@@ -79,6 +79,24 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
           </fieldset>
 
           <fieldset className="pn-group">
+            <legend>Eğitim ve Mentörlük sayfası</legend>
+            <Text label="Başlık" value={s.education.title} onChange={(v) => up("education", { ...s.education, title: v })} />
+            <Area label="Giriş yazısı" value={s.education.intro} onChange={(v) => up("education", { ...s.education, intro: v })} rows={2} />
+            {s.education.sections.map((st, i) => (
+              <div key={i} className="pn-subcard">
+                <Text label={`Bölüm ${i + 1}`} value={st.title} onChange={(v) => up("education", { ...s.education, sections: s.education.sections.map((x, j) => (j === i ? { ...x, title: v } : x)) })} />
+                <Text label="Alt başlık (isteğe bağlı)" value={st.sub} onChange={(v) => up("education", { ...s.education, sections: s.education.sections.map((x, j) => (j === i ? { ...x, sub: v } : x)) })} />
+                <Area label="Metin" value={st.text} onChange={(v) => up("education", { ...s.education, sections: s.education.sections.map((x, j) => (j === i ? { ...x, text: v } : x)) })} rows={4} />
+                <div className="pn-row">
+                  <button type="button" className="pn-link-btn" onClick={() => up("education", { ...s.education, sections: move(s.education.sections, i, -1) })}>Yukarı</button>
+                  <button type="button" className="pn-link-btn" onClick={() => up("education", { ...s.education, sections: s.education.sections.filter((_, j) => j !== i) })}>Kaldır</button>
+                </div>
+              </div>
+            ))}
+            <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("education", { ...s.education, sections: [...s.education.sections, { title: "", sub: "", text: "" }] })}>+ Bölüm ekle</button>
+          </fieldset>
+
+          <fieldset className="pn-group">
             <legend>Mentörlük süreci</legend>
             <Text label="Başlık" value={s.mentorship.title} onChange={(v) => up("mentorship", { ...s.mentorship, title: v })} />
             <Area label="Kısa açıklama" value={s.mentorship.text} onChange={(v) => up("mentorship", { ...s.mentorship, text: v })} rows={2} />

@@ -29,7 +29,7 @@ export default function Page({ params }: PageProps<"/mentorluk/[slug]">) {
 
 async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!mentorshipOpen(await getSettings())) redirect("/hakkimda");
+  if (!mentorshipOpen(await getSettings())) redirect("/egitim");
   const p = await getProgram(slug);
   if (!p) notFound();
   return (

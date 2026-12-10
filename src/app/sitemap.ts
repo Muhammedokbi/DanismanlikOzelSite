@@ -6,7 +6,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://muzeyyenmerve.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, programs, s, about] = await Promise.all([getPosts(), getPrograms(), getSettings(), getAboutItems()]);
-  const pages = ["", "/projeler", "/galeri", "/hakkimda", "/blog", "/basvur", "/linkler", "/kvkk", "/yorum", "/en"].map((p) => ({ url: `${SITE}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 }));
+  const pages = ["", "/projeler", "/galeri", "/egitim", "/hakkimda", "/blog", "/basvur", "/linkler", "/kvkk", "/yorum", "/en"].map((p) => ({ url: `${SITE}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 }));
   return [
     ...pages,
     ...posts.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: p.published_on, priority: 0.5 })),

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const [s, programs] = await Promise.all([getSettings(), getPrograms()]);
-  if (!mentorshipOpen(s)) redirect("/hakkimda");
+  if (!mentorshipOpen(s)) redirect("/egitim");
   return (
     <>
       <header className="page-head">

@@ -334,3 +334,13 @@
 .contact small { display: block; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 4px; }
 .contact a { overflow-wrap: anywhere; }
 #basin, #iletisim { scroll-margin-top: 24px; }
+
+/* Eğitim ve Mentörlük */
+.edu { padding-bottom: 72px; }
+.edu-list { list-style: none; padding: 0; margin: 0; display: grid; }
+.edu-list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 32px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.edu-list li:last-child { border-bottom: 1px solid var(--line); }
+.edu-no { font: 400 28px/1 var(--serif); color: var(--gold); padding-top: 6px; }
+.edu-sub { font: 400 20px/1.35 var(--serif); font-style: italic; color: var(--accent-text); margin: 8px 0 12px; }
+.edu-list .prose { max-width: 62ch; color: var(--ink-2); }
+@media (min-width: 900px) { .edu-list li { grid-template-columns: 120px 1fr; gap: 32px; padding: 48px 0; } .edu-no { font-size: 44px; } }

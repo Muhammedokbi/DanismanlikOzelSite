@@ -76,7 +76,7 @@ export type Application = {
   created_at: string;
 };
 
-export type MenuKey = "projeler" | "galeri" | "yorum" | "mentorluk" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
+export type MenuKey = "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
 export type HomeSectionKey = "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
 export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean };
@@ -124,6 +124,7 @@ export type Settings = {
   apply: { title: string; text: string };
   about: { title: string; text: string };
   mentorship: { title: string; text: string; steps: { title: string; text: string }[] };
+  education: { title: string; intro: string; sections: { title: string; sub: string; text: string }[] };
   menu: { key: MenuKey; label: string; visible: boolean }[];
   home: { key: HomeSectionKey; label: string; visible: boolean }[];
   categories: string[];

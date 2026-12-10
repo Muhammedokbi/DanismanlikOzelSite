@@ -117,8 +117,19 @@ export const defaultSettings: Settings = {
       { title: "Üretim ve paylaşım", text: "Projeyi, girişimi ya da yarışma başvurusunu hayata geçiriyoruz." },
     ],
   },
+  education: {
+    title: "Eğitim ve Mentörlük",
+    intro: "Projeler bölümünde ne yaptığımı, burada ise eğitime nasıl baktığımı ve hangi eğitim anlayışını savunduğumu anlatıyorum.",
+    sections: [
+      { title: "Eğitim Felsefem", sub: "", text: "Potansiyelin keşfi, bireysel farklılıklar, fırsat eşitliği ve öğrenci merkezli eğitim." },
+      { title: "Tamamlayıcı Potansiyeller", sub: "Eğitimde Görünmez Sınırları Aşmak.", text: "Geliştirdiğim eğitim modeli, kuramsal temelleri, BİLSEM ve meslek lisesi iş birliği, saha uygulamaları ve akademik çalışmalar." },
+      { title: "Mentörlük Yaklaşımım", sub: "", text: "Bilimsel araştırma, proje geliştirme, teknoloji üretimi ve gençlerin potansiyellerinin desteklenmesi." },
+      { title: "Eğitimde Teknoloji ve İnovasyon", sub: "", text: "Yapay zekâ, robotik, dijital dönüşüm ve geleceğin eğitim yaklaşımları." },
+    ],
+  },
   menu: [
     { key: "projeler", label: "Projeler", visible: true },
+    { key: "egitim", label: "Eğitim ve Mentörlük", visible: true },
     { key: "basinda", label: "Basında", visible: true },
     { key: "mentorluk", label: "Mentörlük", visible: false },
     { key: "basarilar", label: "Başarılar", visible: false },
@@ -174,6 +185,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   s.apply = { ...defaultSettings.apply, ...(saved?.apply ?? {}) };
   s.about = { ...defaultSettings.about, ...(saved?.about ?? {}) };
   s.mentorship = { ...defaultSettings.mentorship, ...(saved?.mentorship ?? {}) };
+  s.education = { ...defaultSettings.education, ...(saved?.education ?? {}) };
   s.projects = (s.projects ?? []).map((p) => ({ ...p, gallery: p.gallery ?? [], tags: p.tags ?? [], award: p.award ?? "" }));
   s.en = { ...defaultSettings.en, ...(saved?.en ?? {}) };
   s.theme = { ...DEFAULT_THEME, ...(saved?.theme ?? {}), ...(saved?.accent && !saved?.theme ? { accent: saved.accent } : {}) };
