@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getSettings, mentorshipOpen } from "@/lib/data";
 import { slugify } from "@/lib/format";
-import { waLink } from "@/lib/format";
+// import { waLink } from "@/lib/format"; (WhatsApp bağlantısı şimdilik kapalı)
 import { themeVars } from "@/lib/themes";
 import s from "./linkler.module.css";
 
@@ -16,8 +16,9 @@ export default async function Links() {
   const st = await getSettings();
   const last = st.projects.find((p) => p.title && p.award);
   const links = [
-    { href: "/basvur", label: "Başvuru ve iletişim", main: true },
-    st.whatsapp ? { href: waLink(st.whatsapp, "Merhaba, bilgi almak istiyorum."), label: "WhatsApp'tan yaz" } : null,
+    // Başvuru şimdilik kapalı:
+    // { href: "/basvur", label: "Başvuru ve iletişim", main: true },
+    { href: "/hakkimda#iletisim", label: "İletişim kur", main: true },
     { href: "/projeler", label: "Projeler ve başarılar" },
     { href: "/galeri", label: "Galeri" },
     mentorshipOpen(st) ? { href: "/mentorluk", label: "Mentörlük" } : null,

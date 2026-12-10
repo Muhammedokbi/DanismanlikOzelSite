@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
-import { shortDate, waLink, excerpt } from "@/lib/format";
+import { shortDate, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
 import { Manifesto, ProjectGrid } from "@/components/Projects";
@@ -26,12 +26,9 @@ export default async function Home() {
           <h1 className="hero-title">{s.hero.title.split(" ").map((w, i) => <span key={i} style={{ ["--i" as string]: i }}>{w} </span>)}</h1>
           <p className="lede">{s.hero.text}</p>
           <div className="actions">
-            <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
-            {s.whatsapp ? (
-              <a className="btn btn-alt" href={waLink(s.whatsapp, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener">
-                WhatsApp&apos;tan sor
-              </a>
-            ) : null}
+            {/* Başvuru şimdilik kapalı (geri açmak için yorum satırını kaldırın):
+            <Link className="btn btn-main" href="/basvur">Başvuru yap</Link> */}
+            <Link className="btn btn-main" href="/hakkimda#iletisim">İletişim kur</Link>
           </div>
           {s.stats.length ? (
             <dl className="stats">
@@ -149,14 +146,16 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
       );
     }
     case "apply":
-      return (
-        <section className="sec" aria-labelledby="basvur">
-          <h2 id="basvur" className="h-sec">{s.apply.title}</h2>
-          <p className="lede" style={{ marginTop: 14 }}>{s.apply.text}</p>
-          <div className="actions" style={{ marginTop: 24 }}>
-            <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
-          </div>
-        </section>
-      );
+      // Başvuru çağrısı şimdilik kapalı. Geri açmak için aşağıdaki yorum satırlarını kaldırın.
+      return null;
+    // return (
+    //   <section className="sec" aria-labelledby="basvur">
+    //     <h2 id="basvur" className="h-sec">{s.apply.title}</h2>
+    //     <p className="lede" style={{ marginTop: 14 }}>{s.apply.text}</p>
+    //     <div className="actions" style={{ marginTop: 24 }}>
+    //       <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
+    //     </div>
+    //   </section>
+    // );
   }
 }

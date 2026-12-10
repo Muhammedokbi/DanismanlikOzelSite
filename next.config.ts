@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       // www → çıplak alan adı (tek adres, Google'da çift sayfa olmasın)
       { source: "/:path*", has: [{ type: "host", value: "www.muzeyyenmerve.com" }], destination: "https://muzeyyenmerve.com/:path*", permanent: true },
       { source: "/projeler/tamamlayci-patansiyeller", destination: "/projeler/tamamlayici-potansiyeller", permanent: true },
+      // Başvuru sayfası şimdilik kapalı: iletişim bölümüne yönlenir (geri açmak için bu satırı silin)
+      { source: "/basvur", destination: "/hakkimda#iletisim", permanent: false },
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/hakkimda.php", destination: "/hakkimda", permanent: true },
       { source: "/ozgecmis.php", destination: "/hakkimda", permanent: true },

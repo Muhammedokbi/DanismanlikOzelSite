@@ -151,34 +151,34 @@ export const defaultSettings: Settings = {
     { key: "programs", label: "Mentörlük süreci", visible: false },
     { key: "parents", label: "Veliler için kısaca", visible: true },
     { key: "posts", label: "Blog yazıları", visible: false },
-    { key: "apply", label: "Başvuru çağrısı", visible: true },
+    { key: "apply", label: "Başvuru çağrısı", visible: false },
   ],
   categories: ["Girişimcilik", "Proje", "Yarışma", "Teknoloji", "Sosyal etki", "Ödül"],
   links: [],
-  kvkk: `Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, başvuru formu aracılığıyla paylaştığınız kişisel verilerin işlenmesine ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.
+  kvkk: `Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, sitedeki görüş ve yorum formu aracılığıyla paylaştığınız kişisel verilerin işlenmesine ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.
 
 Veri sorumlusu
 Müzeyyen Merve Bakangöz. İletişim: merve_hizir@hotmail.com
 
 İşlenen veriler
-Öğrencinin adı ve sınıfı, velinin adı, telefon numarası ve e-posta adresi ile formda yazdığınız mesaj.
+Adınız, kim olduğunuz (veli, öğrenci vb.), telefon numaranız veya e-posta adresiniz ile formda yazdığınız görüş.
 
 İşleme amacı
-Başvurunuzu değerlendirmek, sizinle iletişime geçmek ve ön görüşme planlamak.
+Görüşünüzü değerlendirmek, onayınızla sitede yayınlamak ve gerektiğinde sizinle iletişime geçmek. Telefon ve e-posta bilgisi sitede gösterilmez.
 
 Hukuki sebep
-KVKK madde 5/1 kapsamında açık rızanız ve bir sözleşmenin kurulması için gerekli olması.
+KVKK madde 5/1 kapsamında açık rızanız.
 
 Aktarım
 Verileriniz üçüncü kişilerle paylaşılmaz. Site altyapısı için kullanılan barındırma ve veritabanı hizmet sağlayıcılarının sunucularında saklanır.
 
 Saklama süresi
-Başvuru sonuçlandıktan sonra en fazla 2 yıl saklanır, ardından silinir.
+En fazla 2 yıl saklanır, ardından silinir.
 
 Haklarınız
 KVKK madde 11 kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme haklarına sahipsiniz. Talepleriniz için yukarıdaki e-posta adresine yazabilirsiniz.
 
-18 yaşından küçük öğrenciler için başvuru, veli veya yasal temsilci tarafından ya da onun izniyle yapılmalıdır. Sitede öğrenci adı veya fotoğrafı yalnızca velinin izniyle yayınlanır.`,
+18 yaşından küçük öğrenciler için form, veli veya yasal temsilci tarafından ya da onun izniyle yapılmalıdır. Sitede öğrenci adı veya fotoğrafı yalnızca velinin izniyle yayınlanır.`,
 };
 
 export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
