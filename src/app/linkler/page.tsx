@@ -18,7 +18,7 @@ export default async function Links() {
   const links = [
     // Başvuru şimdilik kapalı:
     // { href: "/basvur", label: "Başvuru ve iletişim", main: true },
-    { href: "/hakkimda#iletisim", label: "İletişim kur", main: true },
+    { href: "/iletisim", label: "İletişim kur", main: true },
     { href: "/projeler", label: "Projeler ve başarılar" },
     { href: "/galeri", label: "Galeri" },
     mentorshipOpen(st) ? { href: "/mentorluk", label: "Mentörlük" } : null,

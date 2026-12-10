@@ -17,6 +17,7 @@ export const defaultSettings: Settings = {
   portrait: "",
   signature: "Müzeyyen Merve Bakangöz",
   footerRole: "Bilgisayar ve Öğretim Teknolojileri Öğretmeni",
+  profileStrip: ["Öğretmenlik deneyimi", "Akademik eğitim", "Proje danışmanlığı", "Eğitim teknolojileri", "Uluslararası çalışmalar"],
   hero: {
     title: "Potansiyeli keşfetmek, bilgiyi değere dönüştürmek.",
     text: "Teknoloji, eğitim ve insan potansiyelinin kesişiminde sürdürülebilir değişim için çalışıyorum.",

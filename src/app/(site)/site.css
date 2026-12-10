@@ -448,3 +448,6 @@
 
 /* Klavye odağı her yerde görünür (WCAG 2.2) */
 .site a:focus-visible, .site button:focus-visible, .site summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.profile-strip { list-style: none; margin: 0 auto; padding: 18px var(--gut); max-width: calc(var(--max) + 2 * var(--gut)); display: flex; flex-wrap: wrap; gap: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.profile-strip li { font: 600 13px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.profile-strip li + li::before { content: "·"; margin: 0 12px; color: var(--gold); }

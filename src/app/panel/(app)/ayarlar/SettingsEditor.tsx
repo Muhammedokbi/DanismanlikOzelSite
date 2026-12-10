@@ -217,6 +217,11 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
       {tab === "profil" && (
         <>
           <fieldset className="pn-group">
+            <legend>Ana sayfadaki profil şeridi</legend>
+            <div className="pn-field"><span>Başlıklar</span><Chips value={s.profileStrip} onChange={(v) => up("profileStrip", v)} /></div>
+          </fieldset>
+
+          <fieldset className="pn-group">
             <legend>Tamamlayıcı Potansiyeller sayfası</legend>
             <Text label="Başlık" value={s.potentials.title} onChange={(v) => up("potentials", { ...s.potentials, title: v })} />
             <Text label="Alt başlık" value={s.potentials.sub} onChange={(v) => up("potentials", { ...s.potentials, sub: v })} />

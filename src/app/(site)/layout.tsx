@@ -44,7 +44,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           <p className="foot-links">
             <Link href="/yorum">Görüş ve Geri Bildirim</Link>
             <span aria-hidden="true"> · </span>
-            <Link href="/hakkimda#iletisim">İletişim</Link>
+            <Link href="/iletisim">İletişim</Link>
             <span aria-hidden="true"> · </span>
             <Link href="/kvkk">KVKK</Link>
           </p>

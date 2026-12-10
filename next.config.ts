@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/projeler/tamamlayci-patansiyeller", destination: "/tamamlayici-potansiyeller", permanent: true },
       { source: "/projeler/tamamlayici-potansiyeller", destination: "/tamamlayici-potansiyeller", permanent: false },
       // Başvuru sayfası şimdilik kapalı: iletişim bölümüne yönlenir (geri açmak için bu satırı silin)
-      { source: "/basvur", destination: "/hakkimda#iletisim", permanent: false },
+      { source: "/basvur", destination: "/iletisim", permanent: false },
       { source: "/blog/tubitak-2204c-final-2026", destination: "/blog/tubitak-2204d-final-2026", permanent: true },
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/hakkimda.php", destination: "/hakkimda", permanent: true },

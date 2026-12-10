@@ -125,6 +125,7 @@ export type Settings = {
   portrait: string;
   signature: string;
   footerRole: string;
+  profileStrip: string[];
   hero: { title: string; text: string; note: string };
   stats: { value: string; label: string }[];
   motto: { words: string; sub: string; line: string };

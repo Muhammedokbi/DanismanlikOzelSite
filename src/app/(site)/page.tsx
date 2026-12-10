@@ -31,7 +31,7 @@ export default async function Home() {
           <div className="actions">
             {/* Başvuru şimdilik kapalı (geri açmak için yorum satırını kaldırın):
             <Link className="btn btn-main" href="/basvur">Başvuru yap</Link> */}
-            <Link className="btn btn-main" href="/hakkimda#iletisim">İletişim kur</Link>
+            <Link className="btn btn-main" href="/iletisim">İletişim kur</Link>
           </div>
           {s.stats.length ? (
             <dl className="stats">
@@ -43,6 +43,12 @@ export default async function Home() {
         </div>
         <Portrait src={s.portrait} alt={s.name} note={s.hero.note} priority />
       </section>
+
+      {s.profileStrip.filter(Boolean).length ? (
+        <ul className="profile-strip" aria-label="Mesleki profil">
+          {s.profileStrip.filter(Boolean).map((x) => <li key={x}>{x}</li>)}
+        </ul>
+      ) : null}
 
       {sections.map((sec) => (
         <Section key={sec.key} k={sec.key} s={s} />
