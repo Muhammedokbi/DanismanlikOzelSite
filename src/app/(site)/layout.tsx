@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/data";
 import { MENU_HREF } from "@/lib/nav";
 import { MobileMenu } from "@/components/MobileMenu";
-import { WhatsAppFloat } from "@/components/WhatsApp";
+// import { WhatsAppFloat } from "@/components/WhatsApp";
 import { themeVars } from "@/lib/themes";
 import { cacheLife } from "next/cache";
 import "./site.css";
@@ -55,7 +55,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           <p className="foot-copy">© <Year /> Tüm hakları saklıdır.</p>
         </div>
       </footer>
-      <WhatsAppFloat number={s.whatsapp} />
+      {/* WhatsApp düğmesi kaldırıldı (geri açmak için yorum satırını kaldırın): <WhatsAppFloat number={s.whatsapp} /> */}
     </div>
   );
 }
