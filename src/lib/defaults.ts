@@ -135,8 +135,9 @@ export const defaultSettings: Settings = {
     { key: "egitim", label: "Mentörlük", visible: true },
     { key: "basinda", label: "Basında", visible: true },
     { key: "galeri", label: "Galeri", visible: true },
+    { key: "yorum", label: "Yorum yaz", visible: true },
     { key: "iletisim", label: "İletişim", visible: true },
-    { key: "yorum", label: "Yorum yaz", visible: false },
+    
     { key: "basvur", label: "Başvur", visible: false },
     { key: "mentorluk", label: "Mentörlük (eski sayfa)", visible: false },
     { key: "basarilar", label: "Başarılar", visible: false },
