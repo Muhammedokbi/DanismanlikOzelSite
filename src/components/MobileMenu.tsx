@@ -25,9 +25,8 @@ export function MobileMenu({ items }: { items: Item[] }) {
       </button>
       <div id="mobil-menu" className="sheet" data-open={open} hidden={!open}>
         <nav aria-label="Mobil menü">
-          <Link href="/" onClick={() => setOpenAt(null)}>Ana sayfa</Link>
           {items.map((i) => (
-            <Link key={i.href} href={i.href} onClick={() => setOpenAt(null)} aria-current={pathname.startsWith(i.href) ? "page" : undefined}>
+            <Link key={i.href} href={i.href} onClick={() => setOpenAt(null)} aria-current={(i.href === "/" ? pathname === "/" : !i.href.includes("#") && pathname.startsWith(i.href)) ? "page" : undefined}>
               {i.label}
             </Link>
           ))}

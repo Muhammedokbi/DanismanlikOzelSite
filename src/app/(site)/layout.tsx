@@ -5,6 +5,7 @@ import { MENU_HREF } from "@/lib/nav";
 import { MobileMenu } from "@/components/MobileMenu";
 import { WhatsAppFloat } from "@/components/WhatsApp";
 import { themeVars } from "@/lib/themes";
+import { cacheLife } from "next/cache";
 import "./site.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,16 +36,33 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </header>
       <main id="icerik">{children}</main>
       <footer className="foot">
-        <p className="sign" aria-hidden="true">{s.signature}</p>
-        <ul className="foot-links">
-          {s.instagram ? <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li> : null}
-          {s.linkedin ? <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn</a></li> : null}
-          {s.email ? <li><a href={`mailto:${s.email}`}>{s.email}</a></li> : null}
-          <li><Link href="/kvkk">KVKK</Link></li>
-        </ul>
-        <p>{s.location}</p>
+        <div className="foot-card">
+          <p className="foot-name">{s.name}</p>
+          {s.footerRole ? <p className="foot-role">{s.footerRole}</p> : null}
+          <hr />
+          <p className="foot-links">
+            <Link href="/yorum">Görüş ve Geri Bildirim</Link>
+            <span aria-hidden="true"> · </span>
+            <Link href="/hakkimda#iletisim">İletişim</Link>
+            <span aria-hidden="true"> · </span>
+            <Link href="/kvkk">KVKK</Link>
+          </p>
+          <ul className="foot-icons">
+            {s.instagram ? <li><a href={s.instagram} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a></li> : null}
+            {s.linkedin ? <li><a href={s.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4.5v.5M9 20v-11M9 13.5a4.5 4.5 0 0 1 9 0V20" /></svg></a></li> : null}
+            {s.email ? <li><a href={`mailto:${s.email}`} aria-label={`E-posta: ${s.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" /></svg></a></li> : null}
+          </ul>
+          <p className="foot-copy">© <Year /> Tüm hakları saklıdır.</p>
+        </div>
       </footer>
       <WhatsAppFloat number={s.whatsapp} />
     </div>
   );
+}
+
+// Yıl, günde bir yenilenir (tam statik sayfayla uyumlu)
+async function Year() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
 }

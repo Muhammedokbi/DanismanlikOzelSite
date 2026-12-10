@@ -76,7 +76,7 @@ export type Application = {
   created_at: string;
 };
 
-export type MenuKey = "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
+export type MenuKey = "anasayfa" | "iletisim" | "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
 export type HomeSectionKey = "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
 export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean };
@@ -111,6 +111,7 @@ export type Settings = {
   location: string;
   portrait: string;
   signature: string;
+  footerRole: string;
   hero: { title: string; text: string; note: string };
   stats: { value: string; label: string }[];
   motto: { words: string; sub: string; line: string };

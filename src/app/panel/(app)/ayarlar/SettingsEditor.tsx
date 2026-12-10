@@ -321,6 +321,7 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
           <Text label="Instagram adresi" value={s.instagram} onChange={(v) => up("instagram", v)} inputMode="url" />
           <Text label="LinkedIn adresi" value={s.linkedin} onChange={(v) => up("linkedin", v)} inputMode="url" />
           <Text label="Konum" value={s.location} onChange={(v) => up("location", v)} />
+          <Text label="Sayfa altındaki unvan" value={s.footerRole} onChange={(v) => up("footerRole", v)} />
         </fieldset>
       )}
 

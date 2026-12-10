@@ -178,7 +178,6 @@
 
 /* Alt bilgi */
 .foot { padding: 48px var(--gut) 120px; display: grid; gap: 12px; font-size: 16px; color: var(--ink-2); max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; width: 100%; border-top: 1px solid var(--line); margin-top: 40px; }
-.foot .sign { font: 600 clamp(32px, 5vw, 46px)/1.1 var(--hand); color: var(--ink); }
 .foot-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot-links a { color: var(--ink); }
 
@@ -344,3 +343,18 @@
 .edu-sub { font: 400 20px/1.35 var(--serif); font-style: italic; color: var(--accent-text); margin: 8px 0 12px; }
 .edu-list .prose { max-width: 62ch; color: var(--ink-2); }
 @media (min-width: 900px) { .edu-list li { grid-template-columns: 120px 1fr; gap: 32px; padding: 48px 0; } .edu-no { font-size: 44px; } }
+
+/* Sayfa altı kartı */
+.foot { display: block; border-top: 0; }
+.foot-card { background: var(--skin); border-radius: 16px; padding: 28px 24px; display: grid; gap: 10px; max-width: 720px; }
+.foot-name { font: 600 clamp(24px, 4vw, 30px)/1.2 var(--serif); color: var(--ink); margin: 0; }
+.foot-role { color: var(--ink-2); margin: 0; }
+.foot-card hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; width: 100%; }
+.foot-card .foot-links { display: block; margin: 0; }
+.foot-card .foot-links a { color: var(--ink); text-decoration: none; }
+.foot-card .foot-links a:hover { color: var(--accent-text); }
+.foot-icons { list-style: none; padding: 0; margin: 4px 0 0; display: flex; gap: 12px; }
+.foot-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ink); }
+.foot-icons a:hover { color: var(--accent-text); background: var(--paper); }
+.foot-icons svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot-copy { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
