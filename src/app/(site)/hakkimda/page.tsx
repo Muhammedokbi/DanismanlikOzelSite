@@ -41,7 +41,7 @@ export default async function Page() {
           <h2 id="iletisim" className="h-sec" style={{ marginBottom: 12 }}>İletişim</h2>
           <ul className="press contact">
             {s.email ? <li><a href={`mailto:${s.email}`}><small>E-posta</small>{s.email}</a></li> : null}
-            {s.whatsapp ? <li><a href={waLink(s.whatsapp, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener"><small>WhatsApp</small>{phone(s.whatsapp)}</a></li> : null}
+            {s.whatsapp ? <li><a href={waLink(s.whatsapp, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener"><small>WhatsApp</small>Mesaj gönder</a></li> : null}
             {s.instagram ? <li><a href={s.instagram} target="_blank" rel="noopener"><small>Instagram</small>@{s.instagram.replace(/\/+$/, "").split("/").pop()}</a></li> : null}
             {s.linkedin ? <li><a href={s.linkedin} target="_blank" rel="noopener"><small>LinkedIn</small>{s.name}</a></li> : null}
           </ul>
@@ -70,9 +70,3 @@ function Timeline({ id, title, items }: { id: string; title: string; items: Abou
   );
 }
 
-/** 905385062548 → +90 538 506 25 48 */
-function phone(n: string) {
-  const d = n.replace(/\D/g, "");
-  const m = d.match(/^90(\d{3})(\d{3})(\d{2})(\d{2})$/);
-  return m ? `+90 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : `+${d}`;
-}
