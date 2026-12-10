@@ -3,11 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getAboutItems } from "@/lib/data";
-
-function outlet(title: string) {
-  const i = title.indexOf(":");
-  return i > 0 && i < 40 ? { source: title.slice(0, i).trim(), headline: title.slice(i + 1).trim() } : { source: "", headline: title };
-}
+import { outlet } from "@/lib/press";
 
 export async function generateStaticParams() {
   const items = (await getAboutItems()).filter((i) => i.kind === "press");
@@ -40,7 +36,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const others = items.filter((i) => i.kind === "press" && i.id !== id).slice(0, 4);
   return (
     <article className="article">
-      <Link className="back" href="/hakkimda#basin">Basında</Link>
+      <Link className="back" href="/basinda">Basında</Link>
       <p className="meta">{item.year ? <span className="hand">{item.year}</span> : null}{source ? <span className="chip">{source}</span> : null}</p>
       <h1>{headline}</h1>
       {item.detail ? <div className="prose" style={{ marginTop: 24 }}><p>{item.detail}</p></div> : null}

@@ -40,3 +40,34 @@ export function ArticleJsonLd({ title, description, date, image, path, author }:
     />
   );
 }
+
+/** Sayfa yolu: Google arama sonuçlarında "Ana Sayfa › Basında" gibi görünür */
+export function BreadcrumbJsonLd({ items }: { items: { name: string; path: string }[] }) {
+  const list = [{ name: "Ana Sayfa", path: "/" }, ...items];
+  return (
+    <LdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: list.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${it.path === "/" ? "" : it.path}` })),
+      }}
+    />
+  );
+}
+
+/** Ana sayfa ve Hakkımda: site ve profil sayfası tanımı */
+export function ProfileJsonLd({ s }: { s: Settings }) {
+  return (
+    <LdScript
+      data={[
+        { "@context": "https://schema.org", "@type": "WebSite", name: s.name, url: SITE, inLanguage: ["tr", "en"] },
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: `${SITE}/hakkimda`,
+          mainEntity: { "@type": "Person", name: s.name, jobTitle: s.role, url: SITE, sameAs: [s.instagram, s.linkedin].filter(Boolean) },
+        },
+      ]}
+    />
+  );
+}

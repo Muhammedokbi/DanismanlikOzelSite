@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getSettings } from "@/lib/data";
@@ -39,8 +40,21 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = await findProject(slug);
   if (!p) notFound();
+  // Bilgisi girilmiş alanlar gösterilir, boş olanlar gizlenir
+  const facts = (
+    [
+      ["Projenin amacı", p.goal],
+      ["Problem", p.problem],
+      ["Yöntem", p.method],
+      ["Teknolojik altyapı", p.tech],
+      ["Rolüm", p.myRole],
+      ["Öğrencilerin katkısı", p.students],
+      ["Sonuçlar", p.results],
+    ] as [string, string | undefined][]
+  ).filter((x): x is [string, string] => !!x[1]?.trim());
   return (
     <article className="article">
+      <BreadcrumbJsonLd items={[{ name: "Projeler", path: "/projeler" }, { name: p.title, path: `/projeler/${slug}` }]} />
       {p.education ? <Link className="back" href="/egitim">Eğitim ve Mentörlük</Link> : <Link className="back" href="/projeler">Projeler</Link>}
       {p.award ? <p style={{ marginBottom: 14 }}><Award text={p.award} large /></p> : null}
       <h1>{p.title}</h1>
@@ -50,6 +64,16 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         <div className="cover" style={{ marginTop: 28 }}><Image src={p.image} alt={p.title} fill sizes="(min-width: 800px) 760px, 100vw" priority /></div>
       ) : null}
       <div className="prose" style={{ marginTop: p.image ? 0 : 28 }}>{paragraphs(p.text).map((t, i) => <p key={i}>{t}</p>)}</div>
+      {facts.length ? (
+        <dl className="proj-facts">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{paragraphs(value).map((t, i) => <p key={i}>{t}</p>)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {p.gallery.length ? (
         <section style={{ marginTop: 40 }} aria-label="Fotoğraflar"><Gallery items={p.gallery.map((url) => ({ url }))} /></section>
       ) : null}

@@ -1,0 +1,484 @@
+{
+ "en": {
+  "role": "Educator, Educational Technology Specialist, Trainer and Mentor",
+  "stats": [
+   "years in education",
+   "Teacher of the Year",
+   "projects and trainings"
+  ],
+  "awards": {
+   "Türkiye 2.'si": "2nd in Türkiye",
+   "Türkiye 3.'sü": "3rd in Türkiye",
+   "Türkiye finali": "National finalist",
+   "En iyi 24 uygulama": "Top 24 national practice"
+  },
+  "heroText": "I work at the intersection of technology, education and human potential for sustainable change.",
+  "aboutText": "I am an educator working at the intersection of education, technology and social impact, focused on learning, making and developing human potential.\n\nI graduated from the Department of Computer Education and Instructional Technology at Balıkesir University, Necatibey Faculty of Education, and completed a master's degree with thesis in Curriculum and Instruction at Zonguldak Bülent Ecevit University.\n\nI teach information technologies and software at the Karadeniz Ereğli Şahinde Hayrettin Yavuz Science and Art Center (BİLSEM), working on artificial intelligence, robotics, scientific research, virtual reality and innovative educational technologies.\n\nThroughout my career I have mentored projects that build young people's scientific thinking, problem solving, entrepreneurship and technology development skills. With my students we have achieved results in TÜBİTAK, TEKNOFEST and international robotics competitions. In 2025 I was selected Teacher of the Year by the Turkish Ministry of National Education, representing Zonguldak.\n\nAlongside teaching, I give trainings on artificial intelligence in education, digital transformation, project development and innovative learning approaches. I mentor entrepreneurs in educational technology, develop national and international youth projects and lead interdisciplinary collaborations.\n\nI believe equal opportunity in education is possible not only when young people can access the same resources, but when their potential is seen as equally valuable.\n\nWith this vision I founded the BİTEKGENÇ Association, and I am developing the Complementary Potentials approach, which brings together young people from different schools in shared scientific and technological production.\n\nMy aim is not only to raise people who use technology, but to support young people who question, create and turn technology into social benefit, taking an active role in shaping the future.\n\nBecause I believe education is one of the strongest tools of social transformation, beyond individual success.",
+  "heroTitle": "Discovering potential, turning knowledge into value.",
+  "mottoLine": "Turning knowledge into production, and production into social good.",
+  "aboutTitle": "About me",
+  "contactText": "Trainings, speaking invitations, and project partnerships.",
+  "contactTitle": "Let's work together",
+  "manifestoLines": [
+   "Every young person's potential, interests, needs and journey of growth are different.",
+   "I believe success cannot be defined only by exam results, competition rankings or the name of a school.",
+   "I see technology not as a goal, but as a tool that develops human potential and creates social benefit.",
+   "I care about supporting young people's curiosity, their courage to create and their ability to find their own path, without ranking, comparing or labelling them."
+  ],
+  "manifestoTitle": "In education, 2+2 does not always make 4.",
+  "projectTaglines": {
+   "FOCUS": "Youth and technology entrepreneurship",
+   "Polestar": "Polar research",
+   "Quantum VR": "Teaching quantum physics with virtual reality",
+   "Sessizliğin Sesi": "Accessible technology for people with hearing impairments",
+   "İnsansız Hava Aracı": "Aeromind UAV team, inter-institutional collaboration",
+   "Tamamlayıcı Potansiyeller": "Complementary Potentials: crossing the invisible borders in education",
+   "İklim Değişikliği Araştırması": "Climate change research with high school students (TÜBİTAK 2204-D)",
+   "Problem Temelli Öğrenme ile Ses Analizi": "Analysing polar bear sounds with Python and FFT: a project-based BİLSEM practice"
+  },
+  "manifestoClosing": "Because a young person's potential cannot fit on a school sign."
+ },
+ "hero": {
+  "note": "2025 Yılın Öğretmeni",
+  "text": "Teknoloji, eğitim ve insan potansiyelinin kesişiminde sürdürülebilir değişim için çalışıyorum.",
+  "title": "Potansiyeli keşfetmek, bilgiyi değere dönüştürmek."
+ },
+ "home": [
+  {
+   "key": "motto",
+   "label": "Eğitim. Teknoloji. Etki.",
+   "visible": true
+  },
+  {
+   "key": "projects",
+   "label": "Öne çıkan projeler",
+   "visible": true
+  },
+  {
+   "key": "manifesto",
+   "label": "Manifesto",
+   "visible": true
+  },
+  {
+   "key": "testimonials",
+   "label": "Yorumlar",
+   "visible": true
+  },
+  {
+   "key": "programs",
+   "label": "Mentörlük süreci",
+   "visible": false
+  },
+  {
+   "key": "parents",
+   "label": "Veliler için kısaca",
+   "visible": false
+  },
+  {
+   "key": "posts",
+   "label": "Blog yazıları",
+   "visible": false
+  },
+  {
+   "key": "apply",
+   "label": "Başvuru çağrısı",
+   "visible": false
+  }
+ ],
+ "kvkk": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") kapsamında, sitedeki görüş ve yorum formu aracılığıyla paylaştığınız kişisel verilerin işlenmesine ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.\n\nVeri sorumlusu\nMüzeyyen Merve Bakangöz. İletişim: merve_hizir@hotmail.com\n\nİşlenen veriler\nAdınız, kim olduğunuz (veli, öğrenci vb.), telefon numaranız veya e-posta adresiniz ile formda yazdığınız görüş.\n\nİşleme amacı\nGörüşünüzü değerlendirmek, onayınızla sitede yayınlamak ve gerektiğinde sizinle iletişime geçmek. Telefon ve e-posta bilgisi sitede gösterilmez.\n\nHukuki sebep\nKVKK madde 5/1 kapsamında açık rızanız.\n\nAktarım\nVerileriniz üçüncü kişilerle paylaşılmaz. Site altyapısı için kullanılan barındırma ve veritabanı hizmet sağlayıcılarının sunucularında saklanır.\n\nSaklama süresi\nEn fazla 2 yıl saklanır, ardından silinir.\n\nHaklarınız\nKVKK madde 11 kapsamında verilerinize erişme, düzeltilmesini veya silinmesini isteme haklarına sahipsiniz. Talepleriniz için yukarıdaki e-posta adresine yazabilirsiniz.\n\n18 yaşından küçük öğrenciler için form, veli veya yasal temsilci tarafından ya da onun izniyle yapılmalıdır. Sitede öğrenci adı veya fotoğrafı yalnızca velinin izniyle yayınlanır.",
+ "menu": [
+  {
+   "key": "anasayfa",
+   "label": "Ana Sayfa",
+   "visible": true
+  },
+  {
+   "key": "hakkimda",
+   "label": "Hakkımda",
+   "visible": true
+  },
+  {
+   "key": "projeler",
+   "label": "Projeler",
+   "visible": true
+  },
+  {
+   "key": "egitim",
+   "label": "Eğitim ve Mentörlük",
+   "visible": true
+  },
+  {
+   "key": "basinda",
+   "label": "Basında",
+   "visible": true
+  },
+  {
+   "key": "galeri",
+   "label": "Galeri",
+   "visible": true
+  },
+  {
+   "key": "yorum",
+   "label": "Yorum yaz",
+   "visible": false
+  },
+  {
+   "key": "iletisim",
+   "label": "İletişim",
+   "visible": true
+  },
+  {
+   "key": "basvur",
+   "label": "Başvur",
+   "visible": false
+  },
+  {
+   "key": "mentorluk",
+   "label": "Mentörlük (eski sayfa)",
+   "visible": false
+  },
+  {
+   "key": "basarilar",
+   "label": "Başarılar",
+   "visible": false
+  },
+  {
+   "key": "blog",
+   "label": "Blog",
+   "visible": false
+  }
+ ],
+ "name": "Müzeyyen Merve Bakangöz",
+ "role": "Bilgisayar ve Öğretim Teknolojileri Öğretmeni",
+ "about": {
+  "text": "Eğitim Uzmanı\n\nEğitim, teknoloji ve insan potansiyelinin kesişiminde çalışan bir eğitimciyim. Eğitimde bireysel farklılıkların değer görmesini, gençlerin bilimsel düşünme ve üretme becerilerinin gelişmesini önemsiyorum.\n\nBalıkesir Üniversitesi Necatibey Eğitim Fakültesi Bilgisayar ve Öğretim Teknolojileri Eğitimi Bölümünden mezun oldum. Zonguldak Bülent Ecevit Üniversitesinde Eğitim Programları ve Öğretim alanında tezli yüksek lisans eğitimimi tamamladım. Karadeniz Ereğli Şahinde Hayrettin Yavuz Bilim ve Sanat Merkezinde Bilgisayar ve Öğretim Teknolojileri öğretmeni olarak görev yapıyorum.\n\nYaklaşık on yıldır ulusal ve uluslararası projelerde danışman, eğitmen, koordinatör ve yürütücü olarak görev alıyorum. Millî Eğitim Bakanlığının projelerinde il koordinatörlüğü, öğretmenlerin mesleki gelişimine yönelik eğitimler ve disiplinler arası çalışmalar yürüttüm. TÜBİTAK, TEKNOFEST ve kalkınma ajansları kapsamında proje geliştirme ve danışmanlık deneyimine sahibim. Öğrencilerimle ulusal düzeyde dereceler elde ettik. 2025 yılında Yılın Öğretmeni olarak Zonguldak’ı temsil ettim.\n\nUluslararası çalışmalarım kapsamında İspanya’da Erasmus+ KA226 proje temsilciliği, Lüksemburg’da BiTriMulti eğitim faaliyeti, Antalya’da Youth@Work ve İstanbul’da SALTO-YOUTH EECA ortaklık geliştirme faaliyetlerinde yer aldım. Erasmus+ KA152, KA153 ve KA210 proje geliştirme çalışmalarının yanı sıra kabul edilen AI Ethics on Stage KA153 projesinin geliştirilmesinde görev aldım. Hâlen KA220 İş Birliği Ortaklıkları kapsamında proje hazırlıyorum.\n\nBiTekGenç Derneğinin kurucusu olarak gençlerin ulusal ve uluslararası öğrenme fırsatlarına erişimini, eğitimcilerin mesleki gelişimini ve sürdürülebilir eğitim iş birliklerini destekliyorum.\n\nEğitim teknolojileri, yapay zekâ, öğretim tasarımı, bilimsel araştırma, özel yetenekli bireylerin eğitimi ve eğitimde fırsat eşitliği başlıca çalışma alanlarımı oluşturuyor.\n\nÇünkü gençlerin potansiyeli, okullarının tabelasına sığmaz.",
+  "title": "Müzeyyen Merve Bakangöz"
+ },
+ "apply": {
+  "text": "Formu doldurun, birlikte uygun programa karar verelim.",
+  "title": "Önce tanışalım."
+ },
+ "email": "merve_hizir@hotmail.com",
+ "links": [],
+ "motto": {
+  "sub": "Education. Technology. Impact.",
+  "line": "Bilgiyi üretime, üretimi toplumsal faydaya dönüştürmek.",
+  "words": "Eğitim. Teknoloji. Etki."
+ },
+ "stats": [
+  {
+   "label": "yıllık eğitim deneyimi",
+   "value": "15+"
+  },
+  {
+   "label": "Yılın Öğretmeni",
+   "value": "2025"
+  },
+  {
+   "label": "projeler ve eğitimler",
+   "value": "Uluslararası"
+  }
+ ],
+ "theme": {
+  "ink": "#2B2F5E",
+  "gold": "#C3A04F",
+  "ink2": "#5E6283",
+  "line": "#E3DCCB",
+  "skin": "#ECE7D8",
+  "paper": "#F7F4EC",
+  "accent": "#1F6F6B",
+  "goldText": "#8A6A22"
+ },
+ "accent": "#1F6F6B",
+ "gallery": [
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166359603-01.jpg",
+   "caption": "Öğretmen Eğitimi Dijital Ekosistemi Projesi ulusal konferansında \"Problem Temelli Öğrenme ile Ses Analizi\" sunumu, Ankara, Mayıs 2026"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166361626-02.jpg",
+   "caption": "Öğretmen Eğitimi Dijital Ekosistemi Projesi Kapanış Töreni ve Ulusal Konferansı, Ankara, 5-6 Mayıs 2026"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166362681-03.jpg",
+   "caption": "MEB, UNICEF ve Avrupa Birliği'nin Öğretmen Eğitimi Dijital Ekosistemi Projesi konferansında"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166363674-04.jpg",
+   "caption": "Polestar Takımı, TEKNOFEST Kutup Araştırma Projeleri Yarışması Türkiye ikinciliği ödülüyle"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166364927-14.jpg",
+   "caption": "BİLSEM'deki Aeromind Drone Team atölyesinde, TEKNOFEST ödülüyle"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166366080-06.jpg",
+   "caption": "GençTek Zirvesi'nde Millî Eğitim Bakanı Yusuf Tekin'den plaket"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166367004-10.jpg",
+   "caption": "GençTek Zirvesi'nde Zonguldak standı, öğrencilerle"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166368048-11.jpg",
+   "caption": "GençTek Zonguldak ekibi, zirve yolunda"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166370144-05.jpg",
+   "caption": "Youth@Work Dijital Yetkinlik Forumu, Antalya, 12-15 Aralık 2025"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166371209-12.jpg",
+   "caption": "Erasmus+ Partnership Building Activity, Türkiye Ulusal Ajansı, İstanbul, 23-27 Mart 2026"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166373136-07.jpg",
+   "caption": "Erasmus+ eğitimi, katılım sertifikalarıyla"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166374179-08.jpg",
+   "caption": "Erasmus+ proje çalışması"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166375293-09.jpg",
+   "caption": "Erasmus+ gençlik projesi etkinliği"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166376445-13.png",
+   "caption": "TEKNOFEST'te TÜBİTAK standında"
+  },
+  {
+   "url": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166377588-15.jpg",
+   "caption": "Anıtkabir, Ankara"
+  }
+ ],
+ "parents": {
+  "items": [
+   {
+    "a": "Merakını keşfetmek isteyen ortaokul ve lise öğrencileri.",
+    "q": "Kimler için?"
+   },
+   {
+    "a": "Birebir görüşmeler: önce güçlü yanlar, sonra fikir, sonra üretim.",
+    "q": "Nasıl?"
+   },
+   {
+    "a": "Özgüven, problem çözme ve kendi işini yönetme becerisi.",
+    "q": "Ne kazanır?"
+   }
+  ],
+  "title": "Veliler için kısaca"
+ },
+ "linkedin": "https://www.linkedin.com/in/m%C3%BCzeyyen-merve-bakang%C3%B6z-11a255197",
+ "location": "Kdz. Ereğli, Zonguldak",
+ "portrait": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/site/ddb1f8c8-e78f-4ebe-af29-b6fde5394956.webp",
+ "projects": [
+  {
+   "url": "https://ogedep.eba.gov.tr/wp-content/uploads/2026/07/unicef_konferans_kitabi_020526.pdf",
+   "tags": [
+    "Python",
+    "Yapay zekâ",
+    "Veri analizi",
+    "Kutup araştırmaları"
+   ],
+   "text": "BİLSEM öğrencileriyle yürüttüğüm, problem temelli öğrenmeyi teknolojiyle birleştiren disiplinlerarası bir çalışma. Öğrenciler gerçek kutup ayısı ses kayıtlarını kullanarak Python ile Hızlı Fourier Dönüşümü (FFT) tabanlı analizler yaptı, verileri yorumlayarak farklı davranış durumlarını sınıflandırdı.\n\nRaspberry Pi ve mikrofon sensörüyle geliştirilen sistem test edilip doğrulandı. Amaç, frekans ve sinyal gibi soyut kavramları gerçek bir problem üzerinden anlamlandırmak; öğrencileri teknoloji tüketen değil, veri üreten ve çözüm geliştiren bireyler hâline getirmek.\n\nUygulama, AB destekli, MEB ve UNICEF iş birliğindeki Öğretmen Eğitimi Dijital Ekosistemi Projesi'nde 800 başvuru arasından seçilen 24 iyi uygulama örneğinden biri oldu ve 6 Mayıs 2026'da Ankara'daki ulusal konferansta sunuldu (konferans kitabı, s. 54).",
+   "award": "En iyi 24 uygulama",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166359603-01.jpg",
+   "title": "Problem Temelli Öğrenme ile Ses Analizi",
+   "gallery": [],
+   "tagline": "Python ve FFT ile kutup ayısı seslerini çözümleyen bir BİLSEM uygulaması",
+   "oldImage": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/54218c27-eca1-426f-a870-f059d86e5459.webp",
+   "oldGallery": []
+  },
+  {
+   "url": "https://www.zhaber.com.tr/eregli-bilsem-teknofesti-salladi-iki-turkiye-derecesi",
+   "tags": [
+    "TEKNOFEST",
+    "İHA",
+    "Öğrenci takımı"
+   ],
+   "text": "Rehberliğini yaptığım Aeromind İHA Takımı, TEKNOFEST Liseler Arası İnsansız Hava Araçları Yarışması'nda Türkiye üçüncüsü oldu (2026).\n\nTakım: Suveybe Yüksel, Neşe Bahadır, Tuğçe Yıldırım, Ahmet Emre Yaşar, Nuri Demir Dikmen, Batuhan Tektaş.",
+   "award": "Türkiye 3.'sü",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/d1abcedf-a5f3-4ad3-b442-7f5d29cde744.webp",
+   "title": "İnsansız Hava Aracı",
+   "gallery": [],
+   "tagline": "Aeromind İHA Takımı, kurumlar arası iş birliği",
+   "oldImage": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/aeromind-teknofest-4aae65dc.jpg",
+   "oldGallery": [
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/aeromind-teknofest-4aae65dc.jpg",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/c514e4ea-f8ae-4882-ae72-82cc167c10eb.jpg",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/aeromind-iha-atolyesi.jpg"
+   ]
+  },
+  {
+   "url": "https://zonguldak.meb.gov.tr/www/kutup-arastirmalarinda-turkiye-ikincisi-polestar-takimi-gururlandirdi/icerik/3768",
+   "tags": [
+    "TÜBİTAK",
+    "Bilim"
+   ],
+   "text": "Danışmanlığını yaptığım Polestar Takımı, TÜBİTAK 2204-C Kutup Araştırmaları yarışmasında Türkiye ikincisi oldu (2024). Ödül, TEKNOFEST'te düzenlenen törenle verildi.\n\nÖğrenciler: Sena Güdül, Beren Baş.",
+   "award": "Türkiye 2.'si",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/galeri/1796166363674-04.jpg",
+   "title": "Polestar",
+   "gallery": [],
+   "tagline": "Kutup araştırmaları",
+   "oldImage": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/polestar-28dfae7f-0caf-407a-b798-8249053f172c.png",
+   "oldGallery": [
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/polestar-28dfae7f-0caf-407a-b798-8249053f172c.png",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/polestar-meb-59fca6f3.jpg"
+   ]
+  },
+  {
+   "url": "",
+   "tags": [
+    "TÜBİTAK",
+    "İklim"
+   ],
+   "text": "Danışmanlığını üstlendiğim öğrencilerimiz, TÜBİTAK 2204-D Lise Öğrencileri İklim Değişikliği Araştırma Projeleri Yarışması'nın Türkiye finaline yükseldi (2026).\n\nFinalist öğrenciler: Suveybe Yüksel, Nuri Demir Dikmen ve Ahmet Emre Yaşar.",
+   "award": "Türkiye finali",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/84b20736-3d00-465f-8905-7af758387a90.webp",
+   "title": "İklim Değişikliği Araştırması",
+   "gallery": [],
+   "tagline": "Lise öğrencileriyle TÜBİTAK 2204-D projesi",
+   "oldImage": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/posts/tubitak-2204c-ogrenciler.jpg",
+   "oldGallery": []
+  },
+  {
+   "url": "",
+   "tags": [
+    "Sanal gerçeklik"
+   ],
+   "text": "",
+   "award": "",
+   "image": "",
+   "title": "Quantum VR",
+   "hidden": true,
+   "gallery": [],
+   "tagline": "Sanal gerçeklik ile kuantum eğitimi",
+   "oldImage": "",
+   "oldGallery": []
+  },
+  {
+   "url": "",
+   "tags": [
+    "Eğitim modeli",
+    "BİLSEM",
+    "Meslek lisesi"
+   ],
+   "text": "",
+   "award": "",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/8de14569-3d64-4f22-8a9b-aecb0ab45acb.webp",
+   "title": "Tamamlayıcı Potansiyeller",
+   "hidden": false,
+   "gallery": [
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/063c8e54-c5b0-455e-ba0f-5f91bfcea39e.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/a812f54e-fbbf-410e-b439-6e755ed92a71.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/d13fa24c-e4e3-4d23-936d-decc17903983.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/3e8886f8-24eb-4449-bf99-36014169339b.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/13de6467-c85d-4d22-a50b-758014452662.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/591f3d60-71d8-4d9e-8867-464a0c69c19b.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/11bbece7-9107-4f9e-9753-c2e34a93cdde.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/b41771bb-852c-4751-b67e-5ce0eb5e1f2b.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/3a34756c-99e0-4743-9fa3-8fcbc38f1ee7.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/47c18559-df8a-43ea-b95d-d7f9eb514490.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/75061e73-19fb-4b77-acdc-4829067052a3.webp",
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/3885c3be-e222-4b1e-b6e3-8fcb7b427c50.webp"
+   ],
+   "tagline": "Eğitimde Görünmez Sınırları Aşmak.",
+   "oldImage": "",
+   "education": true,
+   "oldGallery": []
+  },
+  {
+   "url": "https://www.olay67.com/zonguldakli-ogrenciler-cop31-kampinda-finale-kaldi",
+   "tags": [
+    "Girişimcilik",
+    "COP31",
+    "İklim"
+   ],
+   "text": "Zonguldak Mesleki ve Teknik Anadolu Lisesi ile Kdz. Ereğli BİLSEM öğrencilerinden oluşan karma FOCUS Takımı, Antalya'da düzenlenen ETKİM Genç Girişimci Kampı'nda (COP31) Türkiye'nin dört bir yanından 20 takım arasında projesini uzman jüriye sundu ve finale kaldı.\n\nTakım: Yiğit Mısırlı, Alperen Aydemir, Muhammed Okbi, Ahmet Emre Yaşar. Danışman: Müzeyyen Merve Bakangöz.",
+   "award": "Türkiye 3.'sü",
+   "image": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/631274bd-b5cc-4c0c-a0d2-abcd8a1a75d8.webp",
+   "title": "FOCUS",
+   "gallery": [
+    "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/1d36145f-6330-41f3-af6d-96ae0f34408a.webp"
+   ],
+   "tagline": "Gençlik ve teknoloji girişimciliği",
+   "oldImage": "https://cejivhkefrselwexcddp.supabase.co/storage/v1/object/public/media/projects/4ac0fe44-70b3-412b-8391-69ba4ea1dd2b.jpg",
+   "oldGallery": []
+  }
+ ],
+ "whatsapp": "905385062548",
+ "education": {
+  "intro": "Projeler bölümünde ne yaptığımı, burada ise eğitime nasıl baktığımı ve hangi eğitim anlayışını savunduğumu anlatıyorum.",
+  "title": "Eğitim ve Mentörlük",
+  "sections": [
+   {
+    "sub": "",
+    "text": "Potansiyelin keşfi, bireysel farklılıklar, fırsat eşitliği ve öğrenci merkezli eğitim.",
+    "title": "Eğitim Felsefem"
+   },
+   {
+    "sub": "Eğitimde Görünmez Sınırları Aşmak.",
+    "text": "Geliştirdiğim eğitim modeli, kuramsal temelleri, BİLSEM ve meslek lisesi iş birliği, saha uygulamaları ve akademik çalışmalar.",
+    "title": "Tamamlayıcı Potansiyeller"
+   },
+   {
+    "sub": "",
+    "text": "Bilimsel araştırma, proje geliştirme, teknoloji üretimi ve gençlerin potansiyellerinin desteklenmesi.",
+    "title": "Mentörlük Yaklaşımım"
+   },
+   {
+    "sub": "",
+    "text": "Yapay zekâ, robotik, dijital dönüşüm ve geleceğin eğitim yaklaşımları.",
+    "title": "Eğitimde Teknoloji ve İnovasyon"
+   }
+  ]
+ },
+ "instagram": "https://www.instagram.com/muzeyyen.merve",
+ "manifesto": {
+  "lines": [
+   "Her gencin potansiyeli, ilgi alanları, ihtiyaçları ve gelişim yolculuğu farklıdır.",
+   "Başarının yalnızca sınav sonuçlarıyla, yarışma dereceleriyle veya öğrenim görülen okulun adıyla tanımlanamayacağına inanıyorum.",
+   "Teknolojiyi bir amaç değil, insan potansiyelini geliştiren ve toplumsal fayda üreten bir araç olarak görüyorum.",
+   "Gençleri yarıştırmadan, kıyaslamadan ve etiketlemeden; meraklarını, üretme cesaretlerini ve kendi yollarını keşfetme becerilerini desteklemeyi önemsiyorum."
+  ],
+  "title": "Eğitimde 2+2 her zaman 4 etmez.",
+  "closing": "Çünkü gençlerin potansiyeli, okullarının tabelasına sığmaz."
+ },
+ "shortName": "Müzeyyen Merve",
+ "signature": "Müzeyyen Merve Bakangöz",
+ "categories": [
+  "Girişimcilik",
+  "Proje",
+  "Yarışma",
+  "Teknoloji",
+  "Sosyal etki",
+  "Ödül"
+ ],
+ "footerRole": "Bilgisayar ve Öğretim Teknolojileri Öğretmeni",
+ "mentorship": {
+  "text": "Önce çocuğu tanıyoruz, sonra ilgisine uygun bir yol çiziyoruz.",
+  "steps": [
+   {
+    "text": "Öğrenci ve veliyle ilgi alanlarını, güçlü yanlarını konuşuyoruz.",
+    "title": "Tanışma"
+   },
+   {
+    "text": "Gözlem ve küçük görevlerle yeteneklerini birlikte buluyoruz.",
+    "title": "Potansiyel keşfi"
+   },
+   {
+    "text": "Bir problem seçip çözümü için yol haritası çıkarıyoruz.",
+    "title": "Fikir ve plan"
+   },
+   {
+    "text": "Projeyi, girişimi ya da yarışma başvurusunu hayata geçiriyoruz.",
+    "title": "Üretim ve paylaşım"
+   }
+  ],
+  "title": "Mentörlük nasıl ilerler?"
+ },
+ "testimonials": [],
+ "projectPhotos": true
+}

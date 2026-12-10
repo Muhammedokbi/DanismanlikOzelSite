@@ -257,3 +257,6 @@
 @media (min-width: 960px) { .pn-chat-input { bottom: 0; } }
 .pn-users > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--bd); }
 .pn-users > li:first-child { border-top: 0; padding-top: 0; }
+.pn-details { border: 1px dashed var(--bd); border-radius: 12px; padding: 10px 14px; display: grid; gap: 12px; }
+.pn-details[open] { padding-bottom: 14px; }
+.pn-details summary { cursor: pointer; font-weight: 600; font-size: 14.5px; min-height: 32px; display: flex; align-items: center; }

@@ -3,12 +3,13 @@
 import { useActionState, useState } from "react";
 import { saveSettings, type Result } from "../actions";
 import { ImageInput, Msg, PhotoList, Submit } from "../ui";
-import type { Settings } from "@/lib/types";
+import { GALLERY_CATEGORIES, PROJECT_CATEGORIES, type Settings } from "@/lib/types";
 import { THEMES } from "@/lib/themes";
 
 const TABS = [
   { k: "metinler", l: "Metinler" },
   { k: "projeler", l: "Projeler" },
+  { k: "profil", l: "Tamamlayıcı P. ve Uluslararası" },
   { k: "manifesto", l: "Manifesto" },
   { k: "galeri", l: "Galeri" },
   { k: "yorumlar", l: "Yorumlar" },
@@ -143,6 +144,17 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
                 <Text label="Başarı etiketi (parlak rozet)" value={p.award} onChange={(v) => set({ award: v })} hint="Örn. Türkiye 3.'sü, Türkiye finali. Başarı yoksa boş bırak." />
                 <Text label="Kısa açıklama" value={p.tagline} onChange={(v) => set({ tagline: v })} />
                 <Area label="Ayrıntı (Projeler sayfasında)" value={p.text} onChange={(v) => set({ text: v })} rows={3} />
+                <Select label="Kategori (Projeler sayfasındaki grup)" value={p.category ?? ""} options={PROJECT_CATEGORIES} onChange={(v) => set({ category: v || undefined })} />
+                <details className="pn-details">
+                  <summary>Detay sayfası alanları (boş bırakılan görünmez)</summary>
+                  <Area label="Projenin amacı" value={p.goal ?? ""} onChange={(v) => set({ goal: v })} rows={2} />
+                  <Area label="Problem" value={p.problem ?? ""} onChange={(v) => set({ problem: v })} rows={2} />
+                  <Area label="Yöntem" value={p.method ?? ""} onChange={(v) => set({ method: v })} rows={2} />
+                  <Area label="Teknolojik altyapı" value={p.tech ?? ""} onChange={(v) => set({ tech: v })} rows={2} />
+                  <Area label="Rolüm" value={p.myRole ?? ""} onChange={(v) => set({ myRole: v })} rows={2} />
+                  <Area label="Öğrencilerin katkısı" value={p.students ?? ""} onChange={(v) => set({ students: v })} rows={2} />
+                  <Area label="Sonuçlar" value={p.results ?? ""} onChange={(v) => set({ results: v })} rows={2} />
+                </details>
                 <ImageInput label="Kapak fotoğrafı" folder="projects" defaultValue={p.image} onChange={(u) => set({ image: u })} />
                 <div className="pn-field"><span>Etiketler</span><Chips value={p.tags} onChange={(v) => set({ tags: v })} /></div>
                 <PhotoList label="Proje galerisi" folder="projects" value={p.gallery} onChange={(g) => set({ gallery: g })} />
@@ -202,6 +214,66 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
         </fieldset>
       )}
 
+      {tab === "profil" && (
+        <>
+          <fieldset className="pn-group">
+            <legend>Tamamlayıcı Potansiyeller sayfası</legend>
+            <Text label="Başlık" value={s.potentials.title} onChange={(v) => up("potentials", { ...s.potentials, title: v })} />
+            <Text label="Alt başlık" value={s.potentials.sub} onChange={(v) => up("potentials", { ...s.potentials, sub: v })} />
+            <Text label="Durum notu" value={s.potentials.status} onChange={(v) => up("potentials", { ...s.potentials, status: v })} hint="Örn. Geliştirme ve araştırma aşamasında." />
+            <Area label="Ana fikir" value={s.potentials.idea} onChange={(v) => up("potentials", { ...s.potentials, idea: v })} rows={3} />
+            <div className="pn-field"><span>Temel kavramlar</span><Chips value={s.potentials.concepts} onChange={(v) => up("potentials", { ...s.potentials, concepts: v })} /></div>
+            {s.potentials.sections.map((x, i) => (
+              <div key={i} className="pn-subcard">
+                <Text label={`Bölüm ${i + 1}`} value={x.title} onChange={(v) => up("potentials", { ...s.potentials, sections: s.potentials.sections.map((y, j) => (j === i ? { ...y, title: v } : y)) })} />
+                <Area label="Metin" value={x.text} rows={4} onChange={(v) => up("potentials", { ...s.potentials, sections: s.potentials.sections.map((y, j) => (j === i ? { ...y, text: v } : y)) })} />
+                <div className="pn-row">
+                  <button type="button" className="pn-link-btn" onClick={() => up("potentials", { ...s.potentials, sections: move(s.potentials.sections, i, -1) })}>Yukarı</button>
+                  <button type="button" className="pn-link-btn" onClick={() => up("potentials", { ...s.potentials, sections: s.potentials.sections.filter((_, j) => j !== i) })}>Kaldır</button>
+                </div>
+              </div>
+            ))}
+            <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("potentials", { ...s.potentials, sections: [...s.potentials.sections, { title: "", text: "" }] })}>+ Bölüm ekle</button>
+            <p className="pn-muted">Uygulama fotoğrafları, Projeler sekmesindeki &quot;Tamamlayıcı Potansiyeller&quot; projesinin galerisinden gelir.</p>
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>Uluslararası Çalışmalar sayfası</legend>
+            <Text label="Başlık" value={s.international.title} onChange={(v) => up("international", { ...s.international, title: v })} />
+            <Area label="Giriş" value={s.international.intro} rows={3} onChange={(v) => up("international", { ...s.international, intro: v })} />
+            {s.international.items.map((x, i) => {
+              const set = (patch: Partial<typeof x>) => up("international", { ...s.international, items: s.international.items.map((y, j) => (j === i ? { ...y, ...patch } : y)) });
+              return (
+                <div key={i} className="pn-subcard">
+                  <Text label="Program / faaliyet adı" value={x.title} onChange={(v) => set({ title: v })} />
+                  <div className="pn-2col">
+                    <Text label="Yer (şehir, ülke)" value={x.place} onChange={(v) => set({ place: v })} />
+                    <Text label="Tarih" value={x.date} onChange={(v) => set({ date: v })} />
+                  </div>
+                  <div className="pn-2col">
+                    <Text label="Görevim" value={x.role} onChange={(v) => set({ role: v })} hint="Katılımcı, eğitmen, koordinatör, proje temsilcisi..." />
+                    <Text label="Kurum" value={x.org} onChange={(v) => set({ org: v })} />
+                  </div>
+                  <Area label="Açıklama / kazanımlar" value={x.text} rows={2} onChange={(v) => set({ text: v })} />
+                  <Text label="Bağlantı (isteğe bağlı)" value={x.url} onChange={(v) => set({ url: v })} inputMode="url" />
+                  <div className="pn-row">
+                    <button type="button" className="pn-link-btn" onClick={() => up("international", { ...s.international, items: move(s.international.items, i, -1) })}>Yukarı</button>
+                    <button type="button" className="pn-link-btn" onClick={() => up("international", { ...s.international, items: s.international.items.filter((_, j) => j !== i) })}>Kaldır</button>
+                  </div>
+                </div>
+              );
+            })}
+            <button type="button" className="pn-btn pn-btn-soft" onClick={() => up("international", { ...s.international, items: [...s.international.items, { title: "", place: "", date: "", org: "", role: "", text: "", url: "" }] })}>+ Çalışma ekle</button>
+          </fieldset>
+
+          <fieldset className="pn-group">
+            <legend>İletişim sayfası</legend>
+            <Area label="Giriş" value={s.contact.intro} rows={2} onChange={(v) => up("contact", { ...s.contact, intro: v })} />
+            <div className="pn-field"><span>Konular</span><Chips value={s.contact.topics} onChange={(v) => up("contact", { ...s.contact, topics: v })} /></div>
+          </fieldset>
+        </>
+      )}
+
       {tab === "galeri" && (
         <fieldset className="pn-group">
           <legend>Galeri sayfası</legend>
@@ -212,6 +284,7 @@ export function SettingsEditor({ initial, tab: startTab, newProject }: { initial
               <img src={g.url} alt="" />
               <div className="pn-grow">
                 <Text label="Açıklama" value={g.caption} onChange={(v) => up("gallery", s.gallery.map((x, j) => (j === i ? { ...x, caption: v } : x)))} />
+                <Select label="Kategori" value={g.category ?? ""} options={GALLERY_CATEGORIES} onChange={(v) => up("gallery", s.gallery.map((x, j) => (j === i ? { ...x, category: v || undefined } : x)))} />
                 <div className="pn-row">
                   <button type="button" className="pn-link-btn" onClick={() => up("gallery", move(s.gallery, i, -1))}>Yukarı</button>
                   <button type="button" className="pn-link-btn" onClick={() => up("gallery", s.gallery.filter((_, j) => j !== i))}>Kaldır</button>
@@ -374,6 +447,19 @@ function Area({ label, value, onChange, rows = 4, hint }: { label: string; value
     <label className="pn-field">
       <span>{label}{hint ? <small> {hint}</small> : null}</span>
       <textarea value={value} rows={rows} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+}
+
+function Select({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
+  return (
+    <label className="pn-field">
+      <span>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">Seçilmedi</option>
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        {value && !options.includes(value) ? <option value={value}>{value}</option> : null}
+      </select>
     </label>
   );
 }

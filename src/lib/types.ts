@@ -76,10 +76,20 @@ export type Application = {
   created_at: string;
 };
 
-export type MenuKey = "anasayfa" | "iletisim" | "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
-export type HomeSectionKey = "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
+export type MenuKey = "anasayfa" | "iletisim" | "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur" | "uluslararasi";
+export type HomeSectionKey = "potentials" | "international" | "press" | "contact" | "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
-export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean; education?: boolean };
+export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean; education?: boolean;
+  /** Projeler sayfasındaki grup (ör. Bilimsel Araştırmalar) */
+  category?: string;
+  /** Bağlantı için sabit adres (çeviride başlık değişse de link aynı kalır) */
+  slug?: string;
+  /** Detay sayfasında başlıklı alanlar; boş olan gösterilmez */
+  goal?: string; problem?: string; method?: string; tech?: string; myRole?: string; students?: string; results?: string;
+};
+export const PROJECT_CATEGORIES = ["Eğitim Teknolojileri", "Yapay Zekâ", "Robotik ve Kodlama", "Bilimsel Araştırmalar", "Uluslararası Projeler", "Sosyal Sorumluluk", "Öğrenci Projeleri"];
+export const GALLERY_CATEGORIES = ["Eğitim faaliyetleri", "Öğrenci çalışmaları", "Proje etkinlikleri", "Uluslararası faaliyetler", "Konferanslar ve sunumlar", "Ödül ve törenler"];
+export type InternationalItem = { title: string; place: string; date: string; org: string; role: string; text: string; url: string };
 
 export type EnglishContent = {
   role: string;
@@ -96,6 +106,9 @@ export type EnglishContent = {
   awards: Record<string, string>;
   contactTitle: string;
   contactText: string;
+  projectTitles: Record<string, string>;
+  internationalTitle: string;
+  internationalItems: { title: string; place: string; date: string; role: string }[];
 };
 
 export type Settings = {
@@ -118,7 +131,7 @@ export type Settings = {
   manifesto: { title: string; lines: string[]; closing: string };
   projects: ProjectItem[];
   projectPhotos: boolean;
-  gallery: { url: string; caption: string }[];
+  gallery: { url: string; caption: string; category?: string }[];
   testimonials: { quote: string; name: string; role: string }[];
   en: EnglishContent;
   parents: { title: string; items: { q: string; a: string }[] };
@@ -126,6 +139,9 @@ export type Settings = {
   about: { title: string; text: string };
   mentorship: { title: string; text: string; steps: { title: string; text: string }[] };
   education: { title: string; intro: string; sections: { title: string; sub: string; text: string }[] };
+  potentials: { title: string; sub: string; idea: string; concepts: string[]; sections: { title: string; text: string }[]; status: string };
+  international: { title: string; intro: string; items: InternationalItem[] };
+  contact: { title: string; intro: string; topics: string[] };
   menu: { key: MenuKey; label: string; visible: boolean }[];
   home: { key: HomeSectionKey; label: string; visible: boolean }[];
   categories: string[];

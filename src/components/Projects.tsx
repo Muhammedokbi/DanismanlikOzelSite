@@ -27,7 +27,7 @@ export function ProjectGrid({ items, detailed }: { items: ProjectItem[]; detaile
         );
         return (
           <li key={p.title} className={p.award ? "project has-award" : "project"}>
-            <Link href={`/projeler/${slugify(p.title)}`} className="project-link">{inner}</Link>
+            <Link href={`/projeler/${p.slug ?? slugify(p.title)}`} className="project-link">{inner}</Link>
           </li>
         );
       })}

@@ -11,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: s.en.heroText,
     alternates: { canonical: "/en", languages: { tr: "/", en: "/en", "x-default": "/" } },
     openGraph: { locale: "en_US", siteName: s.name, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   };
 }
 
@@ -23,6 +24,8 @@ export default async function EnLayout({ children }: LayoutProps<"/en">) {
         <Link className="brand" href="/en" aria-label={s.name}><span className="mono" aria-hidden="true">MMB</span><span className="brand-name">{s.shortName}</span></Link>
         <nav className="top-nav" aria-label="Main">
           <a href="#projects">Projects</a>
+          <a href="#complementary">Approach</a>
+          <a href="#international">International</a>
           <a href="#about">About</a>
           <a href="#contact" className="nav-cta">Contact</a>
         </nav>

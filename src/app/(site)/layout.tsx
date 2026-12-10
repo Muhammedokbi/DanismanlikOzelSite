@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: s.name, template: `%s · ${s.shortName}` },
     description: s.hero.text,
     openGraph: { siteName: s.name, locale: "tr_TR", type: "website", images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   };
 }
 

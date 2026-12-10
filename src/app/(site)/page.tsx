@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
+import { getAboutItems, getAchievements, getApprovedComments, getPosts, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
+import { outlet } from "@/lib/press";
+import { ProfileJsonLd } from "@/components/JsonLd";
 import { shortDate, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
@@ -20,6 +22,7 @@ export default async function Home() {
   return (
     <>
       <PersonJsonLd s={s} />
+      <ProfileJsonLd s={s} />
       <section className="hero">
         <div>
           <p className="hero-name"><b>{s.name}</b><span>{s.role}</span></p>
@@ -72,11 +75,81 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
             <h2 id="projeler" className="h-sec">Öne çıkan projeler</h2>
             <Link href="/projeler">Tümü</Link>
           </div>
-          <ProjectGrid items={s.projects.filter((p) => !p.education).slice(0, 6)} />
+          <ProjectGrid items={s.projects.filter((p) => !p.education).slice(0, 4)} />
         </section>
       );
     case "manifesto":
       return <Manifesto {...s.manifesto} />;
+    case "potentials": {
+      const p = s.potentials;
+      if (!p.title) return null;
+      return (
+        <section className="sec home-split" aria-labelledby="tp">
+          <div>
+            <p className="kicker">Özgün eğitim yaklaşımı</p>
+            <h2 id="tp" className="h-sec">{p.title}</h2>
+            {p.sub ? <p className="edu-sub">{p.sub}</p> : null}
+          </div>
+          <div>
+            {p.idea ? <p className="lede">{p.idea}</p> : null}
+            <p style={{ marginTop: 20 }}><Link className="more-link" href="/tamamlayici-potansiyeller">Yaklaşımı incele</Link></p>
+          </div>
+        </section>
+      );
+    }
+    case "international": {
+      const items = s.international.items.filter((i) => i.title).slice(0, 4);
+      if (!items.length) return null;
+      return (
+        <section className="sec" aria-labelledby="intl">
+          <div className="sec-head">
+            <h2 id="intl" className="h-sec">{s.international.title}</h2>
+            <Link href="/uluslararasi">Tümü</Link>
+          </div>
+          <ul className="home-list">
+            {items.map((i, k) => (
+              <li key={k}>
+                <b>{i.title}</b>
+                <span>{[i.role, i.place, i.date].filter(Boolean).join(" · ")}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
+    case "press": {
+      const items = (await getAboutItems()).filter((i) => i.kind === "press").sort((a, b) => (b.year ?? "").localeCompare(a.year ?? "")).slice(0, 4);
+      if (!items.length) return null;
+      return (
+        <section className="sec" aria-labelledby="basin-home">
+          <div className="sec-head">
+            <h2 id="basin-home" className="h-sec">Basında</h2>
+            <Link href="/basinda">Tümü</Link>
+          </div>
+          <ul className="home-list">
+            {items.map((i) => {
+              const o = outlet(i.title);
+              return (
+                <li key={i.id}>
+                  <Link href={`/basinda/${i.id}`}><b>{o.headline}</b></Link>
+                  <span>{[o.source, i.year].filter(Boolean).join(" · ")}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    }
+    case "contact":
+      return (
+        <section className="sec home-split" aria-labelledby="iletisim-home">
+          <h2 id="iletisim-home" className="h-sec">{s.contact.title}</h2>
+          <div>
+            {s.contact.intro ? <p className="lede">{s.contact.intro}</p> : null}
+            {s.email ? <p className="contact-mail" style={{ marginTop: 20 }}><a href={`mailto:${s.email}`}>{s.email}</a></p> : null}
+          </div>
+        </section>
+      );
     case "parents":
       return (
         <section className="notebook" aria-labelledby="veliler">
