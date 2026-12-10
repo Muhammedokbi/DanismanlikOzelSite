@@ -41,7 +41,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   if (!p) notFound();
   return (
     <article className="article">
-      <Link className="back" href="/projeler">Projeler</Link>
+      {p.education ? <Link className="back" href="/egitim">Eğitim ve Mentörlük</Link> : <Link className="back" href="/projeler">Projeler</Link>}
       {p.award ? <p style={{ marginBottom: 14 }}><Award text={p.award} large /></p> : null}
       <h1>{p.title}</h1>
       {p.tagline ? <p className="lede" style={{ marginTop: 14 }}>{p.tagline}</p> : null}

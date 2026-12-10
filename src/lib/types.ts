@@ -79,7 +79,7 @@ export type Application = {
 export type MenuKey = "anasayfa" | "iletisim" | "projeler" | "galeri" | "yorum" | "mentorluk" | "egitim" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
 export type HomeSectionKey = "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
-export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean };
+export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean; education?: boolean };
 
 export type EnglishContent = {
   role: string;

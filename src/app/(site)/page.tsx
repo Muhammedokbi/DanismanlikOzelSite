@@ -72,7 +72,7 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
             <h2 id="projeler" className="h-sec">Öne çıkan projeler</h2>
             <Link href="/projeler">Tümü</Link>
           </div>
-          <ProjectGrid items={s.projects.slice(0, 6)} />
+          <ProjectGrid items={s.projects.filter((p) => !p.education).slice(0, 6)} />
         </section>
       );
     case "manifesto":

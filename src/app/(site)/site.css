@@ -367,3 +367,5 @@
   .foot-card .foot-copy { grid-column: 1 / -1; }
 }
 .foot { padding-top: 8px; margin-top: 0; }
+.edu-more { margin-top: 16px; }
+.edu-more a { font-weight: 600; color: var(--accent-text); }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/data";
-import { paragraphs } from "@/lib/format";
+import Link from "next/link";
+import { paragraphs, slugify } from "@/lib/format";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -11,6 +12,8 @@ export default async function Page() {
   const s = await getSettings();
   const e = s.education;
   const sections = e.sections.filter((x) => x.title);
+  // Eğitim sayfasına taşınan projeler, aynı adlı bölümün altında bağlantı olarak görünür
+  const linked = new Map(s.projects.filter((p) => p.education && p.title).map((p) => [p.title.toLocaleLowerCase("tr"), slugify(p.title)]));
   return (
     <>
       <header className="page-head">
@@ -26,6 +29,7 @@ export default async function Page() {
                 <h2 className="h-sec">{x.title}</h2>
                 {x.sub ? <p className="edu-sub">{x.sub}</p> : null}
                 <div className="prose">{paragraphs(x.text).map((p, j) => <p key={j}>{p}</p>)}</div>
+                {linked.has(x.title.toLocaleLowerCase("tr")) ? <p className="edu-more"><Link href={`/projeler/${linked.get(x.title.toLocaleLowerCase("tr"))}`}>Uygulamalardan fotoğraflar</Link></p> : null}
               </div>
             </li>
           ))}

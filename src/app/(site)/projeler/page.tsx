@@ -17,7 +17,7 @@ export default async function Page() {
         <p className="lede">Yapay zekâdan kutup araştırmalarına, erişilebilir teknolojiden gençlik girişimciliğine.</p>
       </header>
       <div className="wrap" style={{ paddingBottom: 40 }}>
-        <ProjectGrid items={s.projects} detailed />
+        <ProjectGrid items={s.projects.filter((p) => !p.education)} detailed />
       </div>
     </>
   );

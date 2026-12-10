@@ -7,7 +7,7 @@ export default async function EnglishHome() {
   const s = await getSettings();
   const en = s.en;
   const projects = s.projects
-    .filter((p) => p.title)
+    .filter((p) => p.title && !p.education)
     .map((p) => ({ ...p, tagline: en.projectTaglines[p.title] ?? p.tagline, award: p.award ? en.awards[p.award] ?? p.award : "", text: "" }));
 
   return (
