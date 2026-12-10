@@ -119,7 +119,8 @@ export const defaultSettings: Settings = {
   },
   menu: [
     { key: "projeler", label: "Projeler", visible: true },
-    { key: "mentorluk", label: "Mentörlük", visible: true },
+    { key: "basinda", label: "Basında", visible: true },
+    { key: "mentorluk", label: "Mentörlük", visible: false },
     { key: "basarilar", label: "Başarılar", visible: false },
     { key: "galeri", label: "Galeri", visible: true },
     { key: "hakkimda", label: "Hakkımda", visible: true },
@@ -132,7 +133,7 @@ export const defaultSettings: Settings = {
     { key: "projects", label: "Öne çıkan projeler", visible: true },
     { key: "manifesto", label: "Manifesto", visible: true },
     { key: "testimonials", label: "Yorumlar", visible: true },
-    { key: "programs", label: "Mentörlük süreci", visible: true },
+    { key: "programs", label: "Mentörlük süreci", visible: false },
     { key: "parents", label: "Veliler için kısaca", visible: true },
     { key: "posts", label: "Blog yazıları", visible: false },
     { key: "apply", label: "Başvuru çağrısı", visible: true },
@@ -148,7 +149,7 @@ Müzeyyen Merve Bakangöz. İletişim: merve_hizir@hotmail.com
 Öğrencinin adı ve sınıfı, velinin adı, telefon numarası ve e-posta adresi ile formda yazdığınız mesaj.
 
 İşleme amacı
-Mentörlük başvurunuzu değerlendirmek, sizinle iletişime geçmek ve ön görüşme planlamak.
+Başvurunuzu değerlendirmek, sizinle iletişime geçmek ve ön görüşme planlamak.
 
 Hukuki sebep
 KVKK madde 5/1 kapsamında açık rızanız ve bir sözleşmenin kurulması için gerekli olması.

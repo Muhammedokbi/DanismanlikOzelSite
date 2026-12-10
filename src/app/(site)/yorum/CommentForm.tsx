@@ -37,7 +37,7 @@ export function CommentForm() {
       </div>
       <div className="field full">
         <label htmlFor="text">Yorumunuz</label>
-        <textarea id="text" name="text" required minLength={20} maxLength={1200} placeholder="Mentörlük sürecinde neler yaşadınız, neler değişti?" />
+        <textarea id="text" name="text" required minLength={20} maxLength={1200} placeholder="Neler yaşadınız, neler değişti?" />
       </div>
       <label className="check full">
         <input type="checkbox" name="consent" required />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPrograms, getSettings } from "@/lib/data";
+import { redirect } from "next/navigation";
+import { getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Mentörlük",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const [s, programs] = await Promise.all([getSettings(), getPrograms()]);
+  if (!mentorshipOpen(s)) redirect("/hakkimda");
   return (
     <>
       <header className="page-head">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getSettings } from "@/lib/data";
+import { getSettings, mentorshipOpen } from "@/lib/data";
 import { slugify } from "@/lib/format";
 import { waLink } from "@/lib/format";
 import { themeVars } from "@/lib/themes";
@@ -16,11 +16,11 @@ export default async function Links() {
   const st = await getSettings();
   const last = st.projects.find((p) => p.title && p.award);
   const links = [
-    { href: "/basvur", label: "Mentörlük başvurusu", main: true },
-    st.whatsapp ? { href: waLink(st.whatsapp, "Merhaba, mentörlük hakkında bilgi almak istiyorum."), label: "WhatsApp'tan yaz" } : null,
+    { href: "/basvur", label: "Başvuru ve iletişim", main: true },
+    st.whatsapp ? { href: waLink(st.whatsapp, "Merhaba, bilgi almak istiyorum."), label: "WhatsApp'tan yaz" } : null,
     { href: "/projeler", label: "Projeler ve başarılar" },
     { href: "/galeri", label: "Galeri" },
-    { href: "/mentorluk", label: "Mentörlük" },
+    mentorshipOpen(st) ? { href: "/mentorluk", label: "Mentörlük" } : null,
     ...st.links.map((l) => ({ href: l.url, label: l.label })),
   ].filter(Boolean) as { href: string; label: string; main?: boolean }[];
 

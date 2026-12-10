@@ -4,6 +4,7 @@ export const MENU_HREF: Record<MenuKey, string> = {
   galeri: "/galeri",
   yorum: "/yorum",
   mentorluk: "/mentorluk",
+  basinda: "/hakkimda#basin",
   basarilar: "/basarilar",
   hakkimda: "/hakkimda",
   blog: "/blog",

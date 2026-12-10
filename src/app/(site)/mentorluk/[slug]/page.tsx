@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { getProgram, getPrograms } from "@/lib/data";
+import { getProgram, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
 import { excerpt, paragraphs } from "@/lib/format";
 
 export async function generateStaticParams() {
@@ -29,6 +29,7 @@ export default function Page({ params }: PageProps<"/mentorluk/[slug]">) {
 
 async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (!mentorshipOpen(await getSettings())) redirect("/hakkimda");
   const p = await getProgram(slug);
   if (!p) notFound();
   return (

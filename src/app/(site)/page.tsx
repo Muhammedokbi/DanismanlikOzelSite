@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings } from "@/lib/data";
+import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
 import { shortDate, waLink, excerpt } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import { AchievementCard } from "@/components/AchievementCard";
@@ -23,7 +23,7 @@ export default async function Home() {
           <div className="actions">
             <Link className="btn btn-main" href="/basvur">Başvuru yap</Link>
             {s.whatsapp ? (
-              <a className="btn btn-alt" href={waLink(s.whatsapp, "Merhaba, mentörlük hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener">
+              <a className="btn btn-alt" href={waLink(s.whatsapp, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener">
                 WhatsApp&apos;tan sor
               </a>
             ) : null}
@@ -102,6 +102,7 @@ async function Section({ k, s }: { k: HomeSectionKey; s: Settings }) {
       );
     }
     case "programs": {
+      if (!mentorshipOpen(s)) return null;
       const programs = await getPrograms();
       return (
         <section className="band" aria-labelledby="mentorluk">

@@ -8,6 +8,11 @@ import type { AboutItem, Achievement, Post, Program, Settings } from "./types";
 // Herkese açık sayfaların okuduğu veriler. Panelde bir şey kaydedilince
 // ilgili etiket (tag) yenilenir, site anında güncellenir.
 
+/** Mentörlük menüde gizliyse sayfaları ve bağlantıları da kapalıdır. */
+export function mentorshipOpen(s: Settings): boolean {
+  return s.menu.some((m) => m.key === "mentorluk" && m.visible);
+}
+
 export async function getSettings(): Promise<Settings> {
   "use cache";
   cacheLife("max");

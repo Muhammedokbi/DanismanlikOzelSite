@@ -76,7 +76,7 @@ export type Application = {
   created_at: string;
 };
 
-export type MenuKey = "projeler" | "galeri" | "yorum" | "mentorluk" | "basarilar" | "hakkimda" | "blog" | "basvur";
+export type MenuKey = "projeler" | "galeri" | "yorum" | "mentorluk" | "basinda" | "basarilar" | "hakkimda" | "blog" | "basvur";
 export type HomeSectionKey = "motto" | "testimonials" | "projects" | "manifesto" | "parents" | "achievements" | "programs" | "posts" | "apply";
 
 export type ProjectItem = { title: string; tagline: string; text: string; image: string; url: string; gallery: string[]; tags: string[]; award: string; hidden?: boolean };

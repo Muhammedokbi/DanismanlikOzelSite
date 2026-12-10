@@ -11,7 +11,7 @@ export function WhatsAppIcon() {
 export function WhatsAppFloat({ number }: { number: string }) {
   if (!number) return null;
   return (
-    <a className="wa" href={waLink(number, "Merhaba, mentörlük hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+    <a className="wa" href={waLink(number, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
       <WhatsAppIcon />
       <span>WhatsApp</span>
     </a>

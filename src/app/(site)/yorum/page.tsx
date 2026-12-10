@@ -3,7 +3,7 @@ import { CommentForm } from "./CommentForm";
 
 export const metadata: Metadata = {
   title: "Yorum yaz",
-  description: "Mentörlük deneyiminizi paylaşın. Yorumlar onaylandıktan sonra yayınlanır.",
+  description: "Deneyiminizi paylaşın. Yorumlar onaylandıktan sonra yayınlanır.",
 };
 
 export default function Page() {

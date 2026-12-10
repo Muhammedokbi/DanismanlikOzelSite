@@ -329,3 +329,8 @@
 .gallery-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / .55); color: #fff; font-size: 20px; padding-left: 4px; }
 .gallery-item:hover .gallery-play { background: var(--accent); }
 .lightbox-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+/* Hakkımda > İletişim */
+.contact small { display: block; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 4px; }
+.contact a { overflow-wrap: anywhere; }
+#basin, #iletisim { scroll-margin-top: 24px; }
