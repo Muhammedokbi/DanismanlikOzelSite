@@ -4,7 +4,7 @@ import { paragraphs } from "@/lib/format";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return { title: s.education.title, description: s.education.intro };
+  return { title: s.education.title, description: s.education.intro, alternates: { canonical: "/egitim" } };
 }
 
 export default async function Page() {

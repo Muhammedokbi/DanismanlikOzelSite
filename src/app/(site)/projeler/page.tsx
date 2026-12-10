@@ -3,6 +3,7 @@ import { getSettings } from "@/lib/data";
 import { ProjectGrid } from "@/components/Projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projeler" },
   title: "Projeler",
   description: "Araştırma, teknoloji ve toplumsal etki projeleri.",
 };

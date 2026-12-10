@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getPosts } from "@/lib/data";
 import { excerpt, shortDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Blog" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/blog" }, title: "Blog" };
 
 export default async function Page() {
   const posts = await getPosts();

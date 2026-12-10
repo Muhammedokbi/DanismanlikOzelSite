@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/data";
 import { paragraphs } from "@/lib/format";
 
-export const metadata: Metadata = { title: "KVKK Aydınlatma Metni" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/kvkk" }, title: "KVKK Aydınlatma Metni" };
 
 export default async function Page() {
   const s = await getSettings();

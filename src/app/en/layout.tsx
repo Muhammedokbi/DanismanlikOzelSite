@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: `${s.name}, ${s.en.role}`, template: `%s · ${s.shortName}` },
     description: s.en.heroText,
-    alternates: { languages: { tr: "/", en: "/en" } },
-    openGraph: { locale: "en_US", siteName: s.name },
+    alternates: { canonical: "/en", languages: { tr: "/", en: "/en", "x-default": "/" } },
+    openGraph: { locale: "en_US", siteName: s.name, images: ["/opengraph-image"] },
   };
 }
 

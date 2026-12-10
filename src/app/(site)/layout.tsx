@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: s.name, template: `%s · ${s.shortName}` },
     description: s.hero.text,
-    openGraph: { siteName: s.name, locale: "tr_TR", type: "website" },
+    openGraph: { siteName: s.name, locale: "tr_TR", type: "website", images: ["/opengraph-image"] },
   };
 }
 

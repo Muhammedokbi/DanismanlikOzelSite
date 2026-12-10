@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CommentForm } from "./CommentForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/yorum" },
   title: "Yorum yaz",
   description: "Deneyiminizi paylaşın. Yorumlar onaylandıktan sonra yayınlanır.",
 };

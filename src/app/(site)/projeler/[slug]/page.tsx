@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/projeler/[slug]">
   const p = await findProject(slug);
   if (!p) return { title: "Bulunamadı" };
   const description = excerpt(p.tagline || p.text, 160);
-  return { title: p.title, description, openGraph: { title: p.title, description, images: p.image ? [p.image] : undefined } };
+  return { title: p.title, description, openGraph: { title: p.title, description, images: p.image ? [p.image] : ["/opengraph-image"] }, alternates: { canonical: `/projeler/${slug}` } };
 }
 
 export default function Page({ params }: PageProps<"/projeler/[slug]">) {

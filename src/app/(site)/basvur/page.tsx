@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "@/components/WhatsApp";
 import { ApplyForm } from "./ApplyForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/basvur" },
   title: "Başvur",
   description: "Başvuru ve iletişim formu. Dilerseniz WhatsApp'tan da yazabilirsiniz.",
 };

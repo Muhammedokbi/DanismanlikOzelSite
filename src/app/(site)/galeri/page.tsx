@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/data";
 import { Gallery } from "@/components/Gallery";
 
-export const metadata: Metadata = { title: "Galeri", description: "Zirvelerden, projelerden ve öğrencilerimle çalışmalardan kareler." };
+export const metadata: Metadata = {
+  alternates: { canonical: "/galeri" }, title: "Galeri", description: "Zirvelerden, projelerden ve öğrencilerimle çalışmalardan kareler." };
 
 export default async function Page() {
   const s = await getSettings();

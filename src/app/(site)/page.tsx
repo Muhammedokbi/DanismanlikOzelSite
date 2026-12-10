@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAchievements, getApprovedComments, getPosts, getPrograms, getSettings, mentorshipOpen } from "@/lib/data";
 import { shortDate, waLink, excerpt } from "@/lib/format";
@@ -7,6 +8,10 @@ import { Manifesto, ProjectGrid } from "@/components/Projects";
 import { PersonJsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
 import type { HomeSectionKey, Settings } from "@/lib/types";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { tr: "/", en: "/en", "x-default": "/" } },
+};
 
 export default async function Home() {
   const s = await getSettings();

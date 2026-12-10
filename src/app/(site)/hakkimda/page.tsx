@@ -5,7 +5,11 @@ import { paragraphs, waLink } from "@/lib/format";
 import { Portrait } from "@/components/Portrait";
 import type { AboutItem } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Hakkımda" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/hakkimda" },
+  title: "Hakkımda",
+  description: "2011'den beri bilişim teknolojileri öğretmeni, Kdz. Ereğli BİLSEM'de kodlama, robotik ve yapay zekâ eğitimi. 2025 Yılın Öğretmeni. Özgeçmiş, ödüller ve basında çıkan haberler.",
+};
 
 export default async function Page() {
   const [s, items] = await Promise.all([getSettings(), getAboutItems()]);

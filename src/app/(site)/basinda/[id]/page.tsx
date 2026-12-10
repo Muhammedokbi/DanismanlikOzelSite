@@ -17,7 +17,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/basinda/[id]">): Promise<Metadata> {
   const { id } = await params;
   const item = (await getAboutItems()).find((i) => i.id === id && i.kind === "press");
-  return item ? { title: outlet(item.title).headline, description: item.detail ?? undefined } : { title: "Bulunamadı" };
+  if (!item) return { title: "Bulunamadı" };
+  const { source, headline } = outlet(item.title);
+  const description = item.detail || `${source ? source + ": " : ""}${headline}. Müzeyyen Merve Bakangöz ve öğrencileri hakkında basında çıkan haber.`;
+  return { title: headline, description: description.slice(0, 160), alternates: { canonical: `/basinda/${id}` } };
 }
 
 export default function Page({ params }: PageProps<"/basinda/[id]">) {
