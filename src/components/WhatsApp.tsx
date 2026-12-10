@@ -1,5 +1,4 @@
-import Link from "next/link";
-// import { waLink } from "@/lib/format";
+import { waLink } from "@/lib/format";
 
 export function WhatsAppIcon() {
   return (
@@ -9,22 +8,13 @@ export function WhatsAppIcon() {
   );
 }
 
-// Sağ alttaki yeşil düğme: iletişim bölümüne götürür (WhatsApp, e-posta, Instagram orada)
+// Sağ alttaki yeşil düğme: WhatsApp'ta doğrudan yazışma açar (numara sitede yazmaz)
 export function WhatsAppFloat({ number }: { number: string }) {
-  void number;
+  if (!number) return null;
   return (
-    <Link className="wa" href="/hakkimda#iletisim">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" width="24" height="24">
-        <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z" />
-      </svg>
+    <a className="wa" href={waLink(number, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener" aria-label="WhatsApp'tan mesaj yazın">
+      <WhatsAppIcon />
       <span>İletişim</span>
-    </Link>
+    </a>
   );
-  // Eski hali (doğrudan WhatsApp):
-  // return (
-  //   <a className="wa" href={waLink(number, "Merhaba, bilgi almak istiyorum.")} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
-  //     <WhatsAppIcon />
-  //     <span>WhatsApp</span>
-  //   </a>
-  // );
 }
